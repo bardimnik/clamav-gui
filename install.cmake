@@ -9,27 +9,27 @@ install(TARGETS clamav-gui
 )
 
 install(FILES extra/icon16/clamav-gui.png
-    DESTINATION usr/share/icons/hicolor/16x16/apps/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/16x16/apps/
 )
 
 install(FILES extra/icon22/clamav-gui.png
-    DESTINATION usr/share/icons/hicolor/22x22/apps/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/22x22/apps/
 )
 
 install(FILES extra/icon32/clamav-gui.png
-    DESTINATION usr/share/icons/hicolor/32x32/apps/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/32x32/apps/
 )
 
 install(FILES extra/icon48/clamav-gui.png
-    DESTINATION usr/share/icons/hicolor/48x48/apps/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/48x48/apps/
 )
 
 install(FILES extra/icon64/clamav-gui.png
-    DESTINATION usr/share/icons/hicolor/64x64/apps/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/64x64/apps/
 )
 
 install(FILES extra/icon128/clamav-gui.png
-    DESTINATION usr/share/icons/hicolor/128x128/apps/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/128x128/apps/
 )
 
 install(
@@ -39,7 +39,7 @@ install(
 
 install(
     FILES extra/io.github.wusel1007.clamav-gui.desktop
-    DESTINATION usr/share/applications/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications/
 )
 
 install(
@@ -56,24 +56,24 @@ set(CPACK_PACKAGE_ICON io.github.wusel1007.clamav-gui.png)
 
 install(FILES
     ${CMAKE_SOURCE_DIR}/extra/icon256/io.github.wusel1007.clamav-gui.png
-    DESTINATION share/icons/hicolor/256x256/apps
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps
 )
 
 
 install(DIRECTORY man 
-    DESTINATION usr/share/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/
 )
 
 install(FILES CHANGES README
-    DESTINATION usr/share/doc/clamav-gui/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/clamav-gui/
 )
 
 install(FILES extra/io.github.wusel1007.clamav-gui.appdata.xml
-    DESTINATION usr/share/metainfo/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo/
 )
 
 install(FILES extra/io.github.wusel1007.clamav-gui.metainfo.xml
-    DESTINATION share/metainfo/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo/
 )
 
 install(FILES   ${CMAKE_BINARY_DIR}/clamav-gui-uk_UA.qm
@@ -96,7 +96,7 @@ install(FILES   ${CMAKE_BINARY_DIR}/clamav-gui-uk_UA.qm
                 ${CMAKE_BINARY_DIR}/clamav-zh_CN.qm
                 ${CMAKE_BINARY_DIR}/clamav-ru_RU.qm
                 ${CMAKE_BINARY_DIR}/clamav-de_DE.qm
-    DESTINATION usr/share/clamav-gui/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/clamav-gui/
 )
 
 
@@ -107,7 +107,7 @@ install(FILES icons/da_DK.png icons/de_DE.png
               icons/pt_BR.png icons/pt_CV.png icons/pt_MO.png 
               icons/pt_MZ.png icons/pt_PT.png icons/pt_ST.png 
               icons/pt_TL.png icons/ru_RU.png icons/uk_UA.png icons/zh_CN.png
-    DESTINATION usr/share/clamav-gui/languageicons/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/clamav-gui/languageicons/
 )
 
 option(BUNDLE_3RDPARTY_LIBS "bundle Qt and libgcc stdc++ libraries" OFF)

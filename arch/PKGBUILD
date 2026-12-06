@@ -27,14 +27,13 @@ build() {
     cmake -S "$srcdir/${pkgname}-${_tag}" \
         -B "$srcdir/${pkgname}-${_tag}/build" \
         -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX=/ \
+        -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_TESTING=OFF
 
     cmake --build "$srcdir/${pkgname}-${_tag}/build" -j"$(nproc)"
 }
 
 package() {
-    # makepkg sets DESTDIR automatically; use it for staged install
-    cmake --install "$srcdir/${pkgname}-${_tag}/build" \
-        --prefix "$DESTDIR"
+    # makepkg sets pkgdir; CMake honours DESTDIR for the staged install
+    DESTDIR="$pkgdir" cmake --install "$srcdir/${pkgname}-${_tag}/build"
 }
