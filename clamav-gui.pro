@@ -34,7 +34,7 @@ SOURCES += src/main.cpp\
     src/scanlimitstab.cpp \
     src/includeexcludeoptions.cpp \
     src/freshclamsetter.cpp \
-    src/dragablepushbutton.cpp \
+    src/draggablepushbutton.cpp \
     src/scheduler.cpp \
     src/highlighter.cpp \
     src/infodialog.cpp \
@@ -70,7 +70,7 @@ HEADERS  += src/clamav_gui.h \
     src/scanlimitstab.h \
     src/includeexcludeoptions.h \
     src/freshclamsetter.h \
-    src/dragablepushbutton.h \
+    src/draggablepushbutton.h \
     src/scheduler.h \
     src/highlighter.h \
     src/infodialog.h \
@@ -102,7 +102,7 @@ FORMS    += ui/clamav_gui.ui \
     ui/scanlimitstab.ui \
     ui/includeexcludeoptions.ui \
     ui/freshclamsetter.ui \
-    ui/dragablepushbutton.ui \
+    ui/draggablepushbutton.ui \
     ui/scheduler.ui \
     ui/infodialog.ui \
     ui/schedulescanobject.ui \
@@ -123,6 +123,7 @@ TRANSLATIONS += translations/clamav-gui-de_DE.ts \
     translations/clamav-gui-fr_FR.ts \
     translations/clamav-gui-pt_PT.ts \
     translations/clamav-gui-it_IT.ts \
+    translations/clamav-gui-ru_RU.ts \
     translations/clamav-gui-uk_UA.ts \
     translations/clamav-gui-zh_CN.ts \
     translations/clamav-de_DE.ts \
@@ -132,6 +133,7 @@ TRANSLATIONS += translations/clamav-gui-de_DE.ts \
     translations/clamav-fr_FR.ts \
     translations/clamav-pt_PT.ts \
     translations/clamav-it_IT.ts \
+    translations/clamav-ru_RU.ts \
     translations/clamav-uk_UA.ts \
     translations/clamav-zh_CN.ts
 
@@ -154,6 +156,7 @@ INSTALLS += target \
     manpages_fr \
     manpages_it \
     manpages_pt \
+    manpages_ru \
     documents \
     langicons \
     metadata \
@@ -189,10 +192,10 @@ metadata.path = /$(DESTDIR)/usr/share/metainfo
 metadata.files = extra/io.github.wusel1007.clamav-gui.metainfo.xml
 
 translation.path = /$(DESTDIR)/usr/share/clamav-gui
-translation.files = translations/clamav-gui-de_DE.qm translations/clamav-gui-en_GB.qm translations/clamav-gui-da_DK.qm translations/clamav-gui-es_ES.qm translations/clamav-gui-fr_FR.qm translations/clamav-gui-pt_PT.qm translations/clamav-gui-it_IT.qm translations/clamav-gui-uk_UA.qm translations/clamav-de_DE.qm translations/clamav-en_GB.qm translations/clamav-da_DK.qm translations/clamav-es_ES.qm translations/clamav-fr_FR.qm translations/clamav-pt_PT.qm translations/clamav-it_IT.qm translations/clamav-uk_UA.qm
+translation.files = translations/clamav-gui-de_DE.qm translations/clamav-gui-en_GB.qm translations/clamav-gui-da_DK.qm translations/clamav-gui-es_ES.qm translations/clamav-gui-fr_FR.qm translations/clamav-gui-pt_PT.qm translations/clamav-gui-it_IT.qm translations/clamav-gui-ru_RU.qm translations/clamav-gui-uk_UA.qm translations/clamav-de_DE.qm translations/clamav-en_GB.qm translations/clamav-da_DK.qm translations/clamav-es_ES.qm translations/clamav-fr_FR.qm translations/clamav-pt_PT.qm translations/clamav-it_IT.qm translations/clamav-ru_RU.qm translations/clamav-uk_UA.qm
 
 langicons.path = /$(DESTDIR)/usr/share/clamav-gui/languageicons
-langicons.files = icons/da_DK.png icons/de_DE.png icons/en_AU.png icons/en_GB.png icons/en_IE.png icons/en_NZ.png icons/en_US.png icons/es_ES.png icons/fr_FR.png icons/it_IT.png icons/pt_AO.png icons/pt_BR.png icons/pt_CV.png icons/pt_MO.png icons/pt_MZ.png icons/pt_PT.png icons/pt_ST.png icons/pt_TL.png icons/uk_UA.png icons/zh_CN.png
+langicons.files = icons/da_DK.png icons/de_DE.png icons/en_AU.png icons/en_GB.png icons/en_IE.png icons/en_NZ.png icons/en_US.png icons/es_ES.png icons/fr_FR.png icons/it_IT.png icons/pt_AO.png icons/pt_BR.png icons/pt_CV.png icons/pt_MO.png icons/pt_MZ.png icons/pt_PT.png icons/pt_ST.png icons/pt_TL.png icons/ru_RU.png icons/uk_UA.png icons/zh_CN.png
 
 manpages_de.path = /$(DESTDIR)/usr/share/man/de/man1
 manpages_de.files = man/de/clamav-gui.1.gz
@@ -217,6 +220,9 @@ manpages_it.files = man/it/clamav-gui.1.gz
 
 manpages_pt.path = /$(DESTDIR)/usr/share/man/pt/man1
 manpages_pt.files = man/pt/clamav-gui.1.gz
+
+manpages_ru.path = /$(DESTDIR)/usr/share/man/ru/man1
+manpages_ru.files = man/ru/clamav-gui.1.gz
 
 documents.path = /$(DESTDIR)/usr/share/doc/ClamAV-GUI
 documents.files = README CHANGES

@@ -85,6 +85,7 @@ install(FILES   ${CMAKE_BINARY_DIR}/clamav-gui-uk_UA.qm
                 ${CMAKE_BINARY_DIR}/clamav-gui-de_DE.qm
                 ${CMAKE_BINARY_DIR}/clamav-gui-da_DK.qm
                 ${CMAKE_BINARY_DIR}/clamav-gui-zh_CN.qm
+                ${CMAKE_BINARY_DIR}/clamav-gui-ru_RU.qm
                 ${CMAKE_BINARY_DIR}/clamav-en_GB.qm
                 ${CMAKE_BINARY_DIR}/clamav-da_DK.qm 
                 ${CMAKE_BINARY_DIR}/clamav-es_ES.qm
@@ -93,6 +94,7 @@ install(FILES   ${CMAKE_BINARY_DIR}/clamav-gui-uk_UA.qm
                 ${CMAKE_BINARY_DIR}/clamav-it_IT.qm 
                 ${CMAKE_BINARY_DIR}/clamav-uk_UA.qm
                 ${CMAKE_BINARY_DIR}/clamav-zh_CN.qm
+                ${CMAKE_BINARY_DIR}/clamav-ru_RU.qm
                 ${CMAKE_BINARY_DIR}/clamav-de_DE.qm
     DESTINATION usr/share/clamav-gui/
 )
@@ -104,7 +106,7 @@ install(FILES icons/da_DK.png icons/de_DE.png
               icons/fr_FR.png icons/it_IT.png icons/pt_AO.png 
               icons/pt_BR.png icons/pt_CV.png icons/pt_MO.png 
               icons/pt_MZ.png icons/pt_PT.png icons/pt_ST.png 
-              icons/pt_TL.png icons/uk_UA.png icons/zh_CN.png
+              icons/pt_TL.png icons/ru_RU.png icons/uk_UA.png icons/zh_CN.png
     DESTINATION usr/share/clamav-gui/languageicons/
 )
 

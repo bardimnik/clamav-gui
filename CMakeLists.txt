@@ -9,13 +9,14 @@
 # The project includes the necessary Qt components for GUI applications, networking, and core functionality.
 cmake_minimum_required(VERSION 3.21)
 project(ClamAV-GUI
-    VERSION 1.5.0
+    VERSION 1.5.1
     DESCRIPTION "ClamAV GUI for Linux"
     HOMEPAGE_URL ""
     LANGUAGES CXX
     )
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(QT_MAJOR_VERSION 6)
 
 # find_package magic provided by the Qt6Config.cmake or Qt5Config.cmake
@@ -30,20 +31,18 @@ endif()
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+add_compile_options(-Wall -Wextra -Wpedantic)
+
 # Set the translation resource file, should not use GLOB but rather a specific file
-file(GLOB FILE_TS
+file(GLOB FILE_TS CONFIGURE_DEPENDS
     translations/*.ts
     )
 
-file(GLOB FILE_UI
+file(GLOB FILE_UI CONFIGURE_DEPENDS
     ui/*.ui
     )
 
-file(GLOB FILE_CPP src/*.cpp src/*.h)
-
-message(STATUS "CMAKE_SOURCE_DIR: ${CMAKE_SOURCE_DIR}")
-message(STATUS "CMAKE_CURRENT_SOURCE_DIR: ${CMAKE_CURRENT_SOURCE_DIR}")
-message(STATUS "FILE_CPP: ${FILE_CPP}")
+file(GLOB FILE_CPP CONFIGURE_DEPENDS src/*.cpp src/*.h)
 
 if(QT_MAJOR_VERSION EQUAL 5)
     qt5_add_translation(QM_FILES ${FILE_TS})
@@ -95,6 +94,14 @@ elseif(QT_MAJOR_VERSION EQUAL 6)
             COMMENT "Copying ${QM_NAME} to build directory"
             )
     endforeach()
+
+    # Copy language icons to the build directory for development mode
+    file(GLOB LANG_ICONS ${CMAKE_SOURCE_DIR}/icons/*.png)
+    add_custom_command(TARGET clamav-gui POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/languageicons
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${LANG_ICONS} ${CMAKE_CURRENT_BINARY_DIR}/languageicons/
+        COMMENT "Copying language icons to build directory"
+        )
 endif()
 
 target_include_directories(clamav-gui
