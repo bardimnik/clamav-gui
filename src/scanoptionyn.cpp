@@ -80,6 +80,7 @@ void scanoptionyn::slot_checkboxClicked(){
 }
 
 void scanoptionyn::slot_comboboxChanged(QString value){
+    Q_UNUSED(value);
     if (m_ui.checkBox->isChecked() == true)
     {
         QString data = m_ui.comboBox->currentData().toString();

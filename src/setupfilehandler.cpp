@@ -20,6 +20,8 @@
 
 #include "setupfilehandler.h"
 
+#include <QDebug>
+
 /********************************************************************
  * setupFileHandler                                                 *
  * Parameter    : None                                              *
