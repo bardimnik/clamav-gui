@@ -552,11 +552,20 @@ bool isValidPid(const QString &pid)
 
 bool isValidProfileName(const QString &name)
 {
-    if (name.isEmpty() || name.contains('/') || name.contains("..") || name.contains('\0'))
+    // The profile name is used as a file name (profiles/<name>.ini), as a key in
+    // the [Profiles] section and inside the "type|name|state|timestamp" entries
+    // of [ScanJobs]. Reject everything that could escape the profile directory
+    // or break these formats; ordinary names with spaces, dots, dashes and
+    // non-ASCII letters stay valid.
+    if (name.isEmpty() || name != name.trimmed())
         return false;
-    for (int i = 0; i < name.length(); ++i) {
-        QChar c = name[i];
-        if (!c.isLetterOrNumber() && c != '_' && c != '-')
+    if (name.count('.') == name.length())  // ".", "..", "..." ...
+        return false;
+    for (int i = 0; i < name.length(); ++i)
+    {
+        const QChar c = name.at(i);
+        if (c == '/' || c == '\\' || c == '=' || c == '|' || c == '[' || c == ']'
+            || c.category() == QChar::Other_Control)
             return false;
     }
     return true;

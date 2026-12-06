@@ -572,6 +572,9 @@ void ProfileWizardDialog::readSettings()
 
 void ProfileWizardDialog::slot_nextButtonClicked()
 {
+    if (!m_ui->profileNameLineEdit->text().isEmpty() && !checkProfileName())
+        return;
+
     int index = m_ui->stackedWidget->currentIndex();
     int count = m_ui->stackedWidget->count() - 1;
 
@@ -602,11 +605,25 @@ void ProfileWizardDialog::slot_previousButtonClicked()
     slot_checkNavigationButtons();
 }
 
+bool ProfileWizardDialog::checkProfileName()
+{
+    if (m_ui->profileNameLineEdit->isReadOnly() || isValidProfileName(m_ui->profileNameLineEdit->text()))
+        return true;
+
+    QMessageBox::warning(this, tr("Invalid profile name"),
+                         tr("The profile name cannot be empty, cannot start or end with a space, "
+                            "cannot consist only of dots and cannot contain any of these characters: "
+                            "/ \\ = | [ ]"));
+    return false;
+}
+
 void ProfileWizardDialog::slot_checkNavigationButtons()
 {
     int index = m_ui->stackedWidget->currentIndex();
+    QString profileName = m_ui->profileNameLineEdit->text();
+    bool nameOk = m_ui->profileNameLineEdit->isReadOnly() || isValidProfileName(profileName);
 
-    QFile checkFile(QDir::homePath() + "/.clamav-gui/profiles/" + m_ui->profileNameLineEdit->text() + ".ini");
+    QFile checkFile(QDir::homePath() + "/.clamav-gui/profiles/" + profileName + ".ini");
 
     switch (index)
     {
@@ -615,7 +632,7 @@ void ProfileWizardDialog::slot_checkNavigationButtons()
             break;
         case 1:
             m_ui->previousButton->setEnabled(true);
-            if ((m_ui->profileNameLineEdit->text() == "") | (checkFile.exists()))
+            if (profileName.isEmpty() || (nameOk == false) || (checkFile.exists()))
                 m_ui->nextButton->setEnabled(false);
             else
                 m_ui->nextButton->setEnabled(true);
@@ -716,7 +733,7 @@ void ProfileWizardDialog::slot_createButtonClicked()
     QList<QPersistentModelIndex> list = m_model->checkedIndexes().values();
     QString directories;
     QString profileName = m_ui->profileNameLineEdit->text();
-    if (!isValidProfileName(profileName))
+    if (!checkProfileName())
         return;
     setupFileHandler* profiles = new setupFileHandler(QDir::homePath() + "/.clamav-gui/profiles/" + profileName + ".ini", this);
     QString section = "REGEXP_and_IncludeExclude";

@@ -48,6 +48,7 @@ private:
 
     void readSettings();
     void getClamscanOptions();
+    bool checkProfileName();
     void closeEvent(QCloseEvent *);
 
 private slots:

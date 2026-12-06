@@ -27,3 +27,27 @@ set(CMAKE_AUTOMOC ON)
 enable_testing(true)
 
 add_test(NAME ClamAV-GUI-Test COMMAND ClamAV-GUI-Test)
+
+add_executable(ClamAV-GUI-ProfileName-Test
+    ${CMAKE_SOURCE_DIR}/src/toolbox.cpp
+    ${CMAKE_SOURCE_DIR}/src/toolbox.h
+    ${CMAKE_SOURCE_DIR}/src/setupfilehandler.cpp
+    ${CMAKE_SOURCE_DIR}/src/setupfilehandler.h
+    profilenametest.cpp
+)
+
+target_include_directories( ClamAV-GUI-ProfileName-Test
+    PRIVATE
+    ${CMAKE_BINARY_DIR}
+    ${CMAKE_SOURCE_DIR}/src
+)
+
+target_link_libraries( ClamAV-GUI-ProfileName-Test
+    PRIVATE
+    Qt${QT_MAJOR_VERSION}::Widgets
+    Qt${QT_MAJOR_VERSION}::Gui
+    Qt${QT_MAJOR_VERSION}::Core
+    Qt${QT_MAJOR_VERSION}::Test
+)
+
+add_test(NAME ClamAV-GUI-ProfileName-Test COMMAND ClamAV-GUI-ProfileName-Test)
