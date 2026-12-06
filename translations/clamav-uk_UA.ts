@@ -264,15 +264,15 @@
         <translation>Цей параметр дозволяє змінити типовий тимчасовий каталог. За замовчуванням: для системи (зазвичай /tmp або /var/tmp).</translation>
     </message>
     <message>
-        <source>This option allows you to change the default database directory. If you enable it, please make sure it points to the same directory in both clamd and freshclam. Default: defined at configuration (/usr/local/share/clamav)</source>
+        <source>This option allows you to change the default database directory. If you enable it, please make sure it points to the same direc‐ tory in both clamd and freshclam. Default: defined at configuration (/usr/local/share/clamav)</source>
         <translation>Цей параметр дозволяє змінити каталог бази даних за замовчуванням. Якщо ви ввімкнете його, переконайтеся, що він вказує на той самий каталог у clamd і freshclam. За замовчуванням: визначено в конфігурації (/usr/local/share/clamav)</translation>
     </message>
     <message>
-        <source>Path to a directory containing ClamAV CA certificate files used to verify signed database archives (e.g. CVD files). This directory must already exist, be an absolute path, be readable by freshclam, clamd, clamscan, and sigtool. Default: /etc/clamav/certs</source>
-        <translation>Шлях до каталогу, що містить файли сертифікатів ЦС ClamAV, які використовуються для перевірки підписаних архівів бази даних (наприклад, файли CVD). Цей каталог уже має існувати, бути абсолютним шляхом, бути доступним для читання за допомогою freshclam, clamd, clamscan і sigtool. За замовчуванням: /etc/clamav/certs</translation>
+        <source>Path to a directory containing ClamAV CA certificate files used to verify signed database archives (e.g. CVD files). This direc‐ tory must already exist, be an absolute path, be readable by freshclam, clamd, clamscan, and sigtool. Default: /etc/certs</source>
+        <translation>Шлях до каталогу, що містить файли сертифікатів ЦС ClamAV, які використовуються для перевірки підписаних архівів бази даних (наприклад, файли CVD). Цей каталог уже має існувати, бути абсолютним шляхом, бути доступним для читання за допомогою freshclam, clamd, clamscan і sigtool. За замовчуванням: /etc/certs</translation>
     </message>
     <message>
-        <source>Enforce FIPS-like limits on using hash algorithms for cryptographic purposes. Will disable MD5 &amp; SHA1 FP sigs and will require &apos;.sign&apos; files to verify CVD authenticity. Default: no</source>
+        <source>Enforce FIPS-like limits on using hash algorithms for crypto‐ graphic purposes. Will disable MD5 &amp; SHA1 FP sigs and will re‐ quire &apos;.sign&apos; files to verify CVD authenticity. Default: no</source>
         <translation>Забезпечте обмеження, подібні до FIPS, на використання хеш-алгоритмів для криптографічних цілей. Вимкне підписи MD5 і SHA1 FP і вимагатиме файлів «.sign» для перевірки автентичності CVD. За замовчуванням: немає</translation>
     </message>
     <message>
@@ -300,7 +300,7 @@
         <translation>Максимальна довжина черги з’єднань, що очікують, може зрости. Типове значення: 200</translation>
     </message>
     <message>
-        <source>Close the STREAM session when the data size limit is exceeded. The value should match your MTA&apos;s limit for the maximum attachment size. Default: 100M</source>
+        <source>Close the STREAM session when the data size limit is exceeded. The value should match your MTA&apos;s limit for the maximum attach‐ ment size. Default: 100M</source>
         <translation>Закрийте сеанс STREAM, коли перевищено ліміт розміру даних. Значення має відповідати обмеженню вашого MTA для максимального розміру вкладення. За замовчуванням: 100M</translation>
     </message>
     <message>
@@ -320,11 +320,11 @@
         <translation>Цей параметр визначає час (у секундах), після якого clamd має закінчитися, якщо клієнт не надає жодних даних. Типове значення: 120</translation>
     </message>
     <message>
-        <source>This option specifies the time (in seconds) after which clamd should timeout if a client doesn&apos;t provide any initial command after connecting. The default is set to 30 to avoid timeouts with TCP sockets when processing large messages. If using a Unix socket, the value can be changed to 5. Note: the timeout for subsequents commands, and/or data chunks is specified by ReadTimeout. Default: 30</source>
-        <translation>Цей параметр визначає час (у секундах), після якого clamd має закінчитися, якщо клієнт не надає початкової команди після підключення. За замовчуванням встановлено значення 30, щоб уникнути тайм-аутів із TCP-сокетами під час обробки великих повідомлень. Якщо використовується сокет Unix, значення можна змінити на 5. Примітка: тайм-аут для наступних команд і/або фрагментів даних визначається параметром ReadTimeout. Типове значення: 30</translation>
+        <source>This option specifies the time (in seconds) after which clamd should timeout if a client doesn&apos;t provide any initial command after connecting. The default is set to 30 to avoid timeouts with TCP sockets when processing large messages. If using a Unix socket, the value can be changed to 5. Note: the timeout for subsequents commands, and/or data chunks is specified by Read‐ Timeout. Default: 30</source>
+        <translation>Цей параметр визначає час (у секундах), після якого clamd має закінчитися, якщо клієнт не надає початкової команди після підключення. За замовчуванням встановлено значення 30, щоб уникнути тайм-аутів із TCP-сокетами під час обробки великих повідомлень. Якщо використовується сокет Unix, значення можна змінити на 5. Примітка: тайм-аут для наступних команд і/або фрагментів даних визначається параметром Read‐Timeout. Типове значення: 30</translation>
     </message>
     <message>
-        <source>This option specifies how long to wait (in milliseconds) if the send buffer is full. Keep this value low to prevent clamd hanging. Default: 500</source>
+        <source>This option specifies how long to wait (in milliseconds) if the send buffer is full. Keep this value low to prevent clamd hang‐ ing. Default: 500</source>
         <translation>Цей параметр визначає, як довго чекати (у мілісекундах), якщо буфер надсилання заповнений. Тримайте це значення низьким, щоб запобігти зависанню. Типове значення: 500</translation>
     </message>
     <message>
@@ -360,7 +360,7 @@
         <translation>Увімкнути неблокуюче (багатопотокове/одночасне) перезавантаження бази даних. Ця функція тимчасово завантажить другий механізм сканування, поки сканування продовжується за допомогою першого механізму. Після завантаження новий двигун бере на себе роботу. Старий механізм видаляється, щойно всі сканування за допомогою старого механізму завершаться. Для цієї функції потрібно більше оперативної пам’яті, тому цей параметр доступний, якщо користувачі бажають блокувати сканування під час перезавантаження в обмін на менші вимоги до оперативної пам’яті. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Execute a command when virus is found. Use the following environment variables to identify the file and virus names: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME In the command string, &apos;%v&apos; will also be replaced with the virus name. Note: The &apos;%f&apos; filename format character has been disabled and will no longer be replaced with the file name, due to command injection security concerns. Use the &apos;CLAM_VIRUSEVENT_FILENAME&apos; environment variable instead. For the same reason, you should NOT use the environment variables in the command directly, but should use it carefully from your executed script. Default: disabled</source>
+        <source>Execute a command when virus is found. Use the following envi‐ ronment variables to identify the file and virus names: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME In the command string, &apos;%v&apos; will also be replaced with the virus name. Note: The &apos;%f&apos; filename format character has been disabled and will no longer be replaced with the file name, due to command in‐ jection security concerns. Use the &apos;CLAM_VIRUSEVENT_FILENAME&apos; environment variable instead. For the same reason, you should NOT use the environment variables in the command directly, but should use it carefully from your executed script. Default: disabled</source>
         <translation>Виконати команду при виявленні вірусу. Використовуйте наступні змінні середовища, щоб визначити імена файлів і вірусів: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME У командному рядку &quot;%v&quot; також буде замінено назвою вірусу. Примітка. Символ формату назви файлу «%f» вимкнено та більше не замінюватиметься назвою файлу через проблеми безпеки введення команди. Натомість використовуйте змінну середовища &quot;CLAM_VIRUSEVENT_FILENAME&quot;. З тієї ж причини вам НЕ слід використовувати змінні середовища безпосередньо в команді, але слід обережно використовувати їх у виконаному сценарії. За замовчуванням: вимкнено</translation>
     </message>
     <message>
@@ -384,7 +384,7 @@
         <translation>Не видаляйте тимчасові файли (з метою налагодження). За замовчуванням: немає</translation>
     </message>
     <message>
-        <source>Record metadata about the file being scanned. Scan metadata is useful for file analysis purposes and for debugging scan behavior. The JSON metadata will be printed after the scan is complete if Debug is enabled. A metadata.json file will be written to the scan temp directory if LeaveTemporaryFiles is enabled. Default: no</source>
+        <source>Record metadata about the file being scanned. Scan metadata is useful for file analysis purposes and for debugging scan behav‐ ior. The JSON metadata will be printed after the scan is com‐ plete if Debug is enabled. A metadata.json file will be written to the scan temp directory if LeaveTemporaryFiles is enabled. Default: no</source>
         <translation>Запис метаданих про файл, який сканується. Метадані сканування корисні для цілей аналізу файлів і для налагодження поведінки сканування. Метадані JSON буде надруковано після завершення сканування, якщо ввімкнено Debug. Файл metadata.json буде записаний у тимчасовий каталог сканування, якщо ввімкнено LeaveTemporaryFiles. За замовчуванням: немає</translation>
     </message>
     <message>
@@ -404,7 +404,7 @@
         <translation>Запустіть демон від імені вказаного користувача (процес повинен бути запущений адміністратором). За замовчуванням: вимкнено</translation>
     </message>
     <message>
-        <source>With this option enabled ClamAV will load bytecode from the database. It is highly recommended you keep this option turned on, otherwise you may miss detections for many new viruses. Default: yes</source>
+        <source>With this option enabled ClamAV will load bytecode from the data‐ base. It is highly recommended you keep this option turned on, otherwise you may miss detections for many new viruses. Default: yes</source>
         <translation>Якщо цей параметр увімкнено, ClamAV завантажуватиме байт-код із бази даних. Настійно рекомендується залишати цей параметр увімкненим, інакше ви можете пропустити виявлення багатьох нових вірусів. За замовчуванням: так</translation>
     </message>
     <message>
@@ -420,7 +420,7 @@
         <translation>Дозволити завантажувати байт-код із зовнішніх файлів .c[lv]d із цифровим підписом. **Увага**: НІКОЛИ не слід запускати підписи байт-коду з ненадійних джерел. Це може призвести до виконання довільного коду. За замовчуванням: немає</translation>
     </message>
     <message>
-        <source>Set bytecode execution mode. Possible values: Auto - automatically choose JIT if possible, fallback to interpreter ForceJIT - always choose JIT, fail if not possible ForceInterpreter - always choose interpreter Test - run with both JIT and interpreter and compare results. Make all failures fatal. Default: Auto</source>
+        <source>Set bytecode execution mode. Possible values: Auto - automatically choose JIT if possible, fallback to in‐ terpreter ForceJIT - always choose JIT, fail if not possible ForceInterpreter - always choose interpreter Test - run with both JIT and interpreter and compare results. Make all failures fatal. Default: Auto</source>
         <translation>Встановити режим виконання байт-коду. Можливі значення: Auto — автоматично вибирати JIT, якщо це можливо, повернутися до інтерпретатора ForceJIT — завжди вибирати JIT, fail, якщо це неможливо ForceInterpreter — завжди вибирати інтерпретатор Test — запустити як з JIT, так і з інтерпретатором і порівняти результати. Зробіть усі невдачі фатальними. За замовчуванням: Авто</translation>
     </message>
     <message>
@@ -432,15 +432,15 @@
         <translation>У деяких випадках (наприклад, складне шкідливе програмне забезпечення, експлойти в графічних файлах тощо) ClamAV використовує спеціальні алгоритми для забезпечення точного виявлення. Ця опція керує алгоритмічним виявленням. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Allow heuristic match to take precedence. When enabled, if a heuristic scan (such as phishingScan) detects a possible virus/phishing it will stop scanning immediately. Recommended, saves CPU scan-time. When disabled, virus/phishing detected by heuristic scans will be reported only at the end of a scan. If an archive contains both a heuristically detected virus/phishing, and a real malware, the real malware will be reported. Keep this disabled if you intend to handle &quot;*.Heuristics.*&quot; viruses differently from &quot;real&quot; malware. If a non-heuristically-detected virus (signature-based) is found first, the scan is interrupted immediately, regardless of this config option. Default: no</source>
+        <source>Allow heuristic match to take precedence. When enabled, if a heuristic scan (such as phishingScan) detects a possible virus/phishing it will stop scanning immediately. Recommended, saves CPU scan-time. When disabled, virus/phishing detected by heuristic scans will be reported only at the end of a scan. If an archive contains both a heuristically detected virus/phishing, and a real malware, the real malware will be reported. Keep this disabled if you intend to handle &quot;*.Heuristics.*&quot; viruses dif‐ ferently from &quot;real&quot; malware. If a non-heuristically-detected virus (signature-based) is found first, the scan is interrupted immediately, regardless of this config option. Default: no</source>
         <translation>Дозволити евристичному збігу мати пріоритет. Якщо ввімкнено, якщо евристичне сканування (наприклад, phishingScan) виявить можливий вірус/фішинг, воно негайно припинить сканування. Рекомендовано, економить час сканування ЦП. Якщо вимкнено, віруси/фішинг, виявлені під час евристичного сканування, повідомлятимуть лише наприкінці сканування. Якщо архів містить і евристично виявлений вірус/фішинг, і справжнє зловмисне програмне забезпечення, буде повідомлено про справжнє зловмисне програмне забезпечення. Вимкніть цю функцію, якщо ви збираєтеся обробляти віруси «*.Euristics.*» на відміну від «справжнього» шкідливого програмного забезпечення. Якщо першим знайдено неевристично виявлений вірус (на основі сигнатур), сканування негайно переривається, незалежно від цього параметра конфігурації. За замовчуванням: немає</translation>
     </message>
     <message>
-        <source>PE stands for Portable Executable - it&apos;s an executable file format used in all 32 and 64-bit versions of Windows operating systems. This option allows ClamAV to perform a deeper analysis of executable files and it&apos;s also required for decompression of popular executable packers such as UPX. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>PE stands for Portable Executable - it&apos;s an executable file for‐ mat used in all 32 and 64-bit versions of Windows operating sys‐ tems. This option allows ClamAV to perform a deeper analysis of executable files and it&apos;s also required for decompression of pop‐ ular executable packers such as UPX. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>PE означає Portable Executable — це формат виконуваного файлу, який використовується у всіх 32- та 64-розрядних версіях операційних систем Windows. Ця опція дозволяє ClamAV виконувати глибший аналіз виконуваних файлів, а також потрібна для декомпресії популярних пакувальників виконуваних файлів, таких як UPX. Якщо вимкнути цю опцію, вихідні файли все одно скануватимуться, але без додаткової обробки. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Executable and Linking Format is a standard format for UN*X executables. This option allows you to control the scanning of ELF files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>Executable and Linking Format is a standard format for UN*X exe‐ cutables. This option allows you to control the scanning of ELF files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>Формат виконуваних файлів і зв’язків — це стандартний формат для виконуваних файлів UN*X. Цей параметр дозволяє контролювати сканування файлів ELF. Якщо вимкнути цю опцію, вихідні файли все одно скануватимуться, але без додаткової обробки. За замовчуванням: так</translation>
     </message>
     <message>
@@ -448,7 +448,7 @@
         <translation>Увімкнути сканування поштових файлів. Якщо вимкнути цю опцію, вихідні файли все одно скануватимуться, але без аналізу окремих повідомлень/вкладень. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Scan RFC1341 messages split over many emails. You will need to periodically clean up $TemporaryDirectory/clamav-partial directory. WARNING: This option may open your system to a DoS attack. Never use it on loaded servers. Default: no</source>
+        <source>Scan RFC1341 messages split over many emails. You will need to periodically clean up $TemporaryDirectory/clamav-partial direc‐ tory. WARNING: This option may open your system to a DoS attack. Never use it on loaded servers. Default: no</source>
         <translation>Сканувати повідомлення RFC1341, розділені на багато листів. Вам потрібно буде періодично очищати каталог $TemporaryDirectory/clamav-partial. ПОПЕРЕДЖЕННЯ. Ця опція може відкрити вашу систему для DoS-атаки. Ніколи не використовуйте його на завантажених серверах. За замовчуванням: немає</translation>
     </message>
     <message>
@@ -456,7 +456,7 @@
         <translation>Увімкнути виявлення фішингу електронної пошти на основі підпису. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Enable URL signature-based phishing detection (Heuristics.Phishing.Email.*) Default: yes</source>
+        <source>Enable URL signature-based phishing detection (Heuristics.Phish‐ ing.Email.*) Default: yes</source>
         <translation>Увімкнути виявлення фішингу на основі підпису URL-адреси (Euristics.Phishing.Email.*) Типове значення: так</translation>
     </message>
     <message>
@@ -484,11 +484,11 @@
         <translation>Якщо цей параметр увімкнено, модуль DLP шукатиме дійсні SSN у форматі xxxyyzzzz. За замовчуванням: Ні</translation>
     </message>
     <message>
-        <source>Perform HTML/JavaScript/ScriptEncoder normalisation and decryption. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>Perform HTML/JavaScript/ScriptEncoder normalisation and decryp‐ tion. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>Виконайте нормалізацію та дешифрування HTML/JavaScript/Script Encoder. Якщо вимкнути цю опцію, вихідні файли все одно скануватимуться, але без додаткової обробки. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>This option enables scanning of OLE2 files, such as Microsoft Office documents and .msi files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>This option enables scanning of OLE2 files, such as Microsoft Of‐ fice documents and .msi files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>Цей параметр дозволяє сканувати файли OLE2, наприклад документи Microsoft Office і файли .msi. Якщо вимкнути цю опцію, вихідні файли все одно скануватимуться, але без додаткової обробки. За замовчуванням: так</translation>
     </message>
     <message>
@@ -520,7 +520,7 @@
         <translation>Ця опція дозволяє сканувати зображення (графіку). Якщо вимкнути цю опцію, оригінальні файли все одно будуть скануватися, але без розпакування та додаткової обробки. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>This option enables detection by calculating a fuzzy hash of image (graphics) files. Signatures using image fuzzy hashes typically match files and documents by identifying images embedded or attached to those files. If you turn off this option, then some files may no longer be detected. Default: yes</source>
+        <source>This option enables detection by calculating a fuzzy hash of im‐ age (graphics) files. Signatures using image fuzzy hashes typi‐ cally match files and documents by identifying images embedded or attached to those files. If you turn off this option, then some files may no longer be de‐ tected. Default: yes</source>
         <translation>Цей параметр дозволяє виявлення шляхом обчислення нечіткого хешу файлів зображень (графіки). Підписи з використанням нечітких хешів зображень зазвичай відповідають файлам і документам, ідентифікуючи зображення, вбудовані або прикріплені до цих файлів. Якщо вимкнути цей параметр, деякі файли можуть більше не виявлятися. За замовчуванням: так</translation>
     </message>
     <message>
@@ -544,7 +544,7 @@
         <translation>Сповіщення про зашифровані документи (зашифровані .pdf). За замовчуванням: немає</translation>
     </message>
     <message>
-        <source>Alert on OLE2 files containing VBA macros (Heuristics.OLE2.ContainsMacros). Default: no</source>
+        <source>Alert on OLE2 files containing VBA macros (Heuristics.OLE2.Con‐ tainsMacros). Default: no</source>
         <translation>Сповіщення про файли OLE2, що містять макроси VBA (Heuristics.OLE2.ContainsMacros). За замовчуванням: немає</translation>
     </message>
     <message>
@@ -564,7 +564,7 @@
         <translation>Сповіщення про необроблені файли зображень DMG, які містять перетини розділів. За замовчуванням: немає</translation>
     </message>
     <message>
-        <source>This option allows you to disable the caching feature of the engine. By default, the engine will store an MD5 in a cache of any files that are not flagged as virus or that hit limits checks. Warning: Disabling the cache will have a negative performance impact on large scans. Default: no</source>
+        <source>This option allows you to disable the caching feature of the en‐ gine. By default, the engine will store an MD5 in a cache of any files that are not flagged as virus or that hit limits checks. Warning: Disabling the cache will have a negative performance impact on large scans. Default: no</source>
         <translation>Цей параметр дозволяє вимкнути функцію кешування двигуна. За замовчуванням механізм зберігатиме MD5 у кеш-пам’яті будь-яких файлів, які не позначено як вірус або які потрапили під обмеження. Попередження: вимкнення кешу матиме негативний вплив на продуктивність великих сканувань. За замовчуванням: немає</translation>
     </message>
     <message>
@@ -576,19 +576,19 @@
         <translation>Цей параметр змушує сканування пам’яті або вкладених карт створювати дамп вмісту на диск. Якщо ввімкнути цю опцію, на диск буде записано більше даних і стане доступним, якщо ввімкнуто параметр тимчасового відпустки, ціною збільшення кількості записів на диск. За замовчуванням: немає</translation>
     </message>
     <message>
-        <source>This option sets the maximum amount of time a scan may take to complete. The value is in milliseconds. The value of 0 disables the limit. WARNING: disabling this limit or setting it too high may result allow scanning of certain files to lock up the scanning process/threads resulting in a Denial of Service. Default: 120000</source>
+        <source>This option sets the maximum amount of time a scan may take to complete. The value is in milliseconds. The value of 0 disables the limit. WARNING: disabling this limit or setting it too high may result allow scanning of certain files to lock up the scan‐ ning process/threads resulting in a Denial of Service. Default: 120000</source>
         <translation>Ця опція встановлює максимальний час сканування. Значення в мілісекундах. Значення 0 вимикає обмеження. ПОПЕРЕДЖЕННЯ: вимкнення цього обмеження або встановлення його занадто високого рівня може призвести до дозволу сканування певних файлів, щоб заблокувати процес/потоки сканування, що призведе до відмови в обслуговуванні. Типове значення: 120000</translation>
     </message>
     <message>
-        <source>Sets the maximum amount of data to be scanned for each input file. Archives and other containers are recursively extracted and scanned up to this value. The size of an archive plus the sum of the sizes of all files within archive count toward the scan size. For example, a 1M uncompressed archive containing a single 1M inner file counts as 2M toward the max scan size. Warning: disabling this limit or setting it too high may result in severe damage to the system. Default: 400M</source>
+        <source>Sets the maximum amount of data to be scanned for each input file. Archives and other containers are recursively extracted and scanned up to this value. The size of an archive plus the sum of the sizes of all files within archive count toward the scan size. For example, a 1M uncompressed archive containing a single 1M in‐ ner file counts as 2M toward the max scan size. Warning: dis‐ abling this limit or setting it too high may result in severe damage to the system. Default: 400M</source>
         <translation>Встановлює максимальний обсяг даних для сканування для кожного вхідного файлу. Архіви та інші контейнери рекурсивно витягуються та скануються до цього значення. Розмір архіву плюс сума розмірів усіх файлів в архіві враховуються до розміру сканування. Наприклад, 1 Мб нестисненого архіву, що містить один внутрішній файл розміром 1 Мб, зараховується як 2 Мб до максимального розміру сканування. Попередження: вимкнення цього обмеження або встановлення його занадто високого рівня може призвести до серйозних пошкоджень системи. За замовчуванням: 400 млн</translation>
     </message>
     <message>
-        <source>Files larger than this limit won&apos;t be scanned. Affects the input file itself as well as files contained inside it (when the input file is an archive, a document or some other kind of container). Warning: disabling this limit or setting it too high may result in severe damage to the system. Technical design limitations prevent ClamAV from scanning files greater than 2 GB at this time. Default: 100M</source>
+        <source>Files larger than this limit won&apos;t be scanned. Affects the input file itself as well as files contained inside it (when the input file is an archive, a document or some other kind of container). Warning: disabling this limit or setting it too high may result in severe damage to the system. Technical design limitations pre‐ vent ClamAV from scanning files greater than 2 GB at this time. Default: 100M</source>
         <translation>Файли, розмір яких перевищує це обмеження, не скануватимуться. Впливає на сам вхідний файл, а також на файли, що містяться в ньому (якщо вхідний файл є архівом, документом або іншим типом контейнера). Попередження: вимкнення цього обмеження або його встановлення занадто високим може призвести до серйозних пошкоджень системи. Технічні обмеження дизайну перешкоджають ClamAV сканувати файли розміром понад 2 ГБ наразі. За замовчуванням: 100M</translation>
     </message>
     <message>
-        <source>Nested archives are scanned recursively, e.g. if a Zip archive contains a RAR file, all files within it will also be scanned. This options specifies how deeply the process should be continued. Warning: setting this limit too high may result in severe damage to the system. Default: 17</source>
+        <source>Nested archives are scanned recursively, e.g. if a Zip archive contains a RAR file, all files within it will also be scanned. This options specifies how deeply the process should be contin‐ ued. Warning: setting this limit too high may result in severe damage to the system. Default: 17</source>
         <translation>Вкладені архіви скануються рекурсивно, напр. якщо Zip-архів містить файл RAR, усі файли в ньому також будуть проскановані. Цей параметр визначає, наскільки глибоко має бути продовжений процес. Попередження: встановлення занадто високого обмеження може призвести до серйозних пошкоджень системи. Типове значення: 17</translation>
     </message>
     <message>
@@ -612,7 +612,7 @@
         <translation>Цей параметр встановлює максимальний розмір файлу сценарію для нормалізації. Вміст сценарію, більший за це значення, не нормалізується чи сканується. Негативні значення не допускаються. За замовчуванням: 20M</translation>
     </message>
     <message>
-        <source>This option sets the maximum size of a ZIP file to reanalyze type recognition. ZIP files larger than this value will skip the step to potentially reanalyze as PE. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 1M</source>
+        <source>This option sets the maximum size of a ZIP file to reanalyze type recognition. ZIP files larger than this value will skip the step to poten‐ tially reanalyze as PE. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 1M</source>
         <translation>Цей параметр встановлює максимальний розмір ZIP-файлу для повторного аналізу розпізнавання типу. ZIP-файли, розмір яких перевищує це значення, пропускатимуть крок можливого повторного аналізу як PE. Негативні значення не допускаються. ПОПЕРЕДЖЕННЯ: встановлення цього обмеження занадто високе може призвести до серйозних пошкоджень або негативних наслідків. За замовчуванням: 1M</translation>
     </message>
     <message>
@@ -624,15 +624,15 @@
         <translation>Цей параметр встановлює максимальну кількість піктограм у PE, які потрібно сканувати. PE-файли з більшою кількістю піктограм, ніж це значення, матимуть скановані піктограми зі значенням. Негативні значення не допускаються. ПОПЕРЕДЖЕННЯ: встановлення цього обмеження занадто високе може призвести до серйозних пошкоджень або негативних наслідків. Типове значення: 100</translation>
     </message>
     <message>
-        <source>This option sets the maximum recursive calls to HWP3 parsing function. HWP3 files using more than this limit will be terminated and alert the user. Scans will be unable to scan any HWP3 attachments if the recursive limit is reached. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 16</source>
+        <source>This option sets the maximum recursive calls to HWP3 parsing function. HWP3 files using more than this limit will be terminated and alert the user. Scans will be unable to scan any HWP3 attachments if the recur‐ sive limit is reached. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 16</source>
         <translation>Цей параметр встановлює максимальну кількість рекурсивних викликів функції аналізу HWP3. Файли HWP3, які використовують більше цього ліміту, будуть закриті, про що користувач попередить. Сканування не зможе сканувати будь-які вкладення HWP3, якщо досягнуто обмеження рекурсивності. Негативні значення не допускаються. ПОПЕРЕДЖЕННЯ: встановлення цього обмеження занадто високе може призвести до серйозних пошкоджень або негативних наслідків. Типове значення: 16</translation>
     </message>
     <message>
-        <source>This option sets the maximum calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit, see the PCRE documentation. Negative values are not allowed. WARNING: setting this limit too high may severely impact performance. Default: 10000</source>
+        <source>This option sets the maximum calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit, see the PCRE documentation. Negative values are not allowed. WARNING: setting this limit too high may severely impact perfor‐ mance. Default: 10000</source>
         <translation>Цей параметр встановлює максимальну кількість викликів функції збігу PCRE під час збігу регулярного виразу. Екземпляри, які використовують більше, ніж це обмеження, буде припинено та сповіщено користувача, але сканування продовжиться. Додаткову інформацію про match_limit див. у документації PCRE. Негативні значення не допускаються. ПОПЕРЕДЖЕННЯ: встановлення занадто високого обмеження може серйозно вплинути на продуктивність. Типове значення: 10000</translation>
     </message>
     <message>
-        <source>This option sets the maximum recursive calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit_recursion, see the PCRE documentation. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. WARNING: setting this limit too high may severely impact performance. Default: 2000</source>
+        <source>This option sets the maximum recursive calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit_recursion, see the PCRE docu‐ mentation. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. WARNING: setting this limit too high may severely impact perfor‐ mance. Default: 2000</source>
         <translation>Цей параметр встановлює максимальну кількість рекурсивних викликів функції збігу PCRE під час зіставлення регулярного виразу. Екземпляри, які використовують більше, ніж це обмеження, буде припинено та сповіщено користувача, але сканування продовжиться. Додаткову інформацію про match_limit_recursion див. у документації PCRE. Від’ємні значення не допускаються, а значення &gt; PCREMatchLimit є зайвими. ПОПЕРЕДЖЕННЯ: встановлення занадто високого обмеження може серйозно вплинути на продуктивність. Типове значення: 2000</translation>
     </message>
     <message>
@@ -640,7 +640,7 @@
         <translation>Цей параметр встановлює максимальний розмір файлу, для якого виконуватимуться субсиги PCRE. Файли, що перевищують це обмеження, не виконуватимуть субсиг PCRE, якщо субсиг не буде включено до меншого буфера. Негативні значення не допускаються. Встановлення цього значення на нуль вимикає обмеження. ПОПЕРЕДЖЕННЯ: встановлення занадто високого обмеження або його вимкнення може серйозно вплинути на продуктивність. За замовчуванням: 100M</translation>
     </message>
     <message>
-        <source>With this option you can exclude the root UID (0). Processes run under root will be able to access all files without triggering scans or permission denied events. Note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeRootUID is not guaranteed to prevent every access by the root user from triggering a scan (unless OnAccessPrevention is enabled). Default: no</source>
+        <source>With this option you can exclude the root UID (0). Processes run under root will be able to access all files without triggering scans or permission denied events. Note that if clamd cannot check the uid of the process that gen‐ erated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will per‐ form a scan. Thus, setting OnAccessExcludeRootUID is not guaran‐ teed to prevent every access by the root user from triggering a scan (unless OnAccessPrevention is enabled). Default: no</source>
         <translation>За допомогою цього параметра ви можете виключити кореневий UID (0). Процеси, запущені під адміністратором, матимуть доступ до всіх файлів без ініціювання сканування або подій відмови у дозволі. Зауважте, що якщо clamd не може перевірити uid процесу, який згенерував подію сканування під час доступу (наприклад, через те, що OnAccessPrevention не було ввімкнено, і процес уже завершив роботу), clamd виконає сканування. Таким чином, налаштування OnAccessExcludeRootUID не гарантує запобігання запуску сканування кожним доступом користувача root (якщо не ввімкнено OnAccessPrevention). За замовчуванням: немає</translation>
     </message>
     <message>
@@ -648,7 +648,7 @@
         <translation>Файли, розмір яких перевищує це значення, не скануватимуться під час доступу. За замовчуванням: 5M</translation>
     </message>
     <message>
-        <source>Max number of scanning threads to allocate to the OnAccess thread pool at startup. These threads are the ones responsible for creating a connection with the daemon and kicking off scanning after an event has been processed. To prevent clamonacc from consuming all clamd&apos;s resources keep this lower than clamd&apos;s max threads. Default: 5</source>
+        <source>Max number of scanning threads to allocate to the OnAccess thread pool at startup. These threads are the ones responsible for cre‐ ating a connection with the daemon and kicking off scanning after an event has been processed. To prevent clamonacc from consuming all clamd&apos;s resources keep this lower than clamd&apos;s max threads. Default: 5</source>
         <translation>Максимальна кількість потоків сканування для виділення пулу потоків OnAccess під час запуску. Ці потоки відповідають за встановлення з’єднання з демоном і запуск сканування після обробки події. Щоб запобігти споживанню clamonacc усіх ресурсів clamd, тримайте це значення нижче максимального значення потоків clamd. Типове значення: 5</translation>
     </message>
     <message>
@@ -656,7 +656,7 @@
         <translation>Максимальний час (у мілісекундах), який клієнт OnAccess повинен витрачати на кожну спробу підключення, надсилання та отримання під час спілкування з clamd через curl. За замовчуванням: 5000 (5 секунд)</translation>
     </message>
     <message>
-        <source>Specifies a mount point (including all files and directories under it), which should be scanned on access. This option can be used multiple times. Default: disabled</source>
+        <source>Specifies a mount point (including all files and directories un‐ der it), which should be scanned on access. This option can be used multiple times. Default: disabled</source>
         <translation>Визначає точку монтування (включно з усіма файлами та каталогами), яку слід сканувати під час доступу. Цю опцію можна використовувати кілька разів. За замовчуванням: вимкнено</translation>
     </message>
     <message>
@@ -672,7 +672,7 @@
         <translation>Скільки разів клієнт OnAccess повторює невдалу спробу сканування через проблеми з підключенням (або інші проблеми). Типове значення: 0</translation>
     </message>
     <message>
-        <source>When using prevention, if this option is turned on, any errors that occur during scanning will result in the event attempt being denied. This could potentially lead to unwanted system behaviour with certain configurations, so the client defaults this to off and prefers allowing access events in case of scan or connection error. Default: no</source>
+        <source>When using prevention, if this option is turned on, any errors that occur during scanning will result in the event attempt be‐ ing denied. This could potentially lead to unwanted system behav‐ iour with certain configurations, so the client defaults this to off and prefers allowing access events in case of scan or connec‐ tion error. Default: no</source>
         <translation>Під час використання запобігання, якщо цей параметр увімкнено, будь-які помилки, що виникають під час сканування, призведуть до відхилення спроби події. Це потенційно може призвести до небажаної поведінки системи з певними конфігураціями, тому клієнт за замовчуванням вимикає це значення та надає перевагу дозволу подій доступу у разі сканування або помилки з’єднання. За замовчуванням: немає</translation>
     </message>
     <message>
@@ -860,31 +860,31 @@
         <translation>Встановлює групу власників сокета Unix. За замовчуванням: основна група користувача, який запускає clamd.</translation>
     </message>
     <message>
-        <source>Enables the SHUTDOWN command. Setting this to no prevents a client to stop clamd via the protocol. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the SHUTDOWN command. Setting this to no prevents a client to stop clamd via the protocol. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Вмикає команду SHUTDOWN. Якщо встановити значення «ні», клієнт не зможе зупинити clamd через протокол. Якщо вимкнено, clamd відповідає на цю команду COMMAND UN-AVAILABLE. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Enables the RELOAD command. Setting this to no prevents a client to reload the database. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the RELOAD command. Setting this to no prevents a client to reload the database. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Вмикає команду RELOAD. Якщо встановити значення «ні», клієнт не зможе перезавантажити базу даних. Якщо вимкнено, clamd відповідає на цю команду COMMAND UNAVAILABLE. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Enables the VERSION command. Setting this to no prevents a client from querying version information. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the VERSION command. Setting this to no prevents a client from querying version information. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Вмикає команду VERSION. Якщо встановити значення «ні», клієнт не зможе запитувати інформацію про версію. Якщо вимкнено, clamd відповідає на цю команду COMMAND UN-AVAILABLE. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Enables the STATS command. Setting this to no prevents a client from querying statistics. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the STATS command. Setting this to no prevents a client from querying statistics. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Вмикає команду STATS. Якщо встановити значення «ні», клієнт не зможе запитувати статистику. Якщо вимкнено, clamd відповідає на цю команду COMMAND UN-AVAILABLE. За замовчуванням: так</translation>
     </message>
     <message>
-        <source>Exclude a specific PUA category. This directive can be used multiple times. See https://docs.clamav.net/faq/faq-pua.html for the complete list of PUA categories. Default: disabled</source>
+        <source>Exclude a specific PUA category. This directive can be used mul‐ tiple times. See https://docs.clamav.net/faq/faq-pua.html for the complete list of PUA categories. Default: disabled</source>
         <translation>Виключити певну категорію потенційно потенційно небезпечних застосувань (PUA). Цю директиву можна використовувати кілька разів. Повний список категорій потенційно небезпечних застосувань див. за посиланням https://docs.clamav.net/faq/faq-pua.html. За замовчуванням: вимкнено.</translation>
     </message>
     <message>
-        <source>With this option you can exclude specific UIDs. Processes with these UIDs will be able to access all files without triggering scans or permission denied events. This option can be used multiple times (one per line). Note: using a value of 0 on any line will disable this option entirely. To exclude the root UID (0) please enable the OnAccessExcludeRootUID option. Also note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeUID is not guaranteed to prevent every access by the specified uid from triggering a scan (unless OnAccessPrevention is enabled). Default: disabled</source>
+        <source>With this option you can exclude specific UIDs. Processes with these UIDs will be able to access all files without triggering scans or permission denied events. This option can be used multiple times (one per line). Note: using a value of 0 on any line will disable this option en‐ tirely. To exclude the root UID (0) please enable the OnAccessEx‐ cludeRootUID option. Also note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPreven‐ tion was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeUID is not guaran‐ teed to prevent every access by the specified uid from triggering a scan (unless OnAccessPrevention is enabled). Default: disabled</source>
         <translation>За допомогою цієї опції ви можете виключити певні UID. Процеси з цими UID зможуть отримувати доступ до всіх файлів без запуску сканування або подій відмови в доступі. Цю опцію можна використовувати кілька разів (по одному на рядок). Примітка: використання значення 0 у будь-якому рядку повністю вимкне цю опцію. Щоб виключити кореневий UID (0), увімкніть опцію OnAccessExcludeRootUID. Також зверніть увагу, що якщо clamd не може перевірити uid процесу, який генерував подію сканування під час доступу (наприклад, тому що OnAccessPrevention не було ввімкнено, а процес вже завершився), clamd виконає сканування. Таким чином, встановлення OnAccessExcludeUID не гарантує запобігання кожному доступу зазначеного uid запуску сканування (якщо OnAccessPrevention не ввімкнено). За замовчуванням: вимкнено</translation>
     </message>
     <message>
-        <source>This option allows exclusions via user names when using the on- access scanning client. It can be used multiple times, and has the same potential race condition limitations of the OnAccessExcludeUID option. Default: disabled</source>
+        <source>This option allows exclusions via user names when using the on- access scanning client. It can be used multiple times, and has the same potential race condition limitations of the OnAccessEx‐ cludeUID option. Default: disabled</source>
         <translation>Цей параметр дозволяє виключення за іменами користувачів під час використання клієнта сканування під час доступу. Його можна використовувати кілька разів і він має ті ж потенційні обмеження щодо умов змагання, що й параметр OnAccessExcludeUID. За замовчуванням: вимкнено.</translation>
     </message>
 </context>

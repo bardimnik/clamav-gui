@@ -38,8 +38,12 @@ setupTab::setupTab(QWidget* parent, setupFileHandler* setupFile) : QWidget(paren
     connect(manager,SIGNAL(finished(QNetworkReply*)),SLOT(slot_requestFinished(QNetworkReply*)));
     manager->get(QNetworkRequest(QUrl("https://www.clamav.net/download")));
 
+    eicarManager = new QNetworkAccessManager(this);
+    connect(eicarManager,SIGNAL(finished(QNetworkReply*)),SLOT(slot_eicarRequestFinished(QNetworkReply*)));
+
     findTranslation();
     slot_updateSystemInfo();
+    slot_filemanagerComboBoxChanged(0);
     m_suppressMessage = false;
 }
 
@@ -78,14 +82,12 @@ void setupTab::slot_updateSystemInfo()
         m_ui.databaseMainFile->setText(m_setupFile->getSectionValue("Updater", "MainVersion"));
         m_ui.databaseDailyFile->setText(m_setupFile->getSectionValue("Updater", "DailyVersion"));
         m_ui.databaseBytecodeFile->setText(m_setupFile->getSectionValue("Updater", "BytecodeVersion"));
-
-        QString value = m_setupFile->getSectionValue("Updater", "DailyVersion");
-        QString scannerVersion = m_setupFile->getSectionValue("Updater", "Version");
-        scannerVersion = scannerVersion.replace("Scanner ", "");
-        value = value.mid(value.indexOf(" "), value.indexOf(",") - value.indexOf(" "));
-        systemInfo = "<div style='font-size:12px;line-height:20px;'><b>" + tr("Scanner:") + " <font color='navy'>" + scannerVersion +
-                     "</font><br>" + tr("Database:") + " <font color='navy'>" + value + "</font><br>";
-        systemInfo += tr("Date:") + " <font color='navy'>" + m_setupFile->getSectionValue("Updater", "LastUpdate") + "</font></b></div>";
+        m_ui.databasePath->setToolTip(m_ui.databasePath->text());
+        m_ui.databaseLastUpdate->setToolTip(m_ui.databaseLastUpdate->text());
+        m_ui.databaseMainFile->setToolTip(m_ui.databaseMainFile->text());
+        m_ui.databaseDailyFile->setToolTip(m_ui.databaseDailyFile->text());
+        m_ui.databaseBytecodeFile->setToolTip(m_ui.databaseBytecodeFile->text());
+        systemInfo = getClamAVVersion();
         emit sendSystemInfo(systemInfo);
     }
 
@@ -208,7 +210,10 @@ void setupTab::slot_requestFinished(QNetworkReply * reply)
 {
     int pos, len, ltsCount = 0;
     QString ltsVersions = "n/a";
-    m_ui.clamavInstalled->setText(m_setupFile->getSectionValue("Updater","Version").trimmed().replace("Scanner ",""));
+    QString version = m_setupFile->getSectionValue("Updater","Version").trimmed().replace("Scanner ","");
+    if (version.indexOf("ClamAV") != -1) version = version.replace("ClamAV","");
+    m_ui.clamavInstalled->setText(version);
+    m_setupFile->setSectionValue("Updater","Version",version);
 
     if(reply->error())
     {
@@ -248,6 +253,122 @@ void setupTab::slot_requestFinished(QNetworkReply * reply)
     }
 
     reply->deleteLater();
+}
+
+void setupTab::slot_eicarRequestFinished(QNetworkReply *reply)
+{
+    if(reply->error())
+    {
+        QMessageBox::information(this,"ERROR",reply->errorString());
+    }
+    else
+    {
+        QStringList parameters;
+        QString replyString = reply->readAll();
+        QFile file(QDir::homePath() + "/.cache/eicartest/eicar.com.txt");
+
+        if (file.open(QIODevice::Text|QIODevice::WriteOnly))
+        {
+            QTextStream stream(&file);
+            stream << replyString;
+            file.close();
+        }
+
+        assembleScanParameters(m_setupFile,&parameters);
+
+        parameters << QDir::homePath() + "/.cache/eicartest/eicar.com.txt";
+
+        scheduleScanObject * scanObject = new scheduleScanObject(this,"Eicar Test",parameters);
+        connect(scanObject,SIGNAL(sendStatusReport(int,QString,QString)),this,SLOT(slot_eicarTestStatusReport(int,QString,QString)));
+        scanObject->setWindowTitle("EICAR Test");
+        scanObject->setWindowIcon(QIcon(":/icons/icons/media.png"));
+        scanObject->setModal(true);
+        scanObject->exec();
+        delete scanObject;
+    }
+}
+
+void setupTab::slot_addRemoveFilemanagerIntegrationButtonClicked()
+{
+    switch (m_ui.filemanagerComboBox->currentIndex())
+    {
+        case 0  :   if (serviceMenuConfigPresent("dolphin") == false)
+                        addServiceMenuDolphin();
+                    else
+                        removeServiceMenuDolphin();
+                    slot_filemanagerComboBoxChanged(0);
+            break;
+        case 1  :   if (serviceMenuConfigPresent("nemo") == false)
+                        addServiceMenuNemo();
+                    else
+                        removeServiceMenuNemo();
+                    slot_filemanagerComboBoxChanged(1);
+            break;
+        case 2  :   if (serviceMenuConfigPresent("gnome-commander") == false)
+                        addServiceMenuGnomeCommander();
+                    else
+                        removeServiceMenuGnomeCommander();
+                    slot_filemanagerComboBoxChanged(2);
+            break;
+    }
+}
+
+void setupTab::slot_filemanagerComboBoxChanged(int value)
+{
+    QString labelText = "";
+    QIcon addIcon(":/icons/icons/add.png");
+    QIcon delIcon(":/icons/icons/trash-can.png");
+
+    switch (value)
+    {
+        case 0  :   serviceMenuConfigPresent("dolphin") == true?labelText = "remove":labelText = "add";
+            break;
+        case 1  : serviceMenuConfigPresent("nemo") == true?labelText = "remove":labelText = "add";
+            break;
+        case 2  : serviceMenuConfigPresent("gnome-commander") == true?labelText = "remove":labelText = "add";
+            break;
+    }
+
+    m_ui.addIntegrationPushButton->setText(tr(QString(labelText).toLocal8Bit()));
+    labelText == "add"?m_ui.addIntegrationPushButton->setIcon(addIcon):m_ui.addIntegrationPushButton->setIcon(delIcon);
+
+}
+
+void setupTab::slot_startEicarTest()
+{
+    QDir eicarTestDir(QDir::homePath() + "/.cache/eicartest");
+    eicarTestDir.mkpath(QDir::homePath() + "/.cache/eicartest");
+
+    eicarManager->get(QNetworkRequest(QUrl("https://secure.eicar.org/eicar.com.txt")));
+}
+
+void setupTab::slot_eicarTestStatusReport(int rc, QString text1, QString text2)
+{
+    Q_UNUSED(text1);
+    Q_UNUSED(text2);
+
+    if (QFileInfo::exists(QDir::homePath() + "/.cache/eicartest/eicar.com.txt"))
+    {
+        QFile eraseFile(QDir::homePath() + "/.cache/eicartest/eicar.com.txt");
+        eraseFile.remove();
+    }
+
+    if (rc == 2)
+    {
+        QMessageBox::information(this,"EICAR-TEST",tr("Eicar-Test finished successfully!"));
+        m_ui.eicarTestResultButton->setIcon(QIcon(":/icons/icons/create.png"));
+    }
+    else {
+        if (rc == 1)
+        {
+            QMessageBox::warning(this,"EICAR-TEST",tr("Eica-Test finished with an error!\nThe test was interrupted by a user action."));
+            m_ui.eicarTestResultButton->setIcon(QIcon(":/icons/icons/cancel.png"));
+        }
+        else {
+            QMessageBox::warning(this,"EICAR-TEST",tr("Eica-Test finished with an error!"));
+            m_ui.eicarTestResultButton->setIcon(QIcon(":/icons/icons/cancel.png"));
+        }
+    }
 }
 
 void setupTab::findTranslation()

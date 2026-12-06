@@ -1,3 +1,53 @@
+* Sun Dec 6 2026 - Version 1.5.1-rus.1
+- Fork synced with upstream ClamAV-GUI 1.5.1.
+- Russian localization regenerated with Qt Linguist (586 messages, 100% translated), Russian man page and language icon kept.
+- Security hardening preserved: no temporary shell scripts under ~/.clamav-gui (processes are started with argument lists), strict PID/profile-name validation, no world-writable log files.
+- Arch packaging (arch/PKGBUILD, arch/build-local.sh) updated to 1.5.1; CMake/CPack version bumped to 1.5.1.
+
+* Tue Nov 17 2026 – Version 1.5.1
+– Fixed an issue with determining the database directory in the first-run dialog box. Previously installed signatures were not detected correctly.
+
+* Sat Oct 10 2026 - Version 1.5.0 updated
+- The sources didn't compile with QT5. Made some changes to toolbox.h and toolbox.cpp.
+
+* Thu Oct 8 2026 - Version 1.5.0
+- Added a merge request and fixed an issue regarding the PUA handling.
+- Changed the layout for profile tab, scheduler tab and clamd tab.
+- Fixed an issue regarding the restart script for clamd and clamonacc after configuration changes.
+- Added a filter option for scan options in the Profile Wizard Dialog.
+- Fixed an issue regarding the preinitialization of the profile wizard dialog on new profiles.
+
+* Wed Oct 7 2026 - Version 1.4.9
+- Fixed an issue with the version information displayed on the left side under the logo.
+- Made changes (again) to the layout of the setup tab.
+- Made changes to the layout of the scan tab.
+- Made changes to the scheduler tab.
+
+* Mon Oct 5 2026 - Version 1.4.8
+- Fixed an issue in the profile manager.
+- Fixed an issue in the creation of the filemanager integration.
+- Created in the toolbox a function for assembling the selected scan parameters used in main.cpp, clamav_gui.cpp, scheduler.cpp and profile manager.
+- Added a "Eicar Test" to the setup tab. This test downloads a virus test file from the Eicar homepage and startet a scan run on this file
+- for testing the virus database and the scanning engin of clamav.
+
+* Mon Sep 28 2026 - Version 1.4.7 updated
+- Changed the arrangement of the elements in the setup tab
+- updated the translation files
+
+* Fri Sep 25 2026 - Version 1.4.7
+- Made changes to the filemanager integation for Dolphin, Nemo and GNome-Commander. Filemanager integration
+- is added during the first run of the application for already installed filemanagers. Nevertheless you can
+- add or remove the integration for a given filemanager in the setup tab.
+- Update of the translation files.
+
+* Thu Sep 17 2026 - Version 1.4.6 updated
+- Changed old "NULL" with "nullptr".
+- Fixed some typos in the translation.
+- Fixed a readAllStandardOutput to readAllStandardError in the ErrorHandler Routine.
+
+* Fri Sep 4 2026 - Version 1.4.6 updated
+- Changed in toolbox.cpp the use of QtEnvironment to the older getEnv to keep the code compiling in QT5 and Qt6.
+
 * Thu Sep 3 2026 - Version 1.4.6
 - Complete code review and clean up.
 
@@ -7,7 +57,7 @@
 * Sat Aug 1 2026 - Version 1.4.4
 - Fixed an error in the "Re-Read Function" for the clamd.conf parameters.
 
-*Fri Jul 31 2026 - Version 1.4.3
+* Fri Jul 31 2026 - Version 1.4.3
 - Modification made for the show/hide behaviour of the main window for the inital run (setup/config) and the standard operation.
 - The routine for parsing the available options for the clamd.conf file was compromised by a version of "man" used by Manjero Linux.
 - This caused a segmentation fault. Changed the parser in a way that the output of the "man clamd.conf" command is normalized to

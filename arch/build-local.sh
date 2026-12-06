@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PKGNAME="clamav-gui"
-PKGVER="1.4.6"
+PKGVER="1.5.1"
 PKGREL="1"
 OUTDIR="$SCRIPT_DIR"
 
@@ -25,7 +25,7 @@ pkgver=${PKGVER}
 pkgrel=${PKGREL}
 pkgdesc="Graphical Interface for ClamAV Antivirus"
 arch=(x86_64)
-url="https://github.com/wusel1007/clamav-gui"
+url="https://github.com/bardimnik/clamav-gui"
 license=(GPL-3.0-or-later)
 depends=(clamav qt6-base)
 makedepends=(cmake)

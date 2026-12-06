@@ -5,7 +5,7 @@
 
 infoDialog::infoDialog(QWidget* parent) : QWidget(parent)
 {
-    QString version = "1.4.6 (QT5/QT6)";
+    QString version = "1.5.1 (QT5/QT6)";
     QString iconPath;
     if (isRunningInFlatpak())
         iconPath = "/app/usr/share/clamav-gui/";

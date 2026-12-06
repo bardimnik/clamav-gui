@@ -264,15 +264,15 @@
         <translation>此选项允许您更改默认的临时目录。默认值：系统特定（通常为 /tmp 或 /var/tmp）。</translation>
     </message>
     <message>
-        <source>This option allows you to change the default database directory. If you enable it, please make sure it points to the same directory in both clamd and freshclam. Default: defined at configuration (/usr/local/share/clamav)</source>
+        <source>This option allows you to change the default database directory. If you enable it, please make sure it points to the same direc‐ tory in both clamd and freshclam. Default: defined at configuration (/usr/local/share/clamav)</source>
         <translation>此选项允许您更改默认的数据库目录。如果启用它，请确保它在 clamd 和 freshclam 中都指向相同的目录。默认值：在配置时定义（/usr/local/share/clamav）</translation>
     </message>
     <message>
-        <source>Path to a directory containing ClamAV CA certificate files used to verify signed database archives (e.g. CVD files). This directory must already exist, be an absolute path, be readable by freshclam, clamd, clamscan, and sigtool. Default: /etc/clamav/certs</source>
-        <translation>包含用于验证签名数据库存档（例如 CVD 文件）的 ClamAV CA 证书文件的目录路径。此目录必须已存在，为绝对路径，并且可被 freshclam、clamd、clamscan 和 sigtool 读取。默认值：/etc/clamav/certs</translation>
+        <source>Path to a directory containing ClamAV CA certificate files used to verify signed database archives (e.g. CVD files). This direc‐ tory must already exist, be an absolute path, be readable by freshclam, clamd, clamscan, and sigtool. Default: /etc/certs</source>
+        <translation>包含用于验证签名数据库存档（例如 CVD 文件）的 ClamAV CA 证书文件的目录路径。此目录必须已存在，为绝对路径，并且可被 freshclam、clamd、clamscan 和 sigtool 读取。默认值：/etc/certs</translation>
     </message>
     <message>
-        <source>Enforce FIPS-like limits on using hash algorithms for cryptographic purposes. Will disable MD5 &amp; SHA1 FP sigs and will require &apos;.sign&apos; files to verify CVD authenticity. Default: no</source>
+        <source>Enforce FIPS-like limits on using hash algorithms for crypto‐ graphic purposes. Will disable MD5 &amp; SHA1 FP sigs and will re‐ quire &apos;.sign&apos; files to verify CVD authenticity. Default: no</source>
         <translation>对用于加密目的的哈希算法实施类似 FIPS 的限制。将禁用 MD5 和 SHA1 的误报签名，并将需要 &apos;.sign&apos; 文件来验证 CVD 的真实性。默认值：no</translation>
     </message>
     <message>
@@ -300,7 +300,7 @@
         <translation>挂起连接队列的最大长度。默认值：200</translation>
     </message>
     <message>
-        <source>Close the STREAM session when the data size limit is exceeded. The value should match your MTA&apos;s limit for the maximum attachment size. Default: 100M</source>
+        <source>Close the STREAM session when the data size limit is exceeded. The value should match your MTA&apos;s limit for the maximum attach‐ ment size. Default: 100M</source>
         <translation>当超过数据大小限制时关闭 STREAM 会话。该值应与您的 MTA 的最大附件大小限制相匹配。默认值：100M</translation>
     </message>
     <message>
@@ -320,11 +320,11 @@
         <translation>此选项指定时间（以秒为单位），在此时间之后，如果客户端未提供任何数据，clamd 应超时。默认值：120</translation>
     </message>
     <message>
-        <source>This option specifies the time (in seconds) after which clamd should timeout if a client doesn&apos;t provide any initial command after connecting. The default is set to 30 to avoid timeouts with TCP sockets when processing large messages. If using a Unix socket, the value can be changed to 5. Note: the timeout for subsequents commands, and/or data chunks is specified by ReadTimeout. Default: 30</source>
+        <source>This option specifies the time (in seconds) after which clamd should timeout if a client doesn&apos;t provide any initial command after connecting. The default is set to 30 to avoid timeouts with TCP sockets when processing large messages. If using a Unix socket, the value can be changed to 5. Note: the timeout for subsequents commands, and/or data chunks is specified by Read‐ Timeout. Default: 30</source>
         <translation>此选项指定时间（以秒为单位），在此时间之后，如果客户端在连接后未提供任何初始命令，clamd 应超时。默认设置为 30，以避免在处理大消息时 TCP 套接字超时。如果使用 Unix 套接字，该值可以更改为 5。注意：后续命令和/或数据块的超时由 ReadTimeout 指定。默认值：30</translation>
     </message>
     <message>
-        <source>This option specifies how long to wait (in milliseconds) if the send buffer is full. Keep this value low to prevent clamd hanging. Default: 500</source>
+        <source>This option specifies how long to wait (in milliseconds) if the send buffer is full. Keep this value low to prevent clamd hang‐ ing. Default: 500</source>
         <translation>此选项指定如果发送缓冲区已满，则等待多长时间（以毫秒为单位）。保持此值较低以防止 clamd 挂起。默认值：500</translation>
     </message>
     <message>
@@ -360,7 +360,7 @@
         <translation>启用非阻塞（多线程/并发）数据库重新加载。此功能将暂时加载第二个扫描引擎，同时使用第一个引擎继续扫描。加载完成后，新引擎接管。一旦所有使用旧引擎的扫描完成，旧引擎将被移除。此功能需要更多 RAM，因此提供此选项，以便用户愿意在重新加载期间阻塞扫描以换取较低的 RAM 需求。默认值：yes</translation>
     </message>
     <message>
-        <source>Execute a command when virus is found. Use the following environment variables to identify the file and virus names: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME In the command string, &apos;%v&apos; will also be replaced with the virus name. Note: The &apos;%f&apos; filename format character has been disabled and will no longer be replaced with the file name, due to command injection security concerns. Use the &apos;CLAM_VIRUSEVENT_FILENAME&apos; environment variable instead. For the same reason, you should NOT use the environment variables in the command directly, but should use it carefully from your executed script. Default: disabled</source>
+        <source>Execute a command when virus is found. Use the following envi‐ ronment variables to identify the file and virus names: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME In the command string, &apos;%v&apos; will also be replaced with the virus name. Note: The &apos;%f&apos; filename format character has been disabled and will no longer be replaced with the file name, due to command in‐ jection security concerns. Use the &apos;CLAM_VIRUSEVENT_FILENAME&apos; environment variable instead. For the same reason, you should NOT use the environment variables in the command directly, but should use it carefully from your executed script. Default: disabled</source>
         <translation>在发现病毒时执行命令。使用以下环境变量来标识文件和病毒名称：- $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME。在命令字符串中，&apos;%v&apos; 也将被替换为病毒名称。注意：由于命令注入的安全问题，&apos;%f&apos; 文件名格式字符已被禁用，将不再替换为文件名。请改用 &apos;CLAM_VIRUSEVENT_FILENAME&apos; 环境变量。出于同样的原因，您不应直接在命令中使用环境变量，而应从您执行的脚本中小心使用它们。默认值：禁用</translation>
     </message>
     <message>
@@ -384,7 +384,7 @@
         <translation>不要移除临时文件（用于调试目的）。默认值：no</translation>
     </message>
     <message>
-        <source>Record metadata about the file being scanned. Scan metadata is useful for file analysis purposes and for debugging scan behavior. The JSON metadata will be printed after the scan is complete if Debug is enabled. A metadata.json file will be written to the scan temp directory if LeaveTemporaryFiles is enabled. Default: no</source>
+        <source>Record metadata about the file being scanned. Scan metadata is useful for file analysis purposes and for debugging scan behav‐ ior. The JSON metadata will be printed after the scan is com‐ plete if Debug is enabled. A metadata.json file will be written to the scan temp directory if LeaveTemporaryFiles is enabled. Default: no</source>
         <translation>记录有关正在扫描的文件的元数据。扫描元数据对于文件分析目的和调试扫描行为很有用。如果启用了 Debug，则扫描完成后将打印 JSON 元数据。如果启用了 LeaveTemporaryFiles，则会将 metadata.json 文件写入扫描临时目录。默认值：no</translation>
     </message>
     <message>
@@ -404,7 +404,7 @@
         <translation>以指定用户身份运行守护进程（该进程必须由 root 启动）。默认值：禁用</translation>
     </message>
     <message>
-        <source>With this option enabled ClamAV will load bytecode from the database. It is highly recommended you keep this option turned on, otherwise you may miss detections for many new viruses. Default: yes</source>
+        <source>With this option enabled ClamAV will load bytecode from the data‐ base. It is highly recommended you keep this option turned on, otherwise you may miss detections for many new viruses. Default: yes</source>
         <translation>启用此选项后，ClamAV 将从数据库加载字节码。强烈建议您保持此选项开启，否则您可能会错过许多新病毒的检测。默认值：yes</translation>
     </message>
     <message>
@@ -420,7 +420,7 @@
         <translation>允许从数字签名的 .c[lv]d 文件之外加载字节码。**警告**：您绝不应该运行来自不可信来源的字节码签名。这样做可能导致任意代码执行。默认值：no</translation>
     </message>
     <message>
-        <source>Set bytecode execution mode. Possible values: Auto - automatically choose JIT if possible, fallback to interpreter ForceJIT - always choose JIT, fail if not possible ForceInterpreter - always choose interpreter Test - run with both JIT and interpreter and compare results. Make all failures fatal. Default: Auto</source>
+        <source>Set bytecode execution mode. Possible values: Auto - automatically choose JIT if possible, fallback to in‐ terpreter ForceJIT - always choose JIT, fail if not possible ForceInterpreter - always choose interpreter Test - run with both JIT and interpreter and compare results. Make all failures fatal. Default: Auto</source>
         <translation>设置字节码执行模式。可能的值：Auto - 自动选择 JIT（如果可能），否则回退到解释器；ForceJIT - 始终选择 JIT，如果不可能则失败；ForceInterpreter - 始终选择解释器；Test - 同时使用 JIT 和解释器运行并比较结果，使所有失败变为致命。默认值：Auto</translation>
     </message>
     <message>
@@ -432,15 +432,15 @@
         <translation>在某些情况下（例如复杂的恶意软件、图形文件中的漏洞利用等），ClamAV 使用特殊算法来提供准确的检测。此选项控制算法检测。默认值：yes</translation>
     </message>
     <message>
-        <source>Allow heuristic match to take precedence. When enabled, if a heuristic scan (such as phishingScan) detects a possible virus/phishing it will stop scanning immediately. Recommended, saves CPU scan-time. When disabled, virus/phishing detected by heuristic scans will be reported only at the end of a scan. If an archive contains both a heuristically detected virus/phishing, and a real malware, the real malware will be reported. Keep this disabled if you intend to handle &quot;*.Heuristics.*&quot; viruses differently from &quot;real&quot; malware. If a non-heuristically-detected virus (signature-based) is found first, the scan is interrupted immediately, regardless of this config option. Default: no</source>
+        <source>Allow heuristic match to take precedence. When enabled, if a heuristic scan (such as phishingScan) detects a possible virus/phishing it will stop scanning immediately. Recommended, saves CPU scan-time. When disabled, virus/phishing detected by heuristic scans will be reported only at the end of a scan. If an archive contains both a heuristically detected virus/phishing, and a real malware, the real malware will be reported. Keep this disabled if you intend to handle &quot;*.Heuristics.*&quot; viruses dif‐ ferently from &quot;real&quot; malware. If a non-heuristically-detected virus (signature-based) is found first, the scan is interrupted immediately, regardless of this config option. Default: no</source>
         <translation>允许启发式匹配优先。启用后，如果启发式扫描（例如网络钓鱼扫描）检测到可能的病毒/网络钓鱼，它将立即停止扫描。推荐，节省 CPU 扫描时间。禁用时，启发式扫描检测到的病毒/网络钓鱼仅在扫描结束时报告。如果存档同时包含启发式检测到的病毒/网络钓鱼和真实的恶意软件，则会报告真实的恶意软件。如果您打算将 &quot;*.Heuristics.*&quot; 病毒与&quot;真实&quot;恶意软件区别对待，请保持禁用状态。如果首先发现非启发式检测到的病毒（基于签名的），则无论此配置选项如何，都会立即中断扫描。默认值：no</translation>
     </message>
     <message>
-        <source>PE stands for Portable Executable - it&apos;s an executable file format used in all 32 and 64-bit versions of Windows operating systems. This option allows ClamAV to perform a deeper analysis of executable files and it&apos;s also required for decompression of popular executable packers such as UPX. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>PE stands for Portable Executable - it&apos;s an executable file for‐ mat used in all 32 and 64-bit versions of Windows operating sys‐ tems. This option allows ClamAV to perform a deeper analysis of executable files and it&apos;s also required for decompression of pop‐ ular executable packers such as UPX. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>PE 代表可移植可执行文件 - 它是一种用于所有 32 位和 64 位 Windows 操作系统的可执行文件格式。此选项允许 ClamAV 对可执行文件执行更深入的分析，并且也是解压流行可执行文件加壳程序（如 UPX）所必需的。如果关闭此选项，仍将扫描原始文件，但不会进行额外处理。默认值：yes</translation>
     </message>
     <message>
-        <source>Executable and Linking Format is a standard format for UN*X executables. This option allows you to control the scanning of ELF files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>Executable and Linking Format is a standard format for UN*X exe‐ cutables. This option allows you to control the scanning of ELF files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>可执行和链接格式是 UN*X 可执行文件的标准格式。此选项允许您控制 ELF 文件的扫描。如果关闭此选项，仍将扫描原始文件，但不会进行额外处理。默认值：yes</translation>
     </message>
     <message>
@@ -448,7 +448,7 @@
         <translation>启用邮件文件扫描。如果关闭此选项，仍将扫描原始文件，但不会解析单个消息/附件。默认值：yes</translation>
     </message>
     <message>
-        <source>Scan RFC1341 messages split over many emails. You will need to periodically clean up $TemporaryDirectory/clamav-partial directory. WARNING: This option may open your system to a DoS attack. Never use it on loaded servers. Default: no</source>
+        <source>Scan RFC1341 messages split over many emails. You will need to periodically clean up $TemporaryDirectory/clamav-partial direc‐ tory. WARNING: This option may open your system to a DoS attack. Never use it on loaded servers. Default: no</source>
         <translation>扫描拆分到多封电子邮件中的 RFC1341 消息。您需要定期清理 $TemporaryDirectory/clamav-partial 目录。警告：此选项可能会使您的系统遭受 DoS 攻击。切勿在负载较重的服务器上使用它。默认值：no</translation>
     </message>
     <message>
@@ -456,7 +456,7 @@
         <translation>启用基于电子邮件签名的网络钓鱼检测。默认值：yes</translation>
     </message>
     <message>
-        <source>Enable URL signature-based phishing detection (Heuristics.Phishing.Email.*) Default: yes</source>
+        <source>Enable URL signature-based phishing detection (Heuristics.Phish‐ ing.Email.*) Default: yes</source>
         <translation>启用基于 URL 签名的网络钓鱼检测 (Heuristics.Phishing.Email.*)。默认值：yes</translation>
     </message>
     <message>
@@ -484,11 +484,11 @@
         <translation>启用此选项后，DLP 模块将搜索格式为 xxxyyzzzz 的有效 SSN。默认值：No</translation>
     </message>
     <message>
-        <source>Perform HTML/JavaScript/ScriptEncoder normalisation and decryption. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>Perform HTML/JavaScript/ScriptEncoder normalisation and decryp‐ tion. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>执行 HTML/JavaScript/ScriptEncoder 规范化和解密。如果关闭此选项，仍将扫描原始文件，但不会进行额外处理。默认值：yes</translation>
     </message>
     <message>
-        <source>This option enables scanning of OLE2 files, such as Microsoft Office documents and .msi files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>This option enables scanning of OLE2 files, such as Microsoft Of‐ fice documents and .msi files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>此选项启用 OLE2 文件的扫描，例如 Microsoft Office 文档和 .msi 文件。如果关闭此选项，仍将扫描原始文件，但不会进行额外处理。默认值：yes</translation>
     </message>
     <message>
@@ -520,7 +520,7 @@
         <translation>此选项启用图像扫描。如果关闭此选项，仍将扫描原始文件，但不会进行解包和额外处理。默认值：yes</translation>
     </message>
     <message>
-        <source>This option enables detection by calculating a fuzzy hash of image (graphics) files. Signatures using image fuzzy hashes typically match files and documents by identifying images embedded or attached to those files. If you turn off this option, then some files may no longer be detected. Default: yes</source>
+        <source>This option enables detection by calculating a fuzzy hash of im‐ age (graphics) files. Signatures using image fuzzy hashes typi‐ cally match files and documents by identifying images embedded or attached to those files. If you turn off this option, then some files may no longer be de‐ tected. Default: yes</source>
         <translation>此选项通过计算图像文件的模糊哈希来启用检测。使用图像模糊哈希的签名通常通过识别嵌入或附加到这些文件的图像来匹配文件和文档。如果关闭此选项，则某些文件可能不再被检测到。默认值：yes</translation>
     </message>
     <message>
@@ -544,7 +544,7 @@
         <translation>对加密的文档（加密的 .pdf）发出警报。默认值：no</translation>
     </message>
     <message>
-        <source>Alert on OLE2 files containing VBA macros (Heuristics.OLE2.ContainsMacros). Default: no</source>
+        <source>Alert on OLE2 files containing VBA macros (Heuristics.OLE2.Con‐ tainsMacros). Default: no</source>
         <translation>对包含 VBA 宏的 OLE2 文件 (Heuristics.OLE2.ContainsMacros) 发出警报。默认值：no</translation>
     </message>
     <message>
@@ -564,7 +564,7 @@
         <translation>对包含分区交集的原始 DMG 镜像文件发出警报。默认值：no</translation>
     </message>
     <message>
-        <source>This option allows you to disable the caching feature of the engine. By default, the engine will store an MD5 in a cache of any files that are not flagged as virus or that hit limits checks. Warning: Disabling the cache will have a negative performance impact on large scans. Default: no</source>
+        <source>This option allows you to disable the caching feature of the en‐ gine. By default, the engine will store an MD5 in a cache of any files that are not flagged as virus or that hit limits checks. Warning: Disabling the cache will have a negative performance impact on large scans. Default: no</source>
         <translation>此选项允许您禁用引擎的缓存功能。默认情况下，引擎会将任何未被标记为病毒或触及限制检查的文件的 MD5 存储在缓存中。警告：禁用缓存将对大型扫描的性能产生负面影响。默认值：no</translation>
     </message>
     <message>
@@ -576,19 +576,19 @@
         <translation>此选项导致内存或嵌套映射扫描将内容转储到磁盘。如果启用此选项，更多数据将写入磁盘，并在启用了 leave-temps 选项时可用，但代价是更多的磁盘写入。默认值：no</translation>
     </message>
     <message>
-        <source>This option sets the maximum amount of time a scan may take to complete. The value is in milliseconds. The value of 0 disables the limit. WARNING: disabling this limit or setting it too high may result allow scanning of certain files to lock up the scanning process/threads resulting in a Denial of Service. Default: 120000</source>
+        <source>This option sets the maximum amount of time a scan may take to complete. The value is in milliseconds. The value of 0 disables the limit. WARNING: disabling this limit or setting it too high may result allow scanning of certain files to lock up the scan‐ ning process/threads resulting in a Denial of Service. Default: 120000</source>
         <translation>此选项设置扫描完成所需的最长时间。该值以毫秒为单位。值为 0 表示禁用限制。警告：禁用此限制或将其设置过高可能导致扫描某些文件时锁定扫描进程/线程，从而导致拒绝服务。默认值：120000</translation>
     </message>
     <message>
-        <source>Sets the maximum amount of data to be scanned for each input file. Archives and other containers are recursively extracted and scanned up to this value. The size of an archive plus the sum of the sizes of all files within archive count toward the scan size. For example, a 1M uncompressed archive containing a single 1M inner file counts as 2M toward the max scan size. Warning: disabling this limit or setting it too high may result in severe damage to the system. Default: 400M</source>
+        <source>Sets the maximum amount of data to be scanned for each input file. Archives and other containers are recursively extracted and scanned up to this value. The size of an archive plus the sum of the sizes of all files within archive count toward the scan size. For example, a 1M uncompressed archive containing a single 1M in‐ ner file counts as 2M toward the max scan size. Warning: dis‐ abling this limit or setting it too high may result in severe damage to the system. Default: 400M</source>
         <translation>设置每个输入文件要扫描的最大数据量。存档和其他容器被递归提取并扫描，直到达到此值。存档的大小加上存档内所有文件大小的总和计入扫描大小。例如，一个包含单个 1M 内部文件的 1M 未压缩存档计为 2M 计入最大扫描大小。警告：禁用此限制或将其设置过高可能导致系统严重损坏。默认值：400M</translation>
     </message>
     <message>
-        <source>Files larger than this limit won&apos;t be scanned. Affects the input file itself as well as files contained inside it (when the input file is an archive, a document or some other kind of container). Warning: disabling this limit or setting it too high may result in severe damage to the system. Technical design limitations prevent ClamAV from scanning files greater than 2 GB at this time. Default: 100M</source>
+        <source>Files larger than this limit won&apos;t be scanned. Affects the input file itself as well as files contained inside it (when the input file is an archive, a document or some other kind of container). Warning: disabling this limit or setting it too high may result in severe damage to the system. Technical design limitations pre‐ vent ClamAV from scanning files greater than 2 GB at this time. Default: 100M</source>
         <translation>大于此限制的文件将不会被扫描。影响输入文件本身以及其中包含的文件（当输入文件是存档、文档或其他类型的容器时）。警告：禁用此限制或将其设置过高可能导致系统严重损坏。目前，技术设计限制阻止 ClamAV 扫描大于 2 GB 的文件。默认值：100M</translation>
     </message>
     <message>
-        <source>Nested archives are scanned recursively, e.g. if a Zip archive contains a RAR file, all files within it will also be scanned. This options specifies how deeply the process should be continued. Warning: setting this limit too high may result in severe damage to the system. Default: 17</source>
+        <source>Nested archives are scanned recursively, e.g. if a Zip archive contains a RAR file, all files within it will also be scanned. This options specifies how deeply the process should be contin‐ ued. Warning: setting this limit too high may result in severe damage to the system. Default: 17</source>
         <translation>嵌套存档被递归扫描，例如，如果一个 Zip 存档包含一个 RAR 文件，其中的所有文件也将被扫描。此选项指定该过程应继续的深度。警告：将此限制设置过高可能导致系统严重损坏。默认值：17</translation>
     </message>
     <message>
@@ -612,7 +612,7 @@
         <translation>此选项设置要规范化的脚本文件的最大大小。大于此值的脚本内容将不会被规范化或扫描。不允许使用负值。默认值：20M</translation>
     </message>
     <message>
-        <source>This option sets the maximum size of a ZIP file to reanalyze type recognition. ZIP files larger than this value will skip the step to potentially reanalyze as PE. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 1M</source>
+        <source>This option sets the maximum size of a ZIP file to reanalyze type recognition. ZIP files larger than this value will skip the step to poten‐ tially reanalyze as PE. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 1M</source>
         <translation>此选项设置要重新分析类型识别的 ZIP 文件的最大大小。大于此值的 ZIP 文件将跳过可能重新分析为 PE 的步骤。不允许使用负值。警告：将此限制设置过高可能导致严重损坏或影响性能。默认值：1M</translation>
     </message>
     <message>
@@ -624,15 +624,15 @@
         <translation>此选项设置要扫描的 PE 内图标的最大数量。图标数超过此值的 PE 文件将扫描最多此值的图标数。不允许使用负值。警告：将此限制设置过高可能导致严重损坏或影响性能。默认值：100</translation>
     </message>
     <message>
-        <source>This option sets the maximum recursive calls to HWP3 parsing function. HWP3 files using more than this limit will be terminated and alert the user. Scans will be unable to scan any HWP3 attachments if the recursive limit is reached. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 16</source>
+        <source>This option sets the maximum recursive calls to HWP3 parsing function. HWP3 files using more than this limit will be terminated and alert the user. Scans will be unable to scan any HWP3 attachments if the recur‐ sive limit is reached. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 16</source>
         <translation>此选项设置对 HWP3 解析函数的最大递归调用次数。使用超过此限制的 HWP3 文件将被终止并向用户发出警报。如果达到递归限制，扫描将无法扫描任何 HWP3 附件。不允许使用负值。警告：将此限制设置过高可能导致严重损坏或影响性能。默认值：16</translation>
     </message>
     <message>
-        <source>This option sets the maximum calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit, see the PCRE documentation. Negative values are not allowed. WARNING: setting this limit too high may severely impact performance. Default: 10000</source>
+        <source>This option sets the maximum calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit, see the PCRE documentation. Negative values are not allowed. WARNING: setting this limit too high may severely impact perfor‐ mance. Default: 10000</source>
         <translation>此选项设置正则表达式匹配实例中对 PCRE 匹配函数的最大调用次数。使用超过此限制的实例将被终止并向用户发出警报，但扫描将继续。有关 match_limit 的更多信息，请参阅 PCRE 文档。不允许使用负值。警告：将此限制设置过高可能会严重影响性能。默认值：10000</translation>
     </message>
     <message>
-        <source>This option sets the maximum recursive calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit_recursion, see the PCRE documentation. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. WARNING: setting this limit too high may severely impact performance. Default: 2000</source>
+        <source>This option sets the maximum recursive calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit_recursion, see the PCRE docu‐ mentation. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. WARNING: setting this limit too high may severely impact perfor‐ mance. Default: 2000</source>
         <translation>此选项设置正则表达式匹配实例中对 PCRE 匹配函数的最大递归调用次数。使用超过此限制的实例将被终止并向用户发出警报，但扫描将继续。有关 match_limit_recursion 的更多信息，请参阅 PCRE 文档。不允许使用负值，且值大于 PCREMatchLimit 是多余的。警告：将此限制设置过高可能会严重影响性能。默认值：2000</translation>
     </message>
     <message>
@@ -640,7 +640,7 @@
         <translation>此选项设置将执行 PCRE 子签名的最大文件大小。超过此限制的文件将不会执行 PCRE 子签名，除非子签名被包含到较小的缓冲区中。不允许使用负值。将此值设置为零将禁用限制。警告：将此限制设置过高或禁用它可能会严重影响性能。默认值：100M</translation>
     </message>
     <message>
-        <source>With this option you can exclude the root UID (0). Processes run under root will be able to access all files without triggering scans or permission denied events. Note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeRootUID is not guaranteed to prevent every access by the root user from triggering a scan (unless OnAccessPrevention is enabled). Default: no</source>
+        <source>With this option you can exclude the root UID (0). Processes run under root will be able to access all files without triggering scans or permission denied events. Note that if clamd cannot check the uid of the process that gen‐ erated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will per‐ form a scan. Thus, setting OnAccessExcludeRootUID is not guaran‐ teed to prevent every access by the root user from triggering a scan (unless OnAccessPrevention is enabled). Default: no</source>
         <translation>使用此选项，您可以排除 root UID (0)。在 root 下运行的进程将能够访问所有文件，而不会触发扫描或权限被拒绝事件。请注意，如果 clamd 无法检查生成按访问扫描事件的进程的 uid（例如，因为未启用 OnAccessPrevention，并且进程已退出），clamd 将执行扫描。因此，设置 OnAccessExcludeRootUID 并不能保证阻止 root 用户的每次访问触发扫描（除非启用了 OnAccessPrevention）。默认值：no</translation>
     </message>
     <message>
@@ -648,7 +648,7 @@
         <translation>大于此值的文件将不会被按访问扫描。默认值：5M</translation>
     </message>
     <message>
-        <source>Max number of scanning threads to allocate to the OnAccess thread pool at startup. These threads are the ones responsible for creating a connection with the daemon and kicking off scanning after an event has been processed. To prevent clamonacc from consuming all clamd&apos;s resources keep this lower than clamd&apos;s max threads. Default: 5</source>
+        <source>Max number of scanning threads to allocate to the OnAccess thread pool at startup. These threads are the ones responsible for cre‐ ating a connection with the daemon and kicking off scanning after an event has been processed. To prevent clamonacc from consuming all clamd&apos;s resources keep this lower than clamd&apos;s max threads. Default: 5</source>
         <translation>启动时分配给 实时扫描 线程池的最大扫描线程数。这些线程负责与守护进程建立连接，并在事件处理后开始扫描。为防止 clamonacc 消耗所有 clamd 资源，请将此值保持低于 clamd 的最大线程数。默认值：5</translation>
     </message>
     <message>
@@ -656,7 +656,7 @@
         <translation>实时扫描 客户端在通过 curl 与 clamd 通信时，每次连接、发送和接收尝试应花费的最大时间量（以毫秒为单位）。默认值：5000（5 秒）</translation>
     </message>
     <message>
-        <source>Specifies a mount point (including all files and directories under it), which should be scanned on access. This option can be used multiple times. Default: disabled</source>
+        <source>Specifies a mount point (including all files and directories un‐ der it), which should be scanned on access. This option can be used multiple times. Default: disabled</source>
         <translation>指定一个挂载点（包括其下的所有文件和目录），应在访问时扫描。此选项可以多次使用。默认值：禁用</translation>
     </message>
     <message>
@@ -672,7 +672,7 @@
         <translation>实时扫描 客户端由于连接问题（或其他问题）而重试失败扫描的次数。默认值：0</translation>
     </message>
     <message>
-        <source>When using prevention, if this option is turned on, any errors that occur during scanning will result in the event attempt being denied. This could potentially lead to unwanted system behaviour with certain configurations, so the client defaults this to off and prefers allowing access events in case of scan or connection error. Default: no</source>
+        <source>When using prevention, if this option is turned on, any errors that occur during scanning will result in the event attempt be‐ ing denied. This could potentially lead to unwanted system behav‐ iour with certain configurations, so the client defaults this to off and prefers allowing access events in case of scan or connec‐ tion error. Default: no</source>
         <translation>当使用预防时，如果开启此选项，扫描期间发生的任何错误都将导致事件尝试被拒绝。在某些配置下，这可能导致不需要的系统行为，因此客户端默认关闭此选项，并在扫描或连接错误时倾向于允许访问事件。默认值：no</translation>
     </message>
     <message>
@@ -860,31 +860,31 @@
         <translation>设置Unix套接字的组所有权。默认值：运行clamd的用户的主组</translation>
     </message>
     <message>
-        <source>Enables the SHUTDOWN command. Setting this to no prevents a client to stop clamd via the protocol. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the SHUTDOWN command. Setting this to no prevents a client to stop clamd via the protocol. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>启用SHUTDOWN命令。将此选项设置为no可防止客户端通过协议停止clamd。禁用时，clamd对此命令的响应为COMMAND UNAVAILABLE。默认值：yes</translation>
     </message>
     <message>
-        <source>Enables the RELOAD command. Setting this to no prevents a client to reload the database. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the RELOAD command. Setting this to no prevents a client to reload the database. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>启用RELOAD命令。将此选项设置为no可防止客户端重新加载数据库。禁用时，clamd对此命令的响应为COMMAND UNAVAILABLE。默认值：yes</translation>
     </message>
     <message>
-        <source>Enables the VERSION command. Setting this to no prevents a client from querying version information. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the VERSION command. Setting this to no prevents a client from querying version information. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>启用VERSION命令。将此选项设置为no可防止客户端查询版本信息。禁用时，clamd对此命令的响应为COMMAND UNAVAILABLE。默认值：yes</translation>
     </message>
     <message>
-        <source>Enables the STATS command. Setting this to no prevents a client from querying statistics. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the STATS command. Setting this to no prevents a client from querying statistics. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>启用STATS命令。将此选项设置为no可防止客户端查询统计信息。禁用时，clamd对此命令的响应为COMMAND UNAVAILABLE。默认值：yes</translation>
     </message>
     <message>
-        <source>Exclude a specific PUA category. This directive can be used multiple times. See https://docs.clamav.net/faq/faq-pua.html for the complete list of PUA categories. Default: disabled</source>
+        <source>Exclude a specific PUA category. This directive can be used mul‐ tiple times. See https://docs.clamav.net/faq/faq-pua.html for the complete list of PUA categories. Default: disabled</source>
         <translation>排除特定的PUA类别。此指令可多次使用。完整的PUA类别列表请参见 https://docs.clamav.net/faq/faq-pua.html。默认值：禁用</translation>
     </message>
     <message>
-        <source>With this option you can exclude specific UIDs. Processes with these UIDs will be able to access all files without triggering scans or permission denied events. This option can be used multiple times (one per line). Note: using a value of 0 on any line will disable this option entirely. To exclude the root UID (0) please enable the OnAccessExcludeRootUID option. Also note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeUID is not guaranteed to prevent every access by the specified uid from triggering a scan (unless OnAccessPrevention is enabled). Default: disabled</source>
+        <source>With this option you can exclude specific UIDs. Processes with these UIDs will be able to access all files without triggering scans or permission denied events. This option can be used multiple times (one per line). Note: using a value of 0 on any line will disable this option en‐ tirely. To exclude the root UID (0) please enable the OnAccessEx‐ cludeRootUID option. Also note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPreven‐ tion was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeUID is not guaran‐ teed to prevent every access by the specified uid from triggering a scan (unless OnAccessPrevention is enabled). Default: disabled</source>
         <translation>使用此选项可以排除特定的用户ID（UID）。拥有这些UID的进程将能够访问所有文件，而不会触发扫描或被拒绝访问。此选项可多次使用（每行一个）。注意：在任何一行上使用值0将完全禁用此选项。若要排除根用户UID（0），请启用OnAccessExcludeRootUID选项。另请注意，如果clamd无法检查触发即时扫描事件的进程的UID（例如，由于未启用OnAccessPrevention且该进程已退出），clamd将执行扫描。因此，设置OnAccessExcludeUID并不能保证完全阻止指定UID的每次访问都触发扫描（除非启用了OnAccessPrevention）。默认值：禁用</translation>
     </message>
     <message>
-        <source>This option allows exclusions via user names when using the on- access scanning client. It can be used multiple times, and has the same potential race condition limitations of the OnAccessExcludeUID option. Default: disabled</source>
+        <source>This option allows exclusions via user names when using the on- access scanning client. It can be used multiple times, and has the same potential race condition limitations of the OnAccessEx‐ cludeUID option. Default: disabled</source>
         <translation>使用即时扫描客户端时，此选项允许通过用户名进行排除。它可以多次使用，并且与OnAccessExcludeUID选项具有相同的潜在竞态条件限制。默认值：禁用</translation>
     </message>
 </context>

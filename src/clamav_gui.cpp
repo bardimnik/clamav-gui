@@ -144,11 +144,10 @@ clamav_gui::clamav_gui(QWidget* parent) : QWidget(parent)
         connect(m_showLogoTimer, SIGNAL(timeout()), this, SLOT(slot_showLogoTimerTimeout()));
         m_showLogoTimer->start(250);
 
-        getVersion();
+        slot_receiveVersionInformation(getClamAVVersion());
 
         if(!firstrun) emit doneit();
         checkAppImage();
-        createServiceMenus();
     }
 }
 
@@ -159,25 +158,6 @@ clamav_gui::clamav_gui(QWidget* parent) : QWidget(parent)
 void clamav_gui::slot_receiveVersionInformation(QString info)
 {
     m_ui.frame->setVersionLabel(info);
-}
-
-/* Getting the version information from freshclam and setting the version label
- * through the "slot_receiveVersionInformation" function
- */
-void clamav_gui::getVersion()
-{
-    QString buffer = runProg("freshclam", {"--config-file", QString(QDir::homePath() + "/.clamav-gui/freshclam.conf"), "-V"});
-    QStringList versionSections = buffer.split("/");
-    while (versionSections.length() < 3)
-        versionSections << "n/a";
-    QString scannerVersion = versionSections.at(0).mid(6);
-    QString value = versionSections.at(1);
-    QString lastUpdate = versionSections.at(2);
-
-    QString systemInfo = "<div style='font-size:12px;line-height:20px;'><b>" + tr("Scanner:") + " <font color='navy'>" + scannerVersion +
-                 "</font><br>" + tr("Database:") + " <font color='navy'>" + value + "</font><br>";
-    systemInfo += tr("Date:") + " <font color='navy'>" + lastUpdate + "</font></b></div>";
-    slot_receiveVersionInformation(systemInfo);
 }
 
 /* preventing the application from quitting when the close button in the window header is clicked. Minimizing the window instead. */
@@ -335,14 +315,10 @@ void clamav_gui::checkAppImage()
  */
 void clamav_gui::slot_scanRequest(QStringList scanObjects)
 {
-    QStringList selectedOptions = m_setupFile->getKeywords("SelectedOptions");
-    QStringList scanLimitations = m_setupFile->getKeywords("ScanLimitations");
-    QStringList directoryOptions = m_setupFile->getKeywords("Directories");
     QStringList parameters;
     QString moveDirectory = m_optionTab->getMoveDirectory();
     QString copyDirectory = m_optionTab->getCopyDirectory();
     QString checked;
-    QString option;
     QString value;
     QString temp;
     bool useclamdscan = false;
@@ -436,82 +412,7 @@ void clamav_gui::slot_scanRequest(QStringList scanObjects)
         if (m_scannerTab->recursivChecked() == true)
             parameters << "-r";
 
-        for (int i = 0; i < selectedOptions.count(); i++)
-        {
-            parameters << selectedOptions.at(i).left(selectedOptions.indexOf("|")).replace("<equal>", "=");
-        }
-
-        // Directory Options
-        for (int i = 0; i < directoryOptions.count(); i++)
-        {
-            option = directoryOptions.at(i);
-            value = m_setupFile->getSectionValue("Directories", option);
-            checked = value.left(value.indexOf("|"));
-            value = value.mid(value.indexOf("|") + 1);
-
-            if ((checked == "checked") && (value != ""))
-            {
-                for (int idx = 0; idx < directoryOptionKeywords.size(); idx++)
-                {
-                    if (directoryOptionKeywords.at(idx) == option)
-                    {
-                        if (directoryOptionKeywords.at(idx) == "ScanReportToFile")
-                        {
-                            if (value != "")
-                            {
-                                parameters << "--log=" + value;
-                                QFile file(value);
-                                if (file.open(QIODevice::ReadWrite | QIODevice::Append | QIODevice::Text))
-                                {
-                                    QTextStream stream(&file);
-                                    stream << "\n<Scanning startet> " << QDateTime::currentDateTime().toString("yyyy/M/d - hh:mm");
-                                    file.close();
-                                }
-                            }
-                        }
-                        else
-                            parameters << directoryOptionSwitches.at(idx) + "=" + value;
-                    }
-                }
-            }
-        }
-
-        // Scan Limitations
-        for (int i = 0; i < scanLimitations.count(); i++)
-        {
-            option = scanLimitations.at(i);
-            value = m_setupFile->getSectionValue("ScanLimitations", option);
-            checked = value.left(value.indexOf("|"));
-            value = value.mid(value.indexOf("|") + 1);
-            if (checked == "checked")
-            {
-                for (int i = 0; i < scanLimitKeywords.length(); i++)
-                {
-                    if (option == scanLimitKeywords.at(i))
-                        parameters << scanLimitSwitches.at(i) + "=" + value;
-                }
-            }
-        }
-
-        // REGEXP and Include Exclude Options
-        for (int idx = 0; idx < inclExclKeywords.size(); idx++)
-        {
-            if (idx < 4)
-            {
-                value = m_setupFile->getSectionValue("REGEXP_and_IncludeExclude",inclExclKeywords.at(idx));
-                checked = value.left(value.indexOf("|"));
-                value = value.mid(value.indexOf("|") + 1);
-                if (checked == "checked") parameters << inclExclSwitches.at(idx) + "=" + value;
-            }
-            else {
-                if (m_setupFile->getSectionBoolValue("REGEXP_and_IncludeExclude","EnablePUAOptions") == true)
-                {
-                    if ((m_setupFile->getSectionBoolValue("REGEXP_and_IncludeExclude",inclExclKeywords.at(idx)) == true) &&
-                        (inclExclKeywords.at(idx) != "EnablePUAOptions"))
-                        parameters << inclExclSwitches.at(idx);
-                }
-            }
-        }
+        assembleScanParameters(m_setupFile, &parameters);
 
         temp = (useclamdscan == true)?"clamdscan":"clamscan";
 

@@ -264,15 +264,15 @@
         <translation>Cette option vous permet de modifier le répertoire temporaire par défaut. Par défaut&#xa0;: spécifique au système (généralement /tmp ou /var/tmp).</translation>
     </message>
     <message>
-        <source>This option allows you to change the default database directory. If you enable it, please make sure it points to the same directory in both clamd and freshclam. Default: defined at configuration (/usr/local/share/clamav)</source>
+        <source>This option allows you to change the default database directory. If you enable it, please make sure it points to the same direc‐ tory in both clamd and freshclam. Default: defined at configuration (/usr/local/share/clamav)</source>
         <translation>Cette option vous permet de modifier le répertoire de base de données par défaut. Si vous l&apos;activez, assurez-vous qu&apos;il pointe vers le même répertoire dans clamd et freshclam. Par défaut&#xa0;: défini lors de la configuration (/usr/local/share/clamav)</translation>
     </message>
     <message>
-        <source>Path to a directory containing ClamAV CA certificate files used to verify signed database archives (e.g. CVD files). This directory must already exist, be an absolute path, be readable by freshclam, clamd, clamscan, and sigtool. Default: /etc/clamav/certs</source>
-        <translation>Chemin d&apos;accès à un répertoire contenant les fichiers de certificat ClamAV CA utilisés pour vérifier les archives de base de données signées (par exemple, les fichiers CVD). Ce répertoire doit déjà exister, être un chemin absolu, être lisible par freshclam, clamd, clamscan et sigtool. Par défaut&#xa0;: /etc/clamav/certs</translation>
+        <source>Path to a directory containing ClamAV CA certificate files used to verify signed database archives (e.g. CVD files). This direc‐ tory must already exist, be an absolute path, be readable by freshclam, clamd, clamscan, and sigtool. Default: /etc/certs</source>
+        <translation>Chemin d&apos;accès à un répertoire contenant les fichiers de certificat ClamAV CA utilisés pour vérifier les archives de base de données signées (par exemple, les fichiers CVD). Ce répertoire doit déjà exister, être un chemin absolu, être lisible par freshclam, clamd, clamscan et sigtool. Par défaut&#xa0;: /etc/certs</translation>
     </message>
     <message>
-        <source>Enforce FIPS-like limits on using hash algorithms for cryptographic purposes. Will disable MD5 &amp; SHA1 FP sigs and will require &apos;.sign&apos; files to verify CVD authenticity. Default: no</source>
+        <source>Enforce FIPS-like limits on using hash algorithms for crypto‐ graphic purposes. Will disable MD5 &amp; SHA1 FP sigs and will re‐ quire &apos;.sign&apos; files to verify CVD authenticity. Default: no</source>
         <translation>Appliquez des limites de type FIPS sur l&apos;utilisation d&apos;algorithmes de hachage à des fins cryptographiques. Désactivera les signatures MD5 et SHA1 FP et nécessitera des fichiers « .sign » pour vérifier l&apos;authenticité du CVD. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -300,7 +300,7 @@
         <translation>Longueur maximale jusqu&apos;à laquelle la file d&apos;attente des connexions en attente peut s&apos;étendre. Par défaut&#xa0;: 200</translation>
     </message>
     <message>
-        <source>Close the STREAM session when the data size limit is exceeded. The value should match your MTA&apos;s limit for the maximum attachment size. Default: 100M</source>
+        <source>Close the STREAM session when the data size limit is exceeded. The value should match your MTA&apos;s limit for the maximum attach‐ ment size. Default: 100M</source>
         <translation>Fermez la session STREAM lorsque la limite de taille des données est dépassée. La valeur doit correspondre à la limite de votre MTA pour la taille maximale des pièces jointes. Par défaut&#xa0;: 100&#xa0;M</translation>
     </message>
     <message>
@@ -320,11 +320,11 @@
         <translation>Cette option spécifie le temps (en secondes) après lequel clamd doit expirer si un client ne fournit aucune donnée. Par défaut&#xa0;: 120</translation>
     </message>
     <message>
-        <source>This option specifies the time (in seconds) after which clamd should timeout if a client doesn&apos;t provide any initial command after connecting. The default is set to 30 to avoid timeouts with TCP sockets when processing large messages. If using a Unix socket, the value can be changed to 5. Note: the timeout for subsequents commands, and/or data chunks is specified by ReadTimeout. Default: 30</source>
-        <translation>Cette option spécifie le temps (en secondes) après lequel clamd doit expirer si un client ne fournit aucune commande initiale après la connexion. La valeur par défaut est définie sur 30 pour éviter les délais d&apos;attente avec les sockets TCP lors du traitement de messages volumineux. Si vous utilisez un socket Unix, la valeur peut être modifiée à 5. Remarque&#xa0;: le délai d&apos;attente pour les commandes suivantes et/ou les blocs de données est spécifié par ReadTimeout. Par défaut&#xa0;: 30</translation>
+        <source>This option specifies the time (in seconds) after which clamd should timeout if a client doesn&apos;t provide any initial command after connecting. The default is set to 30 to avoid timeouts with TCP sockets when processing large messages. If using a Unix socket, the value can be changed to 5. Note: the timeout for subsequents commands, and/or data chunks is specified by Read‐ Timeout. Default: 30</source>
+        <translation>Cette option spécifie le temps (en secondes) après lequel clamd doit expirer si un client ne fournit aucune commande initiale après la connexion. La valeur par défaut est définie sur 30 pour éviter les délais d&apos;attente avec les sockets TCP lors du traitement de messages volumineux. Si vous utilisez un socket Unix, la valeur peut être modifiée à 5. Remarque&#xa0;: le délai d&apos;attente pour les commandes suivantes et/ou les blocs de données est spécifié par Read‐Timeout. Par défaut&#xa0;: 30</translation>
     </message>
     <message>
-        <source>This option specifies how long to wait (in milliseconds) if the send buffer is full. Keep this value low to prevent clamd hanging. Default: 500</source>
+        <source>This option specifies how long to wait (in milliseconds) if the send buffer is full. Keep this value low to prevent clamd hang‐ ing. Default: 500</source>
         <translation>Cette option spécifie combien de temps attendre (en millisecondes) si le tampon d&apos;envoi est plein. Gardez cette valeur basse pour éviter que les coques ne pendent. Par défaut&#xa0;:&#xa0;500</translation>
     </message>
     <message>
@@ -360,7 +360,7 @@
         <translation>Activez les rechargements de bases de données non bloquants (multithread/simultanés). Cette fonctionnalité chargera temporairement un deuxième moteur d&apos;analyse pendant que l&apos;analyse se poursuit à l&apos;aide du premier moteur. Une fois chargé, le nouveau moteur prend le relais. L&apos;ancien moteur est supprimé dès que toutes les analyses utilisant l&apos;ancien moteur sont terminées. Cette fonctionnalité nécessite plus de RAM, cette option est donc proposée au cas où les utilisateurs seraient prêts à bloquer les analyses pendant le rechargement en échange de besoins en RAM inférieurs. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Execute a command when virus is found. Use the following environment variables to identify the file and virus names: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME In the command string, &apos;%v&apos; will also be replaced with the virus name. Note: The &apos;%f&apos; filename format character has been disabled and will no longer be replaced with the file name, due to command injection security concerns. Use the &apos;CLAM_VIRUSEVENT_FILENAME&apos; environment variable instead. For the same reason, you should NOT use the environment variables in the command directly, but should use it carefully from your executed script. Default: disabled</source>
+        <source>Execute a command when virus is found. Use the following envi‐ ronment variables to identify the file and virus names: - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME In the command string, &apos;%v&apos; will also be replaced with the virus name. Note: The &apos;%f&apos; filename format character has been disabled and will no longer be replaced with the file name, due to command in‐ jection security concerns. Use the &apos;CLAM_VIRUSEVENT_FILENAME&apos; environment variable instead. For the same reason, you should NOT use the environment variables in the command directly, but should use it carefully from your executed script. Default: disabled</source>
         <translation>Exécutez une commande lorsqu&apos;un virus est détecté. Utilisez les variables d&apos;environnement suivantes pour identifier les noms de fichiers et de virus : - $CLAM_VIRUSEVENT_FILENAME - $CLAM_VIRUSEVENT_VIRUSNAME Dans la chaîne de commande, &apos;%v&apos; sera également remplacé par le nom du virus. Remarque&#xa0;: Le caractère de format de nom de fichier &apos;%f&apos; a été désactivé et ne sera plus remplacé par le nom de fichier, en raison de problèmes de sécurité d&apos;injection de commande. Utilisez plutôt la variable d&apos;environnement &apos;CLAM_VIRUSEVENT_FILENAME&apos;. Pour la même raison, vous ne devez PAS utiliser les variables d&apos;environnement directement dans la commande, mais devez les utiliser avec précaution à partir de votre script exécuté. Par défaut&#xa0;: désactivé</translation>
     </message>
     <message>
@@ -384,7 +384,7 @@
         <translation>Ne supprimez pas les fichiers temporaires (à des fins de débogage). Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
-        <source>Record metadata about the file being scanned. Scan metadata is useful for file analysis purposes and for debugging scan behavior. The JSON metadata will be printed after the scan is complete if Debug is enabled. A metadata.json file will be written to the scan temp directory if LeaveTemporaryFiles is enabled. Default: no</source>
+        <source>Record metadata about the file being scanned. Scan metadata is useful for file analysis purposes and for debugging scan behav‐ ior. The JSON metadata will be printed after the scan is com‐ plete if Debug is enabled. A metadata.json file will be written to the scan temp directory if LeaveTemporaryFiles is enabled. Default: no</source>
         <translation>Enregistrez les métadonnées sur le fichier en cours d&apos;analyse. Les métadonnées d&apos;analyse sont utiles à des fins d&apos;analyse de fichiers et pour déboguer le comportement d&apos;analyse. Les métadonnées JSON seront imprimées une fois l&apos;analyse terminée si le débogage est activé. Un fichier metadata.json sera écrit dans le répertoire temporaire d&apos;analyse si LeaveTemporaryFiles est activé. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -404,7 +404,7 @@
         <translation>Exécutez le démon en tant qu&apos;utilisateur spécifié (le processus doit être démarré par root). Par défaut&#xa0;: désactivé</translation>
     </message>
     <message>
-        <source>With this option enabled ClamAV will load bytecode from the database. It is highly recommended you keep this option turned on, otherwise you may miss detections for many new viruses. Default: yes</source>
+        <source>With this option enabled ClamAV will load bytecode from the data‐ base. It is highly recommended you keep this option turned on, otherwise you may miss detections for many new viruses. Default: yes</source>
         <translation>Avec cette option activée, ClamAV chargera le bytecode de la base de données. Il est fortement recommandé de laisser cette option activée, sinon vous risquez de manquer les détections de nombreux nouveaux virus. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
@@ -420,7 +420,7 @@
         <translation>Autoriser le chargement de bytecode depuis l&apos;extérieur des fichiers .c[lv]d signés numériquement. **Attention**&#xa0;: Vous ne devez JAMAIS exécuter de signatures de bytecode provenant de sources non fiables. Cela pourrait entraîner l’exécution de code arbitraire. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
-        <source>Set bytecode execution mode. Possible values: Auto - automatically choose JIT if possible, fallback to interpreter ForceJIT - always choose JIT, fail if not possible ForceInterpreter - always choose interpreter Test - run with both JIT and interpreter and compare results. Make all failures fatal. Default: Auto</source>
+        <source>Set bytecode execution mode. Possible values: Auto - automatically choose JIT if possible, fallback to in‐ terpreter ForceJIT - always choose JIT, fail if not possible ForceInterpreter - always choose interpreter Test - run with both JIT and interpreter and compare results. Make all failures fatal. Default: Auto</source>
         <translation>Définir le mode d&apos;exécution du bytecode. Valeurs possibles&#xa0;: Auto - choisir automatiquement JIT si possible, repli sur l&apos;interpréteur ForceJIT - toujours choisir JIT, échouer si ce n&apos;est pas possible ForceInterpreter - toujours choisir l&apos;interpréteur Test - exécuter à la fois avec JIT et l&apos;interpréteur et comparer les résultats. Rendez tous les échecs fatals. Par défaut&#xa0;:&#xa0;Automatique</translation>
     </message>
     <message>
@@ -432,15 +432,15 @@
         <translation>Dans certains cas (par exemple, logiciels malveillants complexes, exploits dans les fichiers graphiques et autres), ClamAV utilise des algorithmes spéciaux pour fournir une détection précise. Cette option contrôle la détection algorithmique. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Allow heuristic match to take precedence. When enabled, if a heuristic scan (such as phishingScan) detects a possible virus/phishing it will stop scanning immediately. Recommended, saves CPU scan-time. When disabled, virus/phishing detected by heuristic scans will be reported only at the end of a scan. If an archive contains both a heuristically detected virus/phishing, and a real malware, the real malware will be reported. Keep this disabled if you intend to handle &quot;*.Heuristics.*&quot; viruses differently from &quot;real&quot; malware. If a non-heuristically-detected virus (signature-based) is found first, the scan is interrupted immediately, regardless of this config option. Default: no</source>
+        <source>Allow heuristic match to take precedence. When enabled, if a heuristic scan (such as phishingScan) detects a possible virus/phishing it will stop scanning immediately. Recommended, saves CPU scan-time. When disabled, virus/phishing detected by heuristic scans will be reported only at the end of a scan. If an archive contains both a heuristically detected virus/phishing, and a real malware, the real malware will be reported. Keep this disabled if you intend to handle &quot;*.Heuristics.*&quot; viruses dif‐ ferently from &quot;real&quot; malware. If a non-heuristically-detected virus (signature-based) is found first, the scan is interrupted immediately, regardless of this config option. Default: no</source>
         <translation>Autorisez la correspondance heuristique à avoir la priorité. Lorsqu&apos;elle est activée, si une analyse heuristique (telle que phishingScan) détecte un éventuel virus/hameçonnage, elle arrêtera immédiatement l&apos;analyse. Recommandé, permet d&apos;économiser le temps d&apos;analyse du processeur. Lorsqu&apos;il est désactivé, les virus/phishing détectés par les analyses heuristiques ne seront signalés qu&apos;à la fin d&apos;une analyse. Si une archive contient à la fois un virus/phishing détecté de manière heuristique et un véritable malware, le véritable malware sera signalé. Laissez cette option désactivée si vous avez l&apos;intention de gérer les virus « *.Heuristics.* » différemment des « vrais » logiciels malveillants. Si un virus non détecté de manière heuristique (basé sur la signature) est détecté en premier, l&apos;analyse est immédiatement interrompue, quelle que soit cette option de configuration. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
-        <source>PE stands for Portable Executable - it&apos;s an executable file format used in all 32 and 64-bit versions of Windows operating systems. This option allows ClamAV to perform a deeper analysis of executable files and it&apos;s also required for decompression of popular executable packers such as UPX. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>PE stands for Portable Executable - it&apos;s an executable file for‐ mat used in all 32 and 64-bit versions of Windows operating sys‐ tems. This option allows ClamAV to perform a deeper analysis of executable files and it&apos;s also required for decompression of pop‐ ular executable packers such as UPX. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>PE signifie Portable Executable. Il s&apos;agit d&apos;un format de fichier exécutable utilisé dans toutes les versions 32 et 64 bits des systèmes d&apos;exploitation Windows. Cette option permet à ClamAV d&apos;effectuer une analyse plus approfondie des fichiers exécutables et est également requise pour la décompression des packers exécutables populaires tels que UPX. Si vous désactivez cette option, les fichiers originaux seront toujours analysés, mais sans traitement supplémentaire. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Executable and Linking Format is a standard format for UN*X executables. This option allows you to control the scanning of ELF files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>Executable and Linking Format is a standard format for UN*X exe‐ cutables. This option allows you to control the scanning of ELF files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>Le format exécutable et de liaison est un format standard pour les exécutables UN*X. Cette option vous permet de contrôler l&apos;analyse des fichiers ELF. Si vous désactivez cette option, les fichiers originaux seront toujours analysés, mais sans traitement supplémentaire. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
@@ -448,7 +448,7 @@
         <translation>Le format exécutable et de liaison est un format standard pour les exécutables UN*X. Cette option vous permet de contrôler l&apos;analyse des fichiers ELF. Si vous désactivez cette option, les fichiers originaux seront toujours analysés, mais sans traitement supplémentaire. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Scan RFC1341 messages split over many emails. You will need to periodically clean up $TemporaryDirectory/clamav-partial directory. WARNING: This option may open your system to a DoS attack. Never use it on loaded servers. Default: no</source>
+        <source>Scan RFC1341 messages split over many emails. You will need to periodically clean up $TemporaryDirectory/clamav-partial direc‐ tory. WARNING: This option may open your system to a DoS attack. Never use it on loaded servers. Default: no</source>
         <translation>Analysez les messages RFC1341 répartis sur plusieurs e-mails. Vous devrez nettoyer périodiquement le répertoire $TemporaryDirectory/clamav-partial. AVERTISSEMENT&#xa0;: Cette option peut exposer votre système à une attaque DoS. Ne l&apos;utilisez jamais sur des serveurs chargés. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -456,7 +456,7 @@
         <translation>Activez la détection de phishing basée sur les signatures électroniques. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Enable URL signature-based phishing detection (Heuristics.Phishing.Email.*) Default: yes</source>
+        <source>Enable URL signature-based phishing detection (Heuristics.Phish‐ ing.Email.*) Default: yes</source>
         <translation>Activer la détection de phishing basée sur les signatures URL (Heuristics.Phishing.Email.*) Par défaut&#xa0;: oui</translation>
     </message>
     <message>
@@ -484,11 +484,11 @@
         <translation>Avec cette option activée, le module DLP recherchera les SSN valides au format xxxyyzzzz. Par défaut&#xa0;: Non</translation>
     </message>
     <message>
-        <source>Perform HTML/JavaScript/ScriptEncoder normalisation and decryption. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>Perform HTML/JavaScript/ScriptEncoder normalisation and decryp‐ tion. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>Effectuez la normalisation et le décryptage HTML/JavaScript/Script Encoder. Si vous désactivez cette option, les fichiers originaux seront toujours analysés, mais sans traitement supplémentaire. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>This option enables scanning of OLE2 files, such as Microsoft Office documents and .msi files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
+        <source>This option enables scanning of OLE2 files, such as Microsoft Of‐ fice documents and .msi files. If you turn off this option, the original files will still be scanned, but without additional processing. Default: yes</source>
         <translation>Cette option permet d&apos;analyser les fichiers OLE2, tels que les documents Microsoft Office et les fichiers .msi. Si vous désactivez cette option, les fichiers originaux seront toujours analysés, mais sans traitement supplémentaire. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
@@ -520,7 +520,7 @@
         <translation>Cette option permet la numérisation de l&apos;image (graphiques). Si vous désactivez cette option, les fichiers originaux seront toujours analysés, mais sans déballage ni traitement supplémentaire. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>This option enables detection by calculating a fuzzy hash of image (graphics) files. Signatures using image fuzzy hashes typically match files and documents by identifying images embedded or attached to those files. If you turn off this option, then some files may no longer be detected. Default: yes</source>
+        <source>This option enables detection by calculating a fuzzy hash of im‐ age (graphics) files. Signatures using image fuzzy hashes typi‐ cally match files and documents by identifying images embedded or attached to those files. If you turn off this option, then some files may no longer be de‐ tected. Default: yes</source>
         <translation>Cette option permet la détection en calculant un hachage flou de fichiers image (graphiques). Les signatures utilisant des hachages flous d&apos;images correspondent généralement aux fichiers et aux documents en identifiant les images intégrées ou jointes à ces fichiers. Si vous désactivez cette option, certains fichiers risquent de ne plus être détectés. Par défaut&#xa0;: oui</translation>
     </message>
     <message>
@@ -544,7 +544,7 @@
         <translation>Alerte sur les documents cryptés (.pdf crypté). Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
-        <source>Alert on OLE2 files containing VBA macros (Heuristics.OLE2.ContainsMacros). Default: no</source>
+        <source>Alert on OLE2 files containing VBA macros (Heuristics.OLE2.Con‐ tainsMacros). Default: no</source>
         <translation>Alerte sur les fichiers OLE2 contenant des macros VBA (Heuristics.OLE2.ContainsMacros). Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -564,7 +564,7 @@
         <translation>Alerte sur les fichiers image DMG bruts contenant des intersections de partitions. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
-        <source>This option allows you to disable the caching feature of the engine. By default, the engine will store an MD5 in a cache of any files that are not flagged as virus or that hit limits checks. Warning: Disabling the cache will have a negative performance impact on large scans. Default: no</source>
+        <source>This option allows you to disable the caching feature of the en‐ gine. By default, the engine will store an MD5 in a cache of any files that are not flagged as virus or that hit limits checks. Warning: Disabling the cache will have a negative performance impact on large scans. Default: no</source>
         <translation>Cette option vous permet de désactiver la fonction de mise en cache du moteur. Par défaut, le moteur stockera un MD5 dans un cache de tous les fichiers qui ne sont pas signalés comme virus ou qui atteignent les limites de contrôle. Avertissement&#xa0;: La désactivation du cache aura un impact négatif sur les performances des analyses volumineuses. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -576,19 +576,19 @@
         <translation>Cette option permet aux analyses de mémoire ou de cartes imbriquées de vider le contenu sur le disque. Si vous activez cette option, davantage de données sont écrites sur le disque et sont disponibles lorsque l&apos;option Leave-Temps est activée, au prix de davantage d&apos;écritures sur le disque. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
-        <source>This option sets the maximum amount of time a scan may take to complete. The value is in milliseconds. The value of 0 disables the limit. WARNING: disabling this limit or setting it too high may result allow scanning of certain files to lock up the scanning process/threads resulting in a Denial of Service. Default: 120000</source>
+        <source>This option sets the maximum amount of time a scan may take to complete. The value is in milliseconds. The value of 0 disables the limit. WARNING: disabling this limit or setting it too high may result allow scanning of certain files to lock up the scan‐ ning process/threads resulting in a Denial of Service. Default: 120000</source>
         <translation>Cette option définit la durée maximale d&apos;une analyse. La valeur est en millisecondes. La valeur 0 désactive la limite. AVERTISSEMENT&#xa0;: la désactivation de cette limite ou sa définition trop élevée peuvent permettre à l&apos;analyse de certains fichiers de verrouiller le processus d&apos;analyse/les threads, ce qui entraînerait un déni de service. Par défaut&#xa0;: 120&#xa0;000</translation>
     </message>
     <message>
-        <source>Sets the maximum amount of data to be scanned for each input file. Archives and other containers are recursively extracted and scanned up to this value. The size of an archive plus the sum of the sizes of all files within archive count toward the scan size. For example, a 1M uncompressed archive containing a single 1M inner file counts as 2M toward the max scan size. Warning: disabling this limit or setting it too high may result in severe damage to the system. Default: 400M</source>
+        <source>Sets the maximum amount of data to be scanned for each input file. Archives and other containers are recursively extracted and scanned up to this value. The size of an archive plus the sum of the sizes of all files within archive count toward the scan size. For example, a 1M uncompressed archive containing a single 1M in‐ ner file counts as 2M toward the max scan size. Warning: dis‐ abling this limit or setting it too high may result in severe damage to the system. Default: 400M</source>
         <translation>Définit la quantité maximale de données à analyser pour chaque fichier d&apos;entrée. Les archives et autres conteneurs sont extraits et analysés de manière récursive jusqu&apos;à cette valeur. La taille d&apos;une archive plus la somme des tailles de tous les fichiers de l&apos;archive comptent dans la taille de l&apos;analyse. Par exemple, une archive non compressée de 1 Mo contenant un seul fichier interne de 1 Mo compte pour 2 Mo dans la taille d&apos;analyse maximale. Attention : désactiver cette limite ou la régler trop haut peut entraîner de graves dommages au système. Par défaut&#xa0;:&#xa0;400&#xa0;M</translation>
     </message>
     <message>
-        <source>Files larger than this limit won&apos;t be scanned. Affects the input file itself as well as files contained inside it (when the input file is an archive, a document or some other kind of container). Warning: disabling this limit or setting it too high may result in severe damage to the system. Technical design limitations prevent ClamAV from scanning files greater than 2 GB at this time. Default: 100M</source>
+        <source>Files larger than this limit won&apos;t be scanned. Affects the input file itself as well as files contained inside it (when the input file is an archive, a document or some other kind of container). Warning: disabling this limit or setting it too high may result in severe damage to the system. Technical design limitations pre‐ vent ClamAV from scanning files greater than 2 GB at this time. Default: 100M</source>
         <translation>Les fichiers dépassant cette limite ne seront pas analysés. Affecte le fichier d&apos;entrée lui-même ainsi que les fichiers qu&apos;il contient (lorsque le fichier d&apos;entrée est une archive, un document ou un autre type de conteneur). Attention&#xa0;: désactiver cette limite ou la définir trop haut peut entraîner de graves dommages au système. Les limitations de conception technique empêchent ClamAV d&apos;analyser des fichiers de plus de 2 Go pour le moment. Par défaut&#xa0;: 100&#xa0;M</translation>
     </message>
     <message>
-        <source>Nested archives are scanned recursively, e.g. if a Zip archive contains a RAR file, all files within it will also be scanned. This options specifies how deeply the process should be continued. Warning: setting this limit too high may result in severe damage to the system. Default: 17</source>
+        <source>Nested archives are scanned recursively, e.g. if a Zip archive contains a RAR file, all files within it will also be scanned. This options specifies how deeply the process should be contin‐ ued. Warning: setting this limit too high may result in severe damage to the system. Default: 17</source>
         <translation>Les archives imbriquées sont analysées de manière récursive, par ex. si une archive Zip contient un fichier RAR, tous les fichiers qu&apos;elle contient seront également analysés. Cette option précise dans quelle mesure le processus doit être poursuivi. Attention&#xa0;: un réglage trop élevé de cette limite peut entraîner de graves dommages au système. Par défaut&#xa0;:&#xa0;17</translation>
     </message>
     <message>
@@ -612,7 +612,7 @@
         <translation>Cette option définit la taille maximale d&apos;un fichier de script à normaliser. Le contenu du script supérieur à cette valeur ne sera ni normalisé ni analysé. Les valeurs négatives ne sont pas autorisées. Par défaut&#xa0;: 20&#xa0;M</translation>
     </message>
     <message>
-        <source>This option sets the maximum size of a ZIP file to reanalyze type recognition. ZIP files larger than this value will skip the step to potentially reanalyze as PE. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 1M</source>
+        <source>This option sets the maximum size of a ZIP file to reanalyze type recognition. ZIP files larger than this value will skip the step to poten‐ tially reanalyze as PE. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 1M</source>
         <translation>Cette option définit la taille maximale d&apos;un fichier ZIP pour réanalyser la reconnaissance de type. Les fichiers ZIP plus grands que cette valeur ignoreront l&apos;étape de réanalyse potentielle en tant que PE. Les valeurs négatives ne sont pas autorisées. AVERTISSEMENT&#xa0;: un réglage trop élevé de cette limite peut entraîner de graves dommages ou un impact sur les performances. Par défaut&#xa0;:&#xa0;1&#xa0;M</translation>
     </message>
     <message>
@@ -624,15 +624,15 @@
         <translation>Cette option définit le nombre maximum d&apos;icônes dans un PE à analyser. Les fichiers PE avec plus d&apos;icônes que cette valeur auront jusqu&apos;à la valeur du nombre d&apos;icônes analysées. Les valeurs négatives ne sont pas autorisées. AVERTISSEMENT&#xa0;: un réglage trop élevé de cette limite peut entraîner de graves dommages ou un impact sur les performances. Par défaut&#xa0;: 100</translation>
     </message>
     <message>
-        <source>This option sets the maximum recursive calls to HWP3 parsing function. HWP3 files using more than this limit will be terminated and alert the user. Scans will be unable to scan any HWP3 attachments if the recursive limit is reached. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 16</source>
+        <source>This option sets the maximum recursive calls to HWP3 parsing function. HWP3 files using more than this limit will be terminated and alert the user. Scans will be unable to scan any HWP3 attachments if the recur‐ sive limit is reached. Negative values are not allowed. WARNING: setting this limit too high may result in severe damage or impact performance. Default: 16</source>
         <translation>Cette option définit le nombre maximal d&apos;appels récursifs à la fonction d&apos;analyse HWP3. Les fichiers HWP3 utilisant plus que cette limite seront terminés et alerteront l&apos;utilisateur. Les analyses ne pourront analyser aucune pièce jointe HWP3 si la limite récursive est atteinte. Les valeurs négatives ne sont pas autorisées. AVERTISSEMENT&#xa0;: un réglage trop élevé de cette limite peut entraîner de graves dommages ou un impact sur les performances. Par défaut&#xa0;:&#xa0;16</translation>
     </message>
     <message>
-        <source>This option sets the maximum calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit, see the PCRE documentation. Negative values are not allowed. WARNING: setting this limit too high may severely impact performance. Default: 10000</source>
+        <source>This option sets the maximum calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit, see the PCRE documentation. Negative values are not allowed. WARNING: setting this limit too high may severely impact perfor‐ mance. Default: 10000</source>
         <translation>Cette option définit le nombre maximum d&apos;appels à la fonction de correspondance PCRE lors d&apos;une instance de correspondance d&apos;expression régulière. Les instances utilisant plus que cette limite seront terminées et alerteront l&apos;utilisateur mais l&apos;analyse continuera. Pour plus d&apos;informations sur match_limit, consultez la documentation PCRE. Les valeurs négatives ne sont pas autorisées. AVERTISSEMENT&#xa0;: un réglage trop élevé de cette limite peut avoir un impact important sur les performances. Par défaut&#xa0;: 10&#xa0;000</translation>
     </message>
     <message>
-        <source>This option sets the maximum recursive calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit_recursion, see the PCRE documentation. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. WARNING: setting this limit too high may severely impact performance. Default: 2000</source>
+        <source>This option sets the maximum recursive calls to the PCRE match function during an instance of regex matching. Instances using more than this limit will be terminated and alert the user but the scan will continue. For more information on match_limit_recursion, see the PCRE docu‐ mentation. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. WARNING: setting this limit too high may severely impact perfor‐ mance. Default: 2000</source>
         <translation>Cette option définit le nombre maximal d&apos;appels récursifs à la fonction de correspondance PCRE lors d&apos;une instance de correspondance d&apos;expression régulière. Les instances utilisant plus que cette limite seront terminées et alerteront l&apos;utilisateur mais l&apos;analyse continuera. Pour plus d&apos;informations sur match_limit_recursion, consultez la documentation PCRE. Negative values are not allowed and values &gt; PCREMatchLimit are superfluous. AVERTISSEMENT&#xa0;: un réglage trop élevé de cette limite peut avoir un impact important sur les performances. Par défaut&#xa0;: 2000</translation>
     </message>
     <message>
@@ -640,7 +640,7 @@
         <translation>Cette option définit la taille maximale du fichier pour laquelle les sous-inscriptions PCRE seront exécutées. Les fichiers dépassant cette limite ne verront pas de sous-inscription PCRE exécutée à moins qu&apos;une sous-inscription ne soit incluse dans un tampon plus petit. Les valeurs négatives ne sont pas autorisées. La définition de cette valeur sur zéro désactive la limite. AVERTISSEMENT&#xa0;: définir cette limite trop élevée ou la désactiver peut avoir un impact important sur les performances. Par défaut&#xa0;: 100&#xa0;M</translation>
     </message>
     <message>
-        <source>With this option you can exclude the root UID (0). Processes run under root will be able to access all files without triggering scans or permission denied events. Note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeRootUID is not guaranteed to prevent every access by the root user from triggering a scan (unless OnAccessPrevention is enabled). Default: no</source>
+        <source>With this option you can exclude the root UID (0). Processes run under root will be able to access all files without triggering scans or permission denied events. Note that if clamd cannot check the uid of the process that gen‐ erated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will per‐ form a scan. Thus, setting OnAccessExcludeRootUID is not guaran‐ teed to prevent every access by the root user from triggering a scan (unless OnAccessPrevention is enabled). Default: no</source>
         <translation>Avec cette option, vous pouvez exclure l&apos;UID racine (0). Les processus exécutés sous root pourront accéder à tous les fichiers sans déclencher d&apos;analyses ou d&apos;événements d&apos;autorisation refusée. Notez que si clamd ne peut pas vérifier l&apos;UID du processus qui a généré un événement d&apos;analyse à l&apos;accès (par exemple, parce que OnAccessPrevention n&apos;a pas été activé et que le processus est déjà terminé), clamd effectuera une analyse. Ainsi, la définition de OnAccessExcludeRootUID n&apos;est pas garantie d&apos;empêcher tout accès par l&apos;utilisateur root de déclencher une analyse (sauf si OnAccessPrevention est activé). Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -648,7 +648,7 @@
         <translation>Les fichiers plus volumineux que cette valeur ne seront pas analysés lors de l’accès. Par défaut&#xa0;:&#xa0;5&#xa0;M</translation>
     </message>
     <message>
-        <source>Max number of scanning threads to allocate to the OnAccess thread pool at startup. These threads are the ones responsible for creating a connection with the daemon and kicking off scanning after an event has been processed. To prevent clamonacc from consuming all clamd&apos;s resources keep this lower than clamd&apos;s max threads. Default: 5</source>
+        <source>Max number of scanning threads to allocate to the OnAccess thread pool at startup. These threads are the ones responsible for cre‐ ating a connection with the daemon and kicking off scanning after an event has been processed. To prevent clamonacc from consuming all clamd&apos;s resources keep this lower than clamd&apos;s max threads. Default: 5</source>
         <translation>Nombre maximal de threads d&apos;analyse à allouer au pool de threads OnAccess au démarrage. Ces threads sont responsables de la création d&apos;une connexion avec le démon et du lancement de l&apos;analyse après le traitement d&apos;un événement. Pour empêcher Clamonacc de consommer toutes les ressources de Clamd, gardez ce chiffre inférieur au nombre maximum de threads de Clamd. Par défaut&#xa0;: 5</translation>
     </message>
     <message>
@@ -656,7 +656,7 @@
         <translation>Durée maximale (en millisecondes) que le client OnAccess doit consacrer à chaque tentative de connexion, d&apos;envoi et de réception lors de la communication avec clamd via curl. Par défaut&#xa0;: 5&#xa0;000 (5 secondes)</translation>
     </message>
     <message>
-        <source>Specifies a mount point (including all files and directories under it), which should be scanned on access. This option can be used multiple times. Default: disabled</source>
+        <source>Specifies a mount point (including all files and directories un‐ der it), which should be scanned on access. This option can be used multiple times. Default: disabled</source>
         <translation>Spécifie un point de montage (y compris tous les fichiers et répertoires qu&apos;il contient), qui doit être analysé lors de l&apos;accès. Cette option peut être utilisée plusieurs fois. Par défaut&#xa0;: désactivé</translation>
     </message>
     <message>
@@ -672,7 +672,7 @@
         <translation>Nombre de fois où le client OnAccess réessayera une analyse ayant échoué en raison de problèmes de connexion (ou d&apos;autres problèmes). Par défaut&#xa0;: 0</translation>
     </message>
     <message>
-        <source>When using prevention, if this option is turned on, any errors that occur during scanning will result in the event attempt being denied. This could potentially lead to unwanted system behaviour with certain configurations, so the client defaults this to off and prefers allowing access events in case of scan or connection error. Default: no</source>
+        <source>When using prevention, if this option is turned on, any errors that occur during scanning will result in the event attempt be‐ ing denied. This could potentially lead to unwanted system behav‐ iour with certain configurations, so the client defaults this to off and prefers allowing access events in case of scan or connec‐ tion error. Default: no</source>
         <translation>Lors de l&apos;utilisation de la prévention, si cette option est activée, toute erreur survenant lors de l&apos;analyse entraînera le refus de la tentative d&apos;événement. Cela pourrait potentiellement conduire à un comportement indésirable du système avec certaines configurations, de sorte que le client désactive cette option par défaut et préfère autoriser les événements d&apos;accès en cas d&apos;erreur d&apos;analyse ou de connexion. Par défaut&#xa0;:&#xa0;non</translation>
     </message>
     <message>
@@ -860,31 +860,31 @@
         <translation>Définit le groupe propriétaire du socket Unix. Par défaut&#xa0;: le groupe principal de l’utilisateur exécutant clamd.</translation>
     </message>
     <message>
-        <source>Enables the SHUTDOWN command. Setting this to no prevents a client to stop clamd via the protocol. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the SHUTDOWN command. Setting this to no prevents a client to stop clamd via the protocol. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Active la commande SHUTDOWN. Si cette option est désactivée, un client ne peut pas arrêter clamd via le protocole. Dans ce cas, clamd répond à cette commande par «&#xa0;COMMANDE NON DISPONIBLE&#xa0;». Valeur par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Enables the RELOAD command. Setting this to no prevents a client to reload the database. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the RELOAD command. Setting this to no prevents a client to reload the database. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Active la commande RELOAD. Si cette option est désactivée, le client ne peut pas recharger la base de données. Dans ce cas, clamd répond à cette commande par «&#xa0;COMMANDE NON DISPONIBLE&#xa0;». Valeur par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Enables the VERSION command. Setting this to no prevents a client from querying version information. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the VERSION command. Setting this to no prevents a client from querying version information. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Active la commande VERSION. Si cette option est désactivée, un client ne peut pas interroger les informations de version. Lorsqu&apos;elle est désactivée, clamd répond à cette commande par COMMANDE NON DISPONIBLE. Valeur par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Enables the STATS command. Setting this to no prevents a client from querying statistics. When disabled, clamd responds to this command with COMMAND UNAVAILABLE. Default: yes</source>
+        <source>Enables the STATS command. Setting this to no prevents a client from querying statistics. When disabled, clamd responds to this command with COMMAND UN‐ AVAILABLE. Default: yes</source>
         <translation>Active la commande STATS. Si cette option est désactivée, un client ne peut pas interroger les statistiques. Lorsqu&apos;elle est désactivée, clamd répond à cette commande par «&#xa0;COMMANDE NON DISPONIBLE&#xa0;». Valeur par défaut&#xa0;: oui</translation>
     </message>
     <message>
-        <source>Exclude a specific PUA category. This directive can be used multiple times. See https://docs.clamav.net/faq/faq-pua.html for the complete list of PUA categories. Default: disabled</source>
+        <source>Exclude a specific PUA category. This directive can be used mul‐ tiple times. See https://docs.clamav.net/faq/faq-pua.html for the complete list of PUA categories. Default: disabled</source>
         <translation>Exclure une catégorie PUA spécifique. Cette directive peut être utilisée plusieurs fois. Consultez https://docs.clamav.net/faq/faq-pua.html pour la liste complète des catégories PUA. Par défaut&#xa0;: désactivée</translation>
     </message>
     <message>
-        <source>With this option you can exclude specific UIDs. Processes with these UIDs will be able to access all files without triggering scans or permission denied events. This option can be used multiple times (one per line). Note: using a value of 0 on any line will disable this option entirely. To exclude the root UID (0) please enable the OnAccessExcludeRootUID option. Also note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPrevention was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeUID is not guaranteed to prevent every access by the specified uid from triggering a scan (unless OnAccessPrevention is enabled). Default: disabled</source>
+        <source>With this option you can exclude specific UIDs. Processes with these UIDs will be able to access all files without triggering scans or permission denied events. This option can be used multiple times (one per line). Note: using a value of 0 on any line will disable this option en‐ tirely. To exclude the root UID (0) please enable the OnAccessEx‐ cludeRootUID option. Also note that if clamd cannot check the uid of the process that generated an on-access scan event (e.g., because OnAccessPreven‐ tion was not enabled, and the process already exited), clamd will perform a scan. Thus, setting OnAccessExcludeUID is not guaran‐ teed to prevent every access by the specified uid from triggering a scan (unless OnAccessPrevention is enabled). Default: disabled</source>
         <translation>Cette option permet d&apos;exclure des UID spécifiques. Les processus possédant ces UID pourront accéder à tous les fichiers sans déclencher d&apos;analyse ni d&apos;erreur d&apos;autorisation. Cette option peut être utilisée plusieurs fois (une fois par ligne). Remarque&#xa0;: la valeur&#xa0;0 sur une ligne désactive complètement cette option. Pour exclure l&apos;UID racine (0), activez l&apos;option OnAccessExcludeRootUID. Notez également que si clamd ne peut pas vérifier l&apos;UID du processus ayant généré un événement d&apos;analyse à l&apos;accès (par exemple, si OnAccessPrevention n&apos;est pas activé et que le processus s&apos;est déjà terminé), clamd effectuera une analyse. Par conséquent, la configuration de OnAccessExcludeUID ne garantit pas d&apos;empêcher tout accès par l&apos;UID spécifié de déclencher une analyse (sauf si OnAccessPrevention est activé). Valeur par défaut&#xa0;: désactivée</translation>
     </message>
     <message>
-        <source>This option allows exclusions via user names when using the on- access scanning client. It can be used multiple times, and has the same potential race condition limitations of the OnAccessExcludeUID option. Default: disabled</source>
+        <source>This option allows exclusions via user names when using the on- access scanning client. It can be used multiple times, and has the same potential race condition limitations of the OnAccessEx‐ cludeUID option. Default: disabled</source>
         <translation>Cette option permet d&apos;exclure des utilisateurs par nom lors de l&apos;utilisation du client d&apos;analyse à l&apos;accès. Elle peut être utilisée plusieurs fois et présente les mêmes limitations de risque de concurrence que l&apos;option OnAccessExcludeUID. Par défaut&#xa0;: désactivée.</translation>
     </message>
 </context>

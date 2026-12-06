@@ -5,11 +5,12 @@
 # Local build: ./arch/build-local.sh
 
 pkgname=clamav-gui
-pkgver=1.4.6
+pkgver=1.5.1
 pkgrel=1
-pkgdesc="Graphical Interface for ClamAV Antivirus"
+_tag=v1.5.1-rus.1
+pkgdesc="Graphical Interface for ClamAV Antivirus (Russian fork)"
 arch=(x86_64 armv7h)
-url="https://github.com/wusel1007/clamav-gui"
+url="https://github.com/bardimnik/clamav-gui"
 license=(GPL-3.0-or-later)
 
 depends=(
@@ -19,21 +20,21 @@ depends=(
 makedepends=(
     cmake
 )
-source=("https://github.com/wusel1007/clamav-gui/archive/refs/tags/v${pkgver}.tar.gz")
+source=("${pkgname}-${_tag}.tar.gz::https://github.com/bardimnik/clamav-gui/archive/refs/tags/${_tag}.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-    cmake -S "$srcdir/${pkgname}-${pkgver}" \
-        -B "$srcdir/${pkgname}-${pkgver}/build" \
+    cmake -S "$srcdir/${pkgname}-${_tag}" \
+        -B "$srcdir/${pkgname}-${_tag}/build" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/ \
         -DBUILD_TESTING=OFF
 
-    cmake --build "$srcdir/${pkgname}-${pkgver}/build" -j"$(nproc)"
+    cmake --build "$srcdir/${pkgname}-${_tag}/build" -j"$(nproc)"
 }
 
 package() {
     # makepkg sets DESTDIR automatically; use it for staged install
-    cmake --install "$srcdir/${pkgname}-${pkgver}/build" \
+    cmake --install "$srcdir/${pkgname}-${_tag}/build" \
         --prefix "$DESTDIR"
 }

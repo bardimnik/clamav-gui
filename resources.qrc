@@ -75,6 +75,7 @@
         <file>icons/ru_RU.png</file>
         <file>icons/uk_UA.png</file>
         <file>icons/biohazard.png</file>
+        <file>icons/eicar.png</file>
     </qresource>
     <qresource prefix="/"/>
 </RCC>
