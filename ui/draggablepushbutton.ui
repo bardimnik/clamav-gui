@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>dragablePushButton</class>
- <widget class="QPushButton" name="dragablePushButton">
+ <class>draggablePushButton</class>
+ <widget class="QPushButton" name="draggablePushButton">
   <property name="geometry">
    <rect>
     <x>0</x>

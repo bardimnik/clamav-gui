@@ -7,7 +7,7 @@
 #include <QMessageBox>
 #include "schedulescanobject.h"
 #include "setupfilehandler.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 #include "toolbox.h"
 
 #define PORT_NUM 55000
@@ -62,7 +62,7 @@ int main(int argc, char *argv[])
 
         scheduleScanObject * scanObject = new scheduleScanObject(0,"Direct Scan",parameters);
 
-        scanObject->setWindowTitle("Direct Scan-Job");
+        scanObject->setWindowTitle(QCoreApplication::translate("main", "Direct Scan-Job"));
         scanObject->setWindowIcon(QIcon(":/icons/icons/media.png"));
         scanObject->setModal(true);
         scanObject->exec();
@@ -80,10 +80,13 @@ int main(int argc, char *argv[])
 
         QString filename = "clamav-gui-" + lang + ".qm";
         QString translationPath;
-        if (isRunninginFlatPak())
+        if (isRunningInFlatpak())
             translationPath = "/app/usr/share/clamav-gui/";
-        else
+        else {
             translationPath = QCoreApplication::applicationDirPath() + "/../share/clamav-gui/";
+            if (!QDir(translationPath).exists())
+                translationPath = QCoreApplication::applicationDirPath() + "/";
+        }
         if (QFile::exists(translationPath + filename))
         {
             translatorLoaded = translator1.load(filename,translationPath);

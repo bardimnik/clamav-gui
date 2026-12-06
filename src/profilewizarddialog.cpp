@@ -3,7 +3,8 @@
  *********************************************************************/
 #include "profilewizarddialog.h"
 #include "ui_profilewizarddialog.h"
-#include "sharedvars.cpp"
+#include "toolbox.h"
+#include "sharedvars.h"
 #define css "background-color:#404040;color:white"
 
 ProfileWizardDialog::ProfileWizardDialog(QWidget* parent, QString name) : QDialog(parent), m_profileName(name), m_ui(new Ui::ProfileWizardDialog)
@@ -62,7 +63,10 @@ ProfileWizardDialog::~ProfileWizardDialog()
 
 void ProfileWizardDialog::closeEvent(QCloseEvent*)
 {
-    QString profileFile = QDir::homePath() + "/.clamav-gui/profiles/" + m_ui->profileNameLineEdit->text() + ".ini";
+    QString profileName = m_ui->profileNameLineEdit->text();
+    if (!isValidProfileName(profileName))
+        return;
+    QString profileFile = QDir::homePath() + "/.clamav-gui/profiles/" + profileName + ".ini";
     if ((m_newProfile == true) && (profileFile != QDir::homePath() + "/.clamav-gui/settings.ini"))
     {
         QFile killfile(profileFile);
@@ -712,6 +716,8 @@ void ProfileWizardDialog::slot_createButtonClicked()
     QList<QPersistentModelIndex> list = m_model->checkedIndexes().values();
     QString directories;
     QString profileName = m_ui->profileNameLineEdit->text();
+    if (!isValidProfileName(profileName))
+        return;
     setupFileHandler* profiles = new setupFileHandler(QDir::homePath() + "/.clamav-gui/profiles/" + profileName + ".ini", this);
     QString section = "REGEXP_and_IncludeExclude";
     QString checked;

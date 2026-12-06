@@ -10,7 +10,7 @@
 setupTab::setupTab(QWidget* parent, setupFileHandler* setupFile) : QWidget(parent), m_setupFile(setupFile)
 {
     m_ui.setupUi(this);
-    m_supressMessage = true;  // verhindert, dass bei der Initialisierung der Sprachauswahl die Warnmeldung kommt.
+    m_suppressMessage = true;  // verhindert, dass bei der Initialisierung der Sprachauswahl die Warnmeldung kommt.
 
     m_monochrome = false;
     if (m_setupFile->keywordExists("Setup", "DisableLogHighlighter") == true)
@@ -44,7 +44,7 @@ setupTab::setupTab(QWidget* parent, setupFileHandler* setupFile) : QWidget(paren
     findTranslation();
     slot_updateSystemInfo();
     slot_filemanagerComboBoxChanged(0);
-    m_supressMessage = false;
+    m_suppressMessage = false;
 }
 
 QString setupTab::checkmonochrome(QString color)
@@ -97,13 +97,21 @@ void setupTab::slot_updateSystemInfo()
         if (m_setupFile->getSectionValue("Clamd", "ClamonaccPid") == "n/a")
         {
             m_ui.clamonaccActivityLabel->setPixmap(QPixmap(":/icons/icons/gifs/activity.gif"));
-            m_ui.clamonaccStatus->setText(m_setupFile->getSectionValue("Clamd", "Status2"));
+            QString status2 = m_setupFile->getSectionValue("Clamd", "Status2");
+            if (status2 == "starting up ...")
+                m_ui.clamonaccStatus->setText(tr("starting up ..."));
+            else if (status2 == "shutting down ...")
+                m_ui.clamonaccStatus->setText(tr("shutting down ..."));
+            else if (status2 == "is running")
+                m_ui.clamonaccStatus->setText(tr("is running"));
+            else
+                m_ui.clamonaccStatus->setText(status2);
             m_ui.clamonaccStatus->setStyleSheet(checkmonochrome("red"));
         }
         else {
             m_ui.clamonaccActivityLabel->setMovie(new QMovie(":/icons/icons/gifs/activity.gif"));
             m_ui.clamonaccActivityLabel->movie()->start();
-            m_ui.clamonaccStatus->setText("is running");
+            m_ui.clamonaccStatus->setText(tr("is running"));
             m_ui.clamonaccStatus->setStyleSheet(checkmonochrome("green"));
         }
     }
@@ -118,35 +126,41 @@ void setupTab::slot_updateSystemInfo()
             if ((message == "starting up ...") || (message == "shutting down ..."))
             {
                 m_ui.clamdStatus->setStyleSheet(checkmonochrome("yellow"));
-                m_ui.clamdStatus->setText(message);
+                if (message == "starting up ...")
+                    m_ui.clamdStatus->setText(tr("starting up ..."));
+                else
+                    m_ui.clamdStatus->setText(tr("shutting down ..."));
                 if (m_setupFile->getSectionValue("Clamd", "Status2") != "n/a")
                 {
                     m_ui.clamonaccStatus->setStyleSheet(checkmonochrome("yellow"));
-                    m_ui.clamonaccStatus->setText(message);
+                    if (message == "starting up ...")
+                        m_ui.clamonaccStatus->setText(tr("starting up ..."));
+                    else
+                        m_ui.clamonaccStatus->setText(tr("shutting down ..."));
                 }
             }
             if (message == "is running")
             {
                 m_ui.clamdStatus->setStyleSheet(checkmonochrome("green"));
-                m_ui.clamdStatus->setText(message);
+                m_ui.clamdStatus->setText(tr("is running"));
                 if (m_setupFile->getSectionValue("Clamd", "Status2") != "is running")
                 {
                     m_ui.clamonaccStatus->setStyleSheet(checkmonochrome("green"));
-                    m_ui.clamonaccStatus->setText(message);
+                    m_ui.clamonaccStatus->setText(tr("is running"));
                 }
             }
             if ((message == "shut down") || (message == "not running"))
             {
                 m_ui.clamdStatus->setStyleSheet(checkmonochrome("red"));
-                m_ui.clamdStatus->setText("is down");
+                m_ui.clamdStatus->setText(tr("is down"));
                 m_ui.clamonaccStatus->setStyleSheet(checkmonochrome("red"));
-                m_ui.clamonaccStatus->setText("is down");
+                m_ui.clamonaccStatus->setText(tr("is down"));
             }
         }
         else {
             m_ui.clamdActivityLabel->setMovie(new QMovie(":/icons/icons/gifs/activity.gif"));
             m_ui.clamdActivityLabel->movie()->start();
-            m_ui.clamdStatus->setText("is running");
+            m_ui.clamdStatus->setText(tr("is running"));
             m_ui.clamdStatus->setStyleSheet(checkmonochrome("green"));
         }
     }
@@ -157,13 +171,13 @@ void setupTab::slot_updateSystemInfo()
         if (m_setupFile->getSectionValue("Freshclam", "Pid") == "n/a")
         {
             m_ui.freshclamActivityLabel->setPixmap(QPixmap(":/icons/icons/gifs/activity.gif"));
-            m_ui.freshclamStatus->setText("is down");
+            m_ui.freshclamStatus->setText(tr("is down"));
             m_ui.freshclamStatus->setStyleSheet(checkmonochrome("red"));
         }
         else {
             m_ui.freshclamActivityLabel->setMovie(new QMovie(":/icons/icons/gifs/activity.gif"));
             m_ui.freshclamActivityLabel->movie()->start();
-            m_ui.freshclamStatus->setText("is running");
+            m_ui.freshclamStatus->setText(tr("is running"));
             m_ui.freshclamStatus->setStyleSheet(checkmonochrome("green"));
         }
     }
@@ -235,7 +249,7 @@ void setupTab::slot_requestFinished(QNetworkReply * reply)
             }
         }
         m_ui.clamavLTS1->setText(ltsVersions);
-        if (m_ui.clamavInstalled->text() == m_ui.clamavLatest->text()) m_ui.clamavStatus->setText(tr("OK")); else m_ui.clamavStatus->setText("update");
+        if (m_ui.clamavInstalled->text() == m_ui.clamavLatest->text()) m_ui.clamavStatus->setText(tr("OK")); else m_ui.clamavStatus->setText(tr("Update available: ") + m_ui.clamavLatest->text());
     }
 
     reply->deleteLater();
@@ -365,10 +379,10 @@ void setupTab::findTranslation()
     QString translation_path;
 
     translation_path = QCoreApplication::applicationDirPath() + "/../share/clamav-gui/";
-    if (isRunninginFlatPak())
+    if (!QDir(translation_path).exists())
+        translation_path = QCoreApplication::applicationDirPath() + "/";
+    if (isRunningInFlatpak())
         translation_path = "/app/usr/share/clamav-gui/";
-    if (isRunninginAppImage())
-        translation_path = "/usr/share/clamav-gui/";
     QDir directory(translation_path);
     QStringList m_filelist = directory.entryList(QDir::Files);
     foreach(QString m_file, m_filelist)
@@ -413,7 +427,7 @@ void setupTab::slot_clamonaccButtonClicked()
 void setupTab::slot_selectedLanguageChanged()
 {
     m_setupFile->setSectionValue("Setup", "language", m_ui.languageSelectComboBox->currentText().mid(0, 7));
-    if (m_supressMessage == false)
+    if (m_suppressMessage == false)
         QMessageBox::information(this, tr("Warning"), tr("You have to restart the application for changes to take effect!"));
 }
 

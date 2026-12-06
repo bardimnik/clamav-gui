@@ -3,7 +3,7 @@
  *************************************************************************/
 #include "includeexcludeoptions.h"
 #include "ui_includeexcludeoptions.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 #define css "background-color:#404040;color:white"
 
 includeExcludeOptions::includeExcludeOptions(QWidget* parent, setupFileHandler* setupFile) : QWidget(parent), m_setupFile(setupFile), m_ui(new Ui::includeExcludeOptions)

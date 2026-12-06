@@ -18,10 +18,10 @@
  *   59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.             *
  ***************************************************************************/
 
-#ifndef DRAGABLEPUSHBUTTON_H
-#define DRAGABLEPUSHBUTTON_H
+#ifndef DRAGGABLEPUSHBUTTON_H
+#define DRAGGABLEPUSHBUTTON_H
 
-#include "ui_dragablepushbutton.h"
+#include "ui_draggablepushbutton.h"
 
 #include <QPushButton>
 #include <QMimeData>
@@ -29,21 +29,21 @@
 #include <QDrag>
 
 namespace Ui {
-class dragablePushButton;
+class draggablePushButton;
 }
 
-class dragablePushButton : public QPushButton
+class draggablePushButton : public QPushButton
 {
     Q_OBJECT
 
 public:
-    explicit dragablePushButton(QWidget *parent = 0);
-    dragablePushButton(QIcon, QString, QWidget *, QString);
-    ~dragablePushButton() = default;
+    explicit draggablePushButton(QWidget *parent = 0);
+    draggablePushButton(QIcon, QString, QWidget *, QString);
+    ~draggablePushButton() = default;
     void mouseMoveEvent(QMouseEvent *);
 
 private:
-    Ui::dragablePushButton m_ui;
+    Ui::draggablePushButton m_ui;
     QString m_dragDropText;
 
 signals:
@@ -51,4 +51,4 @@ signals:
 
 };
 
-#endif // DRAGABLEPUSHBUTTON_H
+#endif // DRAGGABLEPUSHBUTTON_H

@@ -11,6 +11,16 @@ freshclamsetter::freshclamsetter(QWidget* parent, setupFileHandler* setupFile) :
     m_ui.setupUi(this);
     m_startup = true;
 
+    // Store original values as itemData (translated text is only for display)
+    m_ui.logSysLogComboBox->setItemData(0, "yes");
+    m_ui.logSysLogComboBox->setItemData(1, "no");
+    m_ui.logTimeComboBox->setItemData(0, "yes");
+    m_ui.logTimeComboBox->setItemData(1, "no");
+    m_ui.logRotateComboBox->setItemData(0, "yes");
+    m_ui.logRotateComboBox->setItemData(1, "no");
+    m_ui.logVerboseComboBox->setItemData(0, "yes");
+    m_ui.logVerboseComboBox->setItemData(1, "no");
+
     m_lockFreshclamConf = true;
     m_updateLogFileWatcher = nullptr;
     m_updateLogHighLighter = nullptr;
@@ -56,8 +66,8 @@ freshclamsetter::freshclamsetter(QWidget* parent, setupFileHandler* setupFile) :
     if (QFileInfo::exists(QDir::homePath() + "/.clamav-gui/update.log") == true)
     {
         slot_updateFileWatcherTriggered();
-        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadUser | QFileDevice::WriteUser |
-                            QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther);
+        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                            QFileDevice::ReadGroup | QFileDevice::ReadOther);
         m_updateLogFileWatcher->addPath(QDir::homePath() + "/.clamav-gui/update.log");
     }
     else
@@ -68,15 +78,15 @@ freshclamsetter::freshclamsetter(QWidget* parent, setupFileHandler* setupFile) :
             file.close();
             slot_updateFileWatcherTriggered();
             m_updateLogFileWatcher->addPath(QDir::homePath() + "/.clamav-gui/update.log");
-            file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadUser | QFileDevice::WriteUser |
-                                QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther);
+            file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                                QFileDevice::ReadGroup | QFileDevice::ReadOther);
         }
 
     QFile fileFreshclamLog(QDir::homePath() + "/.clamav-gui/freshclam.log");
     if (QFileInfo::exists(QDir::homePath() + "/.clamav-gui/freshclam.log") == true)
     {
-        fileFreshclamLog.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadUser | QFileDevice::WriteUser |
-                                        QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther);
+        fileFreshclamLog.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                                        QFileDevice::ReadGroup | QFileDevice::ReadOther);
         m_logFileWatcher->addPath(QDir::homePath() + "/.clamav-gui/freshclam.log");
     }
     else
@@ -86,8 +96,8 @@ freshclamsetter::freshclamsetter(QWidget* parent, setupFileHandler* setupFile) :
             stream << "";
             fileFreshclamLog.close();
             m_logFileWatcher->addPath(QDir::homePath() + "/.clamav-gui/freshclam.log");
-            fileFreshclamLog.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadUser | QFileDevice::WriteUser |
-                                            QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther);
+            fileFreshclamLog.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                                            QFileDevice::ReadGroup | QFileDevice::ReadOther);
         }
 
     m_processWatcher = new QTimer(this);
@@ -113,42 +123,27 @@ void freshclamsetter::slot_updateNowButtonClicked()
     {
         QStringList databaseToUpdate;
         databaseToUpdate << "all" << "main" << "daily" << "bytecode";
-        QString whatDB = "";
-        QString para;
+        QString dbName = "";
 
         if (m_setupFile->getSectionIntValue("FreshClam", "DataBaseToUpdate") > 0)
-            whatDB = " --update-db=" + databaseToUpdate[m_setupFile->getSectionIntValue("FreshClam", "DataBaseToUpdate")];
+            dbName = databaseToUpdate[m_setupFile->getSectionIntValue("FreshClam", "DataBaseToUpdate")];
 
+        parameters << m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation");
+        parameters << "--show-progress";
         if ((m_setupFile->getSectionValue("Directories", "LoadSupportedDBFiles") != "") &&
             (m_setupFile->getSectionValue("Directories", "LoadSupportedDBFiles").indexOf("not checked") == -1))
         {
-            para = m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation") + " --show-progress --datadir=" +
-                   m_setupFile->getSectionValue("Directories", "LoadSupportedDBFiles")
-                       .mid(m_setupFile->getSectionValue("Directories", "LoadSupportedDBFiles").indexOf("|") + 1) +
-                   " 2>&1 > " + QDir::homePath() + "/.clamav-gui/update.log" + " --config-file=" + QDir::homePath() + "/.clamav-gui/freshclam.conf" +
-                   whatDB;
+            QString dbDir = m_setupFile->getSectionValue("Directories", "LoadSupportedDBFiles");
+            parameters << "--datadir=" + dbDir.mid(dbDir.indexOf("|") + 1);
         }
-        else {
-            para = m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation") + " 2>&1 > " + QDir::homePath() +
-                   "/.clamav-gui/update.log" + " --show-progress --config-file=" + QDir::homePath() + "/.clamav-gui/freshclam.conf" + whatDB;
-        }
+        parameters << "-l" << QDir::homePath() + "/.clamav-gui/update.log";
+        parameters << "--config-file" << QDir::homePath() + "/.clamav-gui/freshclam.conf";
+        if (dbName != "")
+            parameters << "--update-db=" + dbName;
 
-        QFile startfreshclamFile(QDir::homePath() + "/.clamav-gui/startfreshclam.sh");
-        if (startfreshclamFile.exists())
-            startfreshclamFile.remove();
-
-        if (startfreshclamFile.open(QIODevice::Text | QIODevice::ReadWrite))
-        {
-            QTextStream stream(&startfreshclamFile);
-            stream << "#!/bin/bash\n" << para;
-            startfreshclamFile.close();
-            startfreshclamFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                              QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-        }
-        parameters << QDir::homePath() + "/.clamav-gui/startfreshclam.sh";
         if (m_sudoGUI == "")
             m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
-        startProcess(m_updater,m_sudoGUI, parameters);
+        startProcess(m_updater, m_sudoGUI, parameters);
     }
     else {
         QStringList databaseToUpdate;
@@ -202,23 +197,12 @@ void freshclamsetter::slot_startStopDeamonButtonClicked()
         {
             if (m_startup == false)
             {
-                QString para = m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation") + " -d -l " + m_logFile +
-                               " --config-file=" + QDir::homePath() + "/.clamav-gui/freshclam.conf";
-                QFile startfreshclamFile(QDir::homePath() + "/.clamav-gui/startfreshclam.sh");
-                if (startfreshclamFile.exists())
-                    startfreshclamFile.remove();
-                if (startfreshclamFile.open(QIODevice::Text | QIODevice::ReadWrite))
-                {
-                    QTextStream stream(&startfreshclamFile);
-                    stream << "#!/bin/bash\n" << para;
-                    startfreshclamFile.close();
-                    startfreshclamFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner |
-                                                      QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-                }
-                parameters << QDir::homePath() + "/.clamav-gui/startfreshclam.sh";
+                parameters << m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation");
+                parameters << "-d" << "-l" << m_logFile;
+                parameters << "--config-file" << QDir::homePath() + "/.clamav-gui/freshclam.conf";
                 if (m_sudoGUI == "")
                     m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
-                startProcess(m_startDeamonProcess,m_sudoGUI, parameters);
+                startProcess(m_startDeamonProcess, m_sudoGUI, parameters);
             }
             else {
                 m_startDelayTimer->start(2500);
@@ -233,35 +217,28 @@ void freshclamsetter::slot_startStopDeamonButtonClicked()
     }
     else {
         QString pidString = pidof("freshclam");
+        if (!isValidPid(pidString))
+        {
+            checkDaemonRunning();
+            return;
+        }
         if (m_setupFile->getSectionBoolValue("FreshClam", "runasroot") == true)
         {
-            QString para = "/bin/kill -sigterm " + pidString + " && rm " + m_pidFile;
-            QFile stopfreshclamFile(QDir::homePath() + "/.clamav-gui/stopfreshclam.sh");
-            if (stopfreshclamFile.exists())
-                stopfreshclamFile.remove();
-            if (stopfreshclamFile.open(QIODevice::Text | QIODevice::ReadWrite))
-            {
-                QTextStream stream(&stopfreshclamFile);
-                stream << "#!/bin/bash\n" << para;
-                stopfreshclamFile.close();
-                stopfreshclamFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                                 QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-            }
-            parameters << QDir::homePath() + "/.clamav-gui/stopfreshclam.sh";
             if (m_sudoGUI == "")
                 m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
-            if (isRunninginFlatPak())
-                QProcess::execute("flatpack-spawn",{"--host",QDir::homePath() + "/.clamav-gui/stopfreshclam.sh"});
+            if (isRunningInFlatpak())
+                QProcess::execute("flatpak-spawn", {"--host", "kill", "-TERM", pidString});
             else
-                QProcess::execute(m_sudoGUI, parameters);
+                QProcess::execute(m_sudoGUI, {"kill", "-TERM", pidString});
+            if (!m_pidFile.isEmpty() && QFileInfo::exists(m_pidFile))
+                QFile::remove(m_pidFile);
             checkDaemonRunning();
         }
         else {
-            parameters << "-sigterm" << pidString;
-            if (isRunninginFlatPak())
-                QProcess::execute("flatpak-spawn",{"--host","kill","-sigterm",pidString});
+            if (isRunningInFlatpak())
+                QProcess::execute("flatpak-spawn",{"--host","kill","-TERM",pidString});
             else
-                QProcess::execute("kill", parameters);
+                QProcess::execute("kill", {"-TERM", pidString});
             checkDaemonRunning();
         }
     }
@@ -363,20 +340,9 @@ void freshclamsetter::slot_startDelayTimerExpired()
     QStringList parameters;
     if (m_setupFile->getSectionBoolValue("FreshClam", "runasroot") == true)
     {
-        QString para = m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation") + " -d -l " + m_logFile +
-                       " --config-file=" + QDir::homePath() + "/.clamav-gui/freshclam.conf";
-        QFile startfreshclamFile(QDir::homePath() + "/.clamav-gui/startfreshclam.sh");
-        if (startfreshclamFile.exists())
-            startfreshclamFile.remove();
-        if (startfreshclamFile.open(QIODevice::Text | QIODevice::ReadWrite))
-        {
-            QTextStream stream(&startfreshclamFile);
-            stream << "#!/bin/bash\n" << para;
-            startfreshclamFile.close();
-            startfreshclamFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                              QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-        }
-        parameters << QDir::homePath() + "/.clamav-gui/startfreshclam.sh";
+        parameters << m_setupFile->getSectionValue("FreshclamSettings", "FreshclamLocation");
+        parameters << "-d" << "-l" << m_logFile;
+        parameters << "--config-file" << QDir::homePath() + "/.clamav-gui/freshclam.conf";
         if (m_sudoGUI == "")
             m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
         startProcess(m_startDeamonProcess,m_sudoGUI, parameters);
@@ -657,8 +623,8 @@ void freshclamsetter::slot_clearDeamonLogButtonClicked()
         QTextStream stream(&file);
         stream << "";
         file.close();
-        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadUser | QFileDevice::WriteUser | QFileDevice::ReadGroup |
-                        QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther);
+        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadGroup |
+                        QFileDevice::ReadOther);
         if (m_updateLogFileWatcher->directories().size() > 0)
             m_updateLogFileWatcher->removePath(QDir::homePath() + "/.clamav-gui/freshclam.log");
         if (QFileInfo::exists(QDir::homePath() + "/.clamav-gui/freshclam.log") == false)
@@ -742,7 +708,7 @@ QString freshclamsetter::selectColor(QString color)
 
 void freshclamsetter::slot_updaterHasOutput()
 {
-    static QString oldLine;
+    m_oldLine.clear();
     QString output = m_updater->readAll();
     int start = output.lastIndexOf("]") + 1;
     int end = output.lastIndexOf("[");
@@ -763,22 +729,22 @@ void freshclamsetter::slot_updaterHasOutput()
         }
     }
     line = "";
-    if ((output.indexOf("Testing database:") > -1) && (oldLine != "Testing Database"))
+    if ((output.indexOf("Testing database:") > -1) && (m_oldLine != "Testing Database"))
         line = "Testing Database";
 
-    if ((output.indexOf("bytecode database available for download") != -1) && (oldLine != "Downloading bytecode.cvd"))
+    if ((output.indexOf("bytecode database available for download") != -1) && (m_oldLine != "Downloading bytecode.cvd"))
         line = "Downloading bytecode.cvd";
 
-    if ((output.indexOf("main database available for download") != -1) && (oldLine != "Downloading main.cvd"))
+    if ((output.indexOf("main database available for download") != -1) && (m_oldLine != "Downloading main.cvd"))
         line = "Downloading main.cvd";
 
-    if ((output.indexOf("daily database available for download") != -1) && (oldLine != "Downloading daily.cvd"))
+    if ((output.indexOf("daily database available for download") != -1) && (m_oldLine != "Downloading daily.cvd"))
         line = "Downloading daily.cvd";
 
     if (line != "")
     {
         m_busyLabel->setText(line);
-        oldLine = line;
+        m_oldLine = line;
     }
 }
 
@@ -862,10 +828,14 @@ void freshclamsetter::slot_initFreshclamSettings()
     }
 
     if (m_freshclamConf->singleLineExists("LogSyslog") == true)
-        m_ui.logSysLogComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogSyslog"));
+    {
+        int idx = m_ui.logSysLogComboBox->findData(m_freshclamConf->getSingleLineValue("LogSyslog"));
+        if (idx != -1) m_ui.logSysLogComboBox->setCurrentIndex(idx);
+    }
     else {
         m_freshclamConf->setSingleLineValue("LogSyslog", "no", "Enable logging to Syslog. May be used in combination with UpdateLogFile. Default: disabled.");
-        m_ui.logSysLogComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogSyslog"));
+        int idx = m_ui.logSysLogComboBox->findData("no");
+        if (idx != -1) m_ui.logSysLogComboBox->setCurrentIndex(idx);
     }
 
     if (m_freshclamConf->singleLineExists("LogFacility") == true)
@@ -876,17 +846,25 @@ void freshclamsetter::slot_initFreshclamSettings()
     }
 
     if (m_freshclamConf->singleLineExists("LogTime") == true)
-        m_ui.logTimeComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogTime"));
+    {
+        int idx = m_ui.logTimeComboBox->findData(m_freshclamConf->getSingleLineValue("LogTime"));
+        if (idx != -1) m_ui.logTimeComboBox->setCurrentIndex(idx);
+    }
     else {
         m_freshclamConf->setSingleLineValue("LogTime", "no", "Log time with each message. Default: no");
-        m_ui.logTimeComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogTime"));
+        int idx = m_ui.logTimeComboBox->findData("no");
+        if (idx != -1) m_ui.logTimeComboBox->setCurrentIndex(idx);
     }
 
     if (m_freshclamConf->singleLineExists("LogRotate") == true)
-        m_ui.logRotateComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogRotate"));
+    {
+        int idx = m_ui.logRotateComboBox->findData(m_freshclamConf->getSingleLineValue("LogRotate"));
+        if (idx != -1) m_ui.logRotateComboBox->setCurrentIndex(idx);
+    }
     else {
         m_freshclamConf->setSingleLineValue("LogRotate", "no", "Rotate log file. Requires LogFileMaxSize option set prior to this option. Default: no");
-        m_ui.logRotateComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogRotate"));
+        int idx = m_ui.logRotateComboBox->findData("no");
+        if (idx != -1) m_ui.logRotateComboBox->setCurrentIndex(idx);
     }
 
     if (m_freshclamConf->singleLineExists("PidFile") == true)
@@ -911,10 +889,14 @@ void freshclamsetter::slot_initFreshclamSettings()
     }
 
     if (m_freshclamConf->singleLineExists("LogVerbose") == true)
-        m_ui.logVerboseComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogVerbose"));
+    {
+        int idx = m_ui.logVerboseComboBox->findData(m_freshclamConf->getSingleLineValue("LogVerbose"));
+        if (idx != -1) m_ui.logVerboseComboBox->setCurrentIndex(idx);
+    }
     else {
         m_freshclamConf->setSingleLineValue("LogVerbose", "no", "Enable verbose logging. Default: disabled");
-        m_ui.logVerboseComboBox->setCurrentText(m_freshclamConf->getSingleLineValue("LogVerbose"));
+        int idx = m_ui.logVerboseComboBox->findData("no");
+        if (idx != -1) m_ui.logVerboseComboBox->setCurrentIndex(idx);
     }
 
     if (m_freshclamConf->singleLineExists("Checks") == true)
@@ -972,14 +954,14 @@ void freshclamsetter::slot_writeFreshclamSettings()
     if (m_lockFreshclamConf == false)
     {
         m_freshclamConf->setSingleLineValue("DatabaseDirectory", m_ui.databaseDirectoryPathLabel->text(), "Path to a directory containing database files.  This directory must already exist, be an absolute path, be writeable by freshclam and readable by clamd/clamscan. Default: /var/lib/clamav");
-        m_freshclamConf->setSingleLineValue("LogSyslog", m_ui.logSysLogComboBox->currentText(), "Enable logging to Syslog. May be used in combination with UpdateLogFile. Default: disabled.");
+        m_freshclamConf->setSingleLineValue("LogSyslog", m_ui.logSysLogComboBox->currentData().toString(), "Enable logging to Syslog. May be used in combination with UpdateLogFile. Default: disabled.");
         m_freshclamConf->setSingleLineValue("LogFacility", m_ui.logFacilityComboBox->currentText(), "Specify the type of syslog messages - please refer to 'man syslog' for facility names. Default: LOG_LOCAL6");
-        m_freshclamConf->setSingleLineValue("LogRotate", m_ui.logRotateComboBox->currentText(), "Rotate log file. Requires LogFileMaxSize option set prior to this option. Default: no");
+        m_freshclamConf->setSingleLineValue("LogRotate", m_ui.logRotateComboBox->currentData().toString(), "Rotate log file. Requires LogFileMaxSize option set prior to this option. Default: no");
         m_freshclamConf->setSingleLineValue("PidFile", m_ui.pidFilePathLabel->text(), "Write the daemon's pid to the specified file. Default: disabled");
         m_freshclamConf->setSingleLineValue("DatabaseOwner", m_ui.databaseOwnerLineEdit->text(), "When started by root, drop privileges to a specified user. Default: vscan");
         m_freshclamConf->setSingleLineValue("DatabaseMirror", m_ui.databaseMirrorLineEdit->text(), "DatabaseMirror  specifies  to  which  mirror(s) freshclam should connect. You should have at least one entries: database.clamav.net.  Now that CloudFlare is being used as our Content Delivery Network (CDN), this one domain name works world-wide to direct freshclam to the closest geographic endpoint. Default: database.clamav.net");
-        m_freshclamConf->setSingleLineValue("LogTime", m_ui.logTimeComboBox->currentText(), "Log time with each message. Default: no");
-        m_freshclamConf->setSingleLineValue("LogVerbose", m_ui.logVerboseComboBox->currentText(), "Enable verbose logging. Default: disabled");
+        m_freshclamConf->setSingleLineValue("LogTime", m_ui.logTimeComboBox->currentData().toString(), "Log time with each message. Default: no");
+        m_freshclamConf->setSingleLineValue("LogVerbose", m_ui.logVerboseComboBox->currentData().toString(), "Enable verbose logging. Default: disabled");
 
         if (m_ui.onErrorExecuteLineEdit->text() != "")
             m_freshclamConf->setSingleLineValue("OnErrorExecute", m_ui.onErrorExecuteLineEdit->text(), "Execute this command after a database update has failed. Default: disabled");
@@ -1101,7 +1083,7 @@ void freshclamsetter::slot_autoStartDaemon()
 void freshclamsetter::slot_onUpdateExecuteButtonClicked()
 {
     QString rc =
-        QFileDialog::getOpenFileName(this, tr("On Update Execute"), tr("Select a programm that will be executed when the database is updated."));
+        QFileDialog::getOpenFileName(this, tr("On Update Execute"), tr("Select a program that will be executed when the database is updated."));
     if (rc != "")
         m_ui.onUpdateExecuteLineEdit->setText(rc);
     slot_writeFreshclamSettings();
@@ -1109,7 +1091,7 @@ void freshclamsetter::slot_onUpdateExecuteButtonClicked()
 
 void freshclamsetter::slot_onErrorExecuteButtonClicked()
 {
-    QString rc = QFileDialog::getOpenFileName(this, tr("On Error Execute"), tr("Select a programm that will be executed when an error occured."));
+    QString rc = QFileDialog::getOpenFileName(this, tr("On Error Execute"), tr("Select a program that will be executed when an error occurred."));
     if (rc != "")
         m_ui.onErrorExecuteLineEdit->setText(rc);
     slot_writeFreshclamSettings();
@@ -1118,7 +1100,7 @@ void freshclamsetter::slot_onErrorExecuteButtonClicked()
 void freshclamsetter::slot_onOutdatedExecuteButtonClicked()
 {
     QString rc =
-        QFileDialog::getOpenFileName(this, tr("On Outdated Execute"), tr("Select a programm that will be executed when the database is outdated."));
+        QFileDialog::getOpenFileName(this, tr("On Outdated Execute"), tr("Select a program that will be executed when the database is outdated."));
     if (rc != "")
         m_ui.onOutdatedExecuteLineEdit->setText(rc);
     slot_writeFreshclamSettings();

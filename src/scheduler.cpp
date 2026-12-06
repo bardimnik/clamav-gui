@@ -3,7 +3,8 @@
  * scheduled scan jobs.
  ************************************************************************/
 #include "scheduler.h"
-#include "sharedvars.cpp"
+#include "toolbox.h"
+#include "sharedvars.h"
 
 scheduler::scheduler(QWidget* parent, setupFileHandler* setupFile)
 : QWidget(parent), m_setupFile(setupFile)
@@ -107,6 +108,8 @@ void scheduler::slot_updateProfiles()
 
     foreach (QString profile, profiles)
     {
+        if (!isValidProfileName(profile))
+            continue;
         sf.setSetupFileName(QDir::homePath() + "/.clamav-gui/profiles/" + profile + ".ini");
         if (sf.getSectionValue(profile, "Directories") != "")
             selectableProfiles << profile;
@@ -166,13 +169,13 @@ void scheduler::updateScheduleList()
         m_ui.scanJobTableWidget->setItem(rowCount, 1, new QTableWidgetItem(jobData[0]));
         m_ui.scanJobTableWidget->setItem(rowCount, 2, new QTableWidgetItem(jobData[1]));
         if (jobData[2] == "never")
-            m_ui.scanJobTableWidget->setItem(rowCount, 3, new QTableWidgetItem("Never"));
+            m_ui.scanJobTableWidget->setItem(rowCount, 3, new QTableWidgetItem(tr("Never")));
         else {
             tempDateTime.setMSecsSinceEpoch(jobData[2].toLongLong());
-            m_ui.scanJobTableWidget->setItem(rowCount, 3, new QTableWidgetItem(tempDateTime.toString("dd.MM.yyyy 'at' hh:mm")));
+            m_ui.scanJobTableWidget->setItem(rowCount, 3, new QTableWidgetItem(tempDateTime.toString(tr("dd.MM.yyyy 'at' hh:mm"))));
         }
         tempDateTime.setMSecsSinceEpoch(jobData[3].toLongLong());
-        m_ui.scanJobTableWidget->setItem(rowCount, 4, new QTableWidgetItem(tempDateTime.toString("dd.MM.yyyy 'at' hh:mm")));
+        m_ui.scanJobTableWidget->setItem(rowCount, 4, new QTableWidgetItem(tempDateTime.toString(tr("dd.MM.yyyy 'at' hh:mm"))));
         QPushButton* removeButton = new QPushButton(QIcon(":/icons/icons/trash-can.png"), tr("remove task"), this);
         m_removeButtonGroup->addButton(removeButton, id);
         QPushButton* scanNowButton = new QPushButton(QIcon(":/icons/icons/start.png"), tr("scan now"), this);
@@ -252,6 +255,8 @@ void scheduler::slot_logButtonClicked(int id)
 
 void scheduler::startScanJob(QString profileName)
 {
+    if (!isValidProfileName(profileName))
+        return;
     setupFileHandler* setupFile = new setupFileHandler(QDir::homePath() + "/.clamav-gui/profiles/" + profileName + ".ini", this);
     QStringList parameters;
 
@@ -395,7 +400,7 @@ void scheduler::slot_profileSelectionChanged()
     else
         logFile = "";
 
-    m_ui.logFileLabel->setText("Log-File : " + logFile);
+    m_ui.logFileLabel->setText(tr("Log-File : ") + logFile);
 
     delete tempSetupFile;
 }

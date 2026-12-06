@@ -84,7 +84,7 @@ void partialLogObject::slot_searchButtonClicked()
         m_ui.logPlainText->ensureCursorVisible();
     }
     else {
-        if (QMessageBox::question(this, "INFO", tr("Searchstring not found!\nContinue from the Start of the Log?"), QMessageBox::Yes,
+        if (QMessageBox::question(this, tr("INFO"), tr("Searchstring not found!\nContinue from the Start of the Log?"), QMessageBox::Yes,
                                   QMessageBox::No) == QMessageBox::Yes)
         {
             m_start = 0;

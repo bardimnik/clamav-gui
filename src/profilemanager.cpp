@@ -3,7 +3,7 @@
  *********************************************************************/
 #include "profilemanager.h"
 #include "ui_profilemanager.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 
 ProfileManager::ProfileManager(QWidget* parent, setupFileHandler* setupFile) : QWidget(parent), m_setupFile(setupFile), m_ui(new Ui::ProfileManager)
 {

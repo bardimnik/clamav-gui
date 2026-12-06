@@ -2,7 +2,7 @@
  * Tab with scan limitations for clamscan
  ************************************************************************/
 #include "scanlimitstab.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 #define css "background-color:#404040;color:white"
 
 scanLimitsTab::scanLimitsTab(QWidget* parent, setupFileHandler* setupFile) : QWidget(parent), m_setupFile(setupFile)

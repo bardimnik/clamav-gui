@@ -12,8 +12,8 @@
 
 #include "setupfilehandler.h"
 
-bool isRunninginFlatPak();
-bool isRunninginAppImage();
+bool isRunningInFlatpak();
+bool isRunningInAppImage();
 bool createServiceMenus();
 bool addServiceMenuGnomeCommander();
 bool addServiceMenuDolphin();
@@ -32,4 +32,6 @@ QString which(QString progname);
 QString whoami();
 QString getClamAVVersion();
 QString beautifyString(QString value, int length = 50);
+bool isValidPid(const QString &pid);
+bool isValidProfileName(const QString &name);
 #endif  // TOOLBOX_H

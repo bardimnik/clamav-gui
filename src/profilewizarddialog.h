@@ -12,8 +12,8 @@
 #include <QDir>
 #include <QFile>
 #include "scanoptionbaseclass.h"
-#include "dragablepushbutton.h"
 #include "cfilesystemmodel.h"
+#include "draggablepushbutton.h"
 #include "setupfilehandler.h"
 #include "scanoption.h"
 #include "scanoptionyn.h"

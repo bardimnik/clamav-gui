@@ -34,7 +34,12 @@ scanoptionyn::scanoptionyn(QWidget *parent, QString setupFileName, QString secti
     m_ui.checkBox->setText(beautifyString(m_com));
     m_ui.checkBox->setToolTip(m_option);
 
-    if (label.indexOf("<equal>yes") != -1) m_ui.comboBox->setCurrentText("yes");else m_ui.comboBox->setCurrentText("no");
+    // Store original values as itemData so translated display text doesn't leak into config
+    m_ui.comboBox->setItemData(0, "yes");
+    m_ui.comboBox->setItemData(1, "no");
+
+    if (label.indexOf("<equal>yes") != -1) m_ui.comboBox->setCurrentIndex(0);
+    else m_ui.comboBox->setCurrentIndex(1);
 }
 
 QString scanoptionyn::getOption()
@@ -58,14 +63,15 @@ void scanoptionyn::setCurrentText(QString text)
 }
 
 void scanoptionyn::slot_checkboxClicked(){
+    QString value = m_ui.comboBox->currentData().toString();
     if (m_ui.checkBox->isChecked() == false)
     {
-        m_setupFile->removeKeyword(m_setupFileSection,m_option + "<equal>" + m_ui.comboBox->currentText());
+        m_setupFile->removeKeyword(m_setupFileSection,m_option + "<equal>" + value);
         m_ui.comboBox->setEnabled(false);
         this->setStyleSheet("");
     }
     else {
-        m_setupFile->setSectionValue(m_setupFileSection,m_option + "<equal>" + m_ui.comboBox->currentText(), m_com);
+        m_setupFile->setSectionValue(m_setupFileSection,m_option + "<equal>" + value, m_com);
         m_ui.comboBox->setEnabled(true);
         this->setStyleSheet(css);
     }
@@ -76,9 +82,10 @@ void scanoptionyn::slot_checkboxClicked(){
 void scanoptionyn::slot_comboboxChanged(QString value){
     if (m_ui.checkBox->isChecked() == true)
     {
+        QString data = m_ui.comboBox->currentData().toString();
         m_setupFile->removeKeyword(m_setupFileSection,m_option + "<equal>yes");
         m_setupFile->removeKeyword(m_setupFileSection,m_option + "<equal>no");
-        m_setupFile->setSectionValue(m_setupFileSection,m_option + "<equal>" + value ,m_com);
+        m_setupFile->setSectionValue(m_setupFileSection,m_option + "<equal>" + data, m_com);
     }
 
     emit valuechanged();

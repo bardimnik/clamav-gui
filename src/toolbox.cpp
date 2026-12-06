@@ -2,9 +2,11 @@
  * Toolbox with procedures helping with the flatpak handling
 *******************************************************************/
 #include "toolbox.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 
-bool isRunninginFlatPak()
+#include <QCoreApplication>
+
+bool isRunningInFlatpak()
 {
     QString flatpakid = getenv("FLATPAK_ID");
     return !flatpakid.isEmpty()
@@ -13,7 +15,7 @@ bool isRunninginFlatPak()
 
 void startProcess(QProcess *process, QString basecommand, QStringList parameters)
 {
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
     {
         QStringList newParams;
         newParams << "--host" << basecommand;
@@ -31,7 +33,7 @@ bool checkFileExists(const QString path)
 {
     bool rc = false;
 
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
     {
         QProcess process;
 
@@ -53,7 +55,7 @@ bool processRunning(QString progname)
 {
     QProcess process;
 
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
         process.start("flatpak-spawn", {"--host","ps","-f",progname});
     else
         process.start("ps", {"-f",progname});
@@ -69,15 +71,12 @@ QString pidof(QString progname)
 {
     QProcess process;
 
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
     {
-        QString command = "pidof -s " + progname;
-        process.start("flatpak-spawn", {"--host","bash","-c",command});
-
+        process.start("flatpak-spawn", {"--host", "pidof", "-s", progname});
     }
     else {
-        QString command = "pidof -s " + progname;
-        process.start("bash", {"-c",command});
+        process.start("pidof", {"-s", progname});
     }
 
     if (!process.waitForFinished(3000))
@@ -90,7 +89,7 @@ QString which(QString progname)
 {
     QProcess process;
 
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
         process.start("flatpak-spawn", {"--host","which",progname});
     else
         process.start("which", {progname});
@@ -105,7 +104,7 @@ QString whoami()
 {
     QProcess process;
 
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
         process.start("flatpak-spawn", {"--host","whoami"});
     else
         process.start("whoami", QStringList());
@@ -119,7 +118,7 @@ QString whoami()
 QString runProg(QString command, QStringList parameters)
 {
     QProcess process;
-    if (isRunninginFlatPak())
+    if (isRunningInFlatpak())
     {
         QStringList newParams;
         newParams << "--host" << command;
@@ -224,7 +223,7 @@ void assembleScanParameters(setupFileHandler * m_setupFile, QStringList * parame
 
 }
 
-bool isRunninginAppImage()
+bool isRunningInAppImage()
 {
     QString AppImagePath = qEnvironmentVariable("APPIMAGE");
     bool rc = false;
@@ -272,7 +271,7 @@ bool addServiceMenuNemo(){
         setupFileHandler* serviceFile = new setupFileHandler(QDir::homePath() + "/.local/share/nemo/actions/scan.nemo_action", nullptr);
         serviceFile->setSectionValue("Nemo Action", "Name", "scan with ClamAV-GUI");
         serviceFile->setSectionValue("Nemo Action", "Comment", "scan with ClamAV-GUI");
-        if (isRunninginFlatPak())
+        if (isRunningInFlatpak())
             serviceFile->setSectionValue("Nemo Action", "Exec", "flatpak run --branch=master --arch=x86_64 --command=clamav-gui io.github.wusel1007.clamav-gui --scan %F");
         else
             serviceFile->setSectionValue("Nemo Action", "Exec", "clamav-gui --scan %F");
@@ -306,7 +305,7 @@ bool addServiceMenuGnomeCommander() {
 
     if (output.indexOf("[]") != -1)
     {
-        if (isRunninginFlatPak())
+        if (isRunningInFlatpak())
             gnomecommanderParams << "set"  << "org.gnome.gnome-commander.preferences.general" << "favorite-apps" << "[('scan with ClamAV-GUI', 'flatpak run --branch=master --arch=x86_64 --command=clamav-gui io.github.wusel1007.clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
         else
             gnomecommanderParams << "set"  << "org.gnome.gnome-commander.preferences.general" << "favorite-apps" << "[('scan with ClamAV-GUI', '/usr/bin/clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
@@ -316,7 +315,7 @@ bool addServiceMenuGnomeCommander() {
     else {
         if (output.indexOf("clamav-gui") == -1)
         {
-            if (isRunninginFlatPak())
+            if (isRunningInFlatpak())
                 output = output.mid(0,output.length() - 1) + ", ('scan with ClamAV-GUI', 'flatpak run --branch=master --arch=x86_64 --command=clamav-gui io.github.wusel1007.clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
             else
                 output = output.mid(0,output.length() - 1) + ", ('scan with ClamAV-GUI', '/usr/bin/clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
@@ -428,15 +427,16 @@ bool addServiceMenuDolphin(){
         serviceFile->setSectionValue("Desktop Action scan", "Name[it]", "Scansione con ClamAV-GUI");
         serviceFile->setSectionValue("Desktop Action scan", "Name[uk]", "Сканування за допомогою ClamAV-GUI");
         serviceFile->setSectionValue("Desktop Action scan", "Icon", "clamav-gui");
-        if (isRunninginFlatPak())
+        if (isRunningInFlatpak())
             serviceFile->setSectionValue("Desktop Action scan", "Exec", "flatpak run --branch=master --arch=x86_64 --command=clamav-gui io.github.wusel1007.clamav-gui --scan %F");
         else
             serviceFile->setSectionValue("Desktop Action scan", "Exec", "clamav-gui --scan %F");
         delete serviceFile;
 
         QFile file(serviceMenuPath + "/scanWithClamAV-GUI.desktop");
-        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                            QFileDevice::WriteGroup | QFileDevice::ExeGroup);
+        file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner |
+                            QFileDevice::ReadGroup | QFileDevice::ExeGroup |
+                            QFileDevice::ReadOther | QFileDevice::ExeOther);
         created = true;
     }
 
@@ -532,8 +532,32 @@ QString getClamAVVersion()
     QString value = versionSections.at(1);
     QString lastUpdate = versionSections.at(2);
 
-    QString systemInfo = "<div style='font-size:12px;line-height:20px;'><b>Scanner: <font color='navy'>" + scannerVersion +
-                         "</font><br>Database: <font color='navy'>" + value + "</font><br>";
-    systemInfo += "Date: <font color='navy'>" + lastUpdate + "</font></b></div>";
+    QString systemInfo = "<div style='font-size:12px;line-height:20px;'><b>"
+                         + QCoreApplication::translate("toolbox", "Scanner:") + " <font color='navy'>" + scannerVersion +
+                         "</font><br>" + QCoreApplication::translate("toolbox", "Database:") + " <font color='navy'>" + value + "</font><br>";
+    systemInfo += QCoreApplication::translate("toolbox", "Date:") + " <font color='navy'>" + lastUpdate + "</font></b></div>";
     return systemInfo;
+}
+
+bool isValidPid(const QString &pid)
+{
+    if (pid.isEmpty())
+        return false;
+    for (int i = 0; i < pid.length(); ++i) {
+        if (!pid[i].isDigit())
+            return false;
+    }
+    return true;
+}
+
+bool isValidProfileName(const QString &name)
+{
+    if (name.isEmpty() || name.contains('/') || name.contains("..") || name.contains('\0'))
+        return false;
+    for (int i = 0; i < name.length(); ++i) {
+        QChar c = name[i];
+        if (!c.isLetterOrNumber() && c != '_' && c != '-')
+            return false;
+    }
+    return true;
 }

@@ -17,16 +17,22 @@ clamdconfcomboboxoption::clamdconfcomboboxoption(QWidget* parent, QString keywor
     {
         for (int i = 0; i < m_comboBoxValues.length() - 1; i++)
         {
-            m_ui.comboBox->addItem(m_comboBoxValues.at(i));
+            QString value = m_comboBoxValues.at(i);
+            QString display = value;
+            if (value == "yes") display = tr("yes");
+            else if (value == "no") display = tr("no");
+            m_ui.comboBox->addItem(display, value);
         }
 
         if (m_setupFile->singleLineExists(m_optionKeyword) == true)
         {
-            m_ui.comboBox->setCurrentText(m_setupFile->getSingleLineValue(m_optionKeyword));
+            int idx = m_ui.comboBox->findData(m_setupFile->getSingleLineValue(m_optionKeyword));
+            if (idx != -1) m_ui.comboBox->setCurrentIndex(idx);
             m_ui.checkBox->setChecked(true);
         }
         else {
-            m_ui.comboBox->setCurrentText(m_comboBoxValues.at(m_comboBoxValues.length() - 1));
+            int idx = m_ui.comboBox->findData(m_comboBoxValues.at(m_comboBoxValues.length() - 1));
+            if (idx != -1) m_ui.comboBox->setCurrentIndex(idx);
         }
     }
     else {
@@ -65,13 +71,15 @@ QString clamdconfcomboboxoption::getLabel()
 
 void clamdconfcomboboxoption::setValue(QString value)
 {
-    int idx = m_ui.comboBox->findText(value);
+    int idx = m_ui.comboBox->findData(value);
+    if (idx == -1) idx = m_ui.comboBox->findText(value);
     if (idx != -1) m_ui.comboBox->setCurrentIndex(idx);
 }
 
 QString clamdconfcomboboxoption::getValue()
 {
-    return m_ui.comboBox->currentText();
+    QString data = m_ui.comboBox->currentData().toString();
+    return data.isEmpty() ? m_ui.comboBox->currentText() : data;
 }
 
 void clamdconfcomboboxoption::setChecked(bool checked)
@@ -96,7 +104,8 @@ void clamdconfcomboboxoption::slot_checkBoxClicked()
         {
             QString m_value = m_setupFile->getSingleLineValue(m_optionKeyword);
             m_setupFile->removeSingleLine(m_optionKeyword, m_value, m_comment);
-            m_setupFile->setSingleLineValue(m_optionKeyword, m_ui.comboBox->currentText(), m_comment);
+            QString data = m_ui.comboBox->currentData().toString();
+            m_setupFile->setSingleLineValue(m_optionKeyword, data.isEmpty() ? m_ui.comboBox->currentText() : data, m_comment);
         }
         else {
             QString m_value = m_setupFile->getSingleLineValue(m_optionKeyword);
@@ -115,7 +124,8 @@ void clamdconfcomboboxoption::slot_comboBoxChanged()
         {
             m_setupFile->removeSingleLine(m_optionKeyword, m_value, m_comment);
         }
-        m_setupFile->setSingleLineValue(m_optionKeyword, m_ui.comboBox->currentText(), m_comment);
+        QString data = m_ui.comboBox->currentData().toString();
+        m_setupFile->setSingleLineValue(m_optionKeyword, data.isEmpty() ? m_ui.comboBox->currentText() : data, m_comment);
         emit settingChanged();
     }
 }

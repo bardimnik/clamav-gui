@@ -22,7 +22,7 @@
 #define SCANTAB_H
 
 #include "ui_scantab.h"
-#include "dragablepushbutton.h"
+#include "draggablepushbutton.h"
 #include "cfilesystemmodel.h"
 #include "setupfilehandler.h"
 #include "highlighter.h"

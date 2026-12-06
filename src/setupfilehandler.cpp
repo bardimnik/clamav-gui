@@ -374,7 +374,7 @@ void setupFileHandler::readSetupFile()
         if (file.open(QIODevice::ReadOnly | QIODevice::Text))
         {
             QTextStream stream(&file);
-            m_setupFileContent = stream.readAll().toLocal8Bit().constData();
+            m_setupFileContent = stream.readAll();
             if (m_setupFileContent.right(1) != "\n")
                 m_setupFileContent = m_setupFileContent + "\n";
             file.close();
@@ -396,20 +396,16 @@ void setupFileHandler::writeSetupFile()
     {
         QFile file(m_setupFileName);
 
-        QFileDevice::Permissions p = file.permissions();
-
-        file.remove();
-        if (file.open(QIODevice::WriteOnly | QIODevice::Text))
+        if (file.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
         {
             QTextStream stream(&file);
             if (m_setupFileContent.indexOf("\n\n") != -1)
                 m_setupFileContent.replace("\n\n\n", "\n\n");
             stream << m_setupFileContent.trimmed();
             Qt::endl(stream);
-            do {
-            } while (!file.flush());
+            if (!file.flush())
+                qWarning() << "Failed to flush setup file:" << file.errorString();
             file.close();
-            file.setPermissions(p);
         }
     }
 }

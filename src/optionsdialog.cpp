@@ -2,7 +2,7 @@
  * Scan Option tab
  *******************************************************************/
 #include "optionsdialog.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 #define css "background-color:#404040;color:white"
 
 optionsDialog::optionsDialog(QWidget* parent, setupFileHandler* setupFile) : QWidget(parent), m_setupFile(setupFile)
@@ -266,26 +266,26 @@ void optionsDialog::slot_getClamscanProcessFinished()
             {
                 QFile ca_certFile("/etc/pki/tls/certs/ca-bundle.crt");
                 QString message =
-                    "WARNING\nThe file \"/etc/pki/tls/certs/ca-bundle.crt\" is missing!\nVersion 1.0.7 and 1.4.1 are known to require this file in "
-                    "this specific locaction and without it \"freshclam\" will not work.\nInstall the appropriate package for your distribution.";
+                    tr("WARNING\nThe file \"/etc/pki/tls/certs/ca-bundle.crt\" is missing!\nVersion 1.0.7 and 1.4.1 are known to require this file in "
+                    "this specific locaction and without it \"freshclam\" will not work.\nInstall the appropriate package for your distribution.");
                 QFile ca_alternative_location("/etc/ssl/ca-bundle.pem");
                 if (ca_alternative_location.exists() == true)
                     message =
-                        "WARNING\nThe file \"/etc/pki/tls/certs/ca-bundle.crt\" is missing!\nVersion 1.0.7 and 1.4.1 are known to require this file "
+                        tr("WARNING\nThe file \"/etc/pki/tls/certs/ca-bundle.crt\" is missing!\nVersion 1.0.7 and 1.4.1 are known to require this file "
                         "in this specific locaction and without it \"freshclam\" will not work.\n\nFound the file in the location "
                         "\"/etc/ssl/ca-bundle.pem\".\n\nDo the following command as root (sudo) to fix this issue:\n\nln -s /etc/ssl/ca-bundle.pem "
-                        "/etc/pki/tls/certs/ca-bundle.crt";
+                        "/etc/pki/tls/certs/ca-bundle.crt");
                 ca_alternative_location.setFileName("/et/ssl/certs/ca-certificates.crt");
                 if (ca_alternative_location.exists() == true)
                     message =
-                        "WARNING\nThe file \"/etc/pki/tls/certs/ca-bundle.crt\" is missing!\nVersion 1.0.7 and 1.4.1 are known to require this file "
+                        tr("WARNING\nThe file \"/etc/pki/tls/certs/ca-bundle.crt\" is missing!\nVersion 1.0.7 and 1.4.1 are known to require this file "
                         "in this specific locaction and without it \"freshclam\" will not work.\n\nFound the file in the location "
                         "\"/etc/ssl/ca-bundle.pem\".\n\nDo the following command as root (sudo) to fix this issue:\n\nln -s "
-                        "/etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt";
+                        "/etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt");
                 if (ca_certFile.exists() == false)
-                    QMessageBox::warning(this, "WARNING", message);
+                    QMessageBox::warning(this, tr("WARNING"), message);
             }
-            m_ui.versionLabel->setText("ClamAV Version:" + version);
+            m_ui.versionLabel->setText(tr("ClamAV Version : ") + version);
             m_setupFile->setSectionValue("Updater", "Version", version);
         }
 

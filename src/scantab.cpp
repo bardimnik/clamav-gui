@@ -144,7 +144,7 @@ void scanTab::slot_updateDeviceList()
         foreach (QString entry, dirs)
         {
             m_devices << (QString)(dir.path() + "/" + entry);
-            dragablePushButton* button = new dragablePushButton(QIcon(":/icons/icons/media.png"), entry.mid(entry.lastIndexOf("/") + 1), this,
+            draggablePushButton* button = new draggablePushButton(QIcon(":/icons/icons/media.png"), entry.mid(entry.lastIndexOf("/") + 1), this,
                                                                 (QString)(dir.path() + "/" + entry));
             connect(button, SIGNAL(dragStarted()), this, SLOT(slot_requestDropZoneVisible()));
             button->setIconSize(QSize(28, 28));
@@ -193,7 +193,7 @@ void scanTab::setStatusMessage(QString message)
         message.replace(currentFile, "");
         currentFile = currentFile.mid(currentFile.lastIndexOf("/") + 1);
         currentFile.replace("\n", "");
-        m_ui.currentFileLabel->setText("Scanning : " + currentFile);
+        m_ui.currentFileLabel->setText(tr("Scanning : ") + currentFile);
     }
     m_ui.logPlainTextEdit->insertPlainText(message);
     m_ui.logPlainTextEdit->ensureCursorVisible();

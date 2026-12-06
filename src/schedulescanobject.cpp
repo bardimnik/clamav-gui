@@ -15,9 +15,9 @@ scheduleScanObject::scheduleScanObject(QWidget* parent, QString name, QStringLis
     {
         m_directScan = true;
         if (name == "Direct Scan")
-            m_ui.headerLabel->setText("Direct Scan");
+            m_ui.headerLabel->setText(tr("Direct Scan"));
         else
-            m_ui.headerLabel->setText("Eicar Test");
+            m_ui.headerLabel->setText(tr("Eicar Test"));
     }
     else
         m_directScan = false;

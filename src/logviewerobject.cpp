@@ -40,7 +40,7 @@ void logViewerObject::slot_profilesChanged()
     QString SRTFvalue = m_setupfile->getSectionValue("Directories","ScanReportToFile");
     if (SRTFvalue.indexOf("checked|") == 0)
     {
-        m_ui->profileComboBox->addItem("Direct Scan");
+        m_ui->profileComboBox->addItem(tr("Direct Scan"));
     }
 
     m_ui->profileComboBox->addItems(profilesWithLog);
@@ -72,7 +72,7 @@ void logViewerObject::loadLogFile(QString profile)
             delete tempwidget;
     }
 
-    if (profile == "Direct Scan")
+    if (profile == tr("Direct Scan"))
         values = m_setupfile->getSectionValue("Directories", "ScanReportToFile").split("|");
     else
         values = setupFileHandler::getSectionValue(QDir::homePath() + "/.clamav-gui/profiles/" + profile + ".ini","Directories", "ScanReportToFile").split("|");

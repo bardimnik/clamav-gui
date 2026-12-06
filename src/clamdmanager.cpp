@@ -186,14 +186,16 @@ void clamdManager::findClamdProcess()
 {
     bool clamdConfPathFlag = false;
     QString clamdConfPath;
-    QString processStatus = runProg("bash",{"-c","ps ax | grep clamd"});
-    QStringList processes = processStatus.split("\n");
-    processStatus = processes.at(0);
+    QString clamdPid = pidof("clamd");
+    if (clamdPid.isEmpty())
+        return;
+
+    QString processStatus = runProg("ps", {"-o", "args=", "-p", clamdPid});
     while (processStatus.indexOf("  ") != -1)
         processStatus = processStatus.replace("  "," ");
     QStringList lines = processStatus.split(" ");
 
-    m_setupFile->setSectionValue("Clamd","ClamdPid",pidof("clamd"));
+    m_setupFile->setSectionValue("Clamd","ClamdPid",clamdPid);
     m_setupFile->setSectionValue("Clamd","Status","is running");
 
     foreach (QString field, lines)
@@ -385,7 +387,7 @@ void clamdManager::slot_clamdStartStopButtonClicked()
         }
         slot_updateClamdConf();
 
-        m_ui.clamdIconLabel->setMovie(new QMovie(":/icons/icons/gifs/spinning_segments_small.gif"));
+        m_ui.clamdIconLabel->setMovie(new QMovie(":/icons/icons/gifs/spinning_segments_small.gif", QByteArray(), this));
         m_ui.clamdIconLabel->movie()->start();
 
         if (m_setupFile->getSectionValue("Clamd","ClamdLogFile") != "")
@@ -412,32 +414,26 @@ void clamdManager::slot_clamdStartStopButtonClicked()
         m_ui.clamdLogPlainTextEdit->clear();
         m_ui.startStopClamdPushButton->setText(tr("  Clamd starting. Please wait!"));
 
-        QFile startclamdFile(QDir::homePath() + "/.clamav-gui/startclamd.sh");
-        if (startclamdFile.exists() == true)
-            startclamdFile.remove();
-        if (startclamdFile.open(QIODevice::Text | QIODevice::ReadWrite))
-        {
-            // QString logFile = m_clamdConf->getSingleLineValue("LogFile");
-            QTextStream stream(&startclamdFile);
-            if (monitorings.length() > 0)
-            {
-                stream << "#!/bin/bash\n"
-                       << m_clamdLocation + " 2> " + m_setupFile->getSectionValue("Clamd","ClamdLogFile") + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath") +
-                              " && " + m_clamonaccLocation + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath") + " -l " +
-                              m_setupFile->getSectionValue("Clamd","ClamdLogFile") + clamonaccOptions;
-            }
-            else {
-                stream << "#!/bin/bash\n" << m_clamdLocation + " 2> " + m_setupFile->getSectionValue("Clamd","ClamdLogFile") + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath");
-                m_setupFile->setSectionValue("Clamd", "Status2", "n/a");
-            }
-            startclamdFile.close();
-            startclamdFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                          QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-        }
-        parameters << QDir::homePath() + "/.clamav-gui/startclamd.sh";
+        parameters.clear();
+        parameters << m_clamdLocation;
+        parameters << "-c" << m_setupFile->getSectionValue("Clamd","ClamdConfPath");
         if (m_sudoGUI == "")
             m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
-        startProcess(m_startClamdProcess,m_sudoGUI, parameters);
+        startProcess(m_startClamdProcess, m_sudoGUI, parameters);
+
+        if (monitorings.length() > 0)
+        {
+            QStringList accParams;
+            accParams << m_clamonaccLocation;
+            accParams << "-c" << m_setupFile->getSectionValue("Clamd","ClamdConfPath");
+            accParams << "-l" << m_setupFile->getSectionValue("Clamd","ClamdLogFile");
+            if (!clamonaccOptions.isEmpty())
+                accParams << clamonaccOptions.split(" ", Qt::SkipEmptyParts);
+            startProcess(m_restartClamonaccProcess, m_sudoGUI, accParams);
+        }
+        else {
+            m_setupFile->setSectionValue("Clamd", "Status2", "n/a");
+        }
         m_setupFile->setSectionValue("Clamd", "Status", "starting up ...");
         if (m_dirsUnderMonitoring > 0)
             m_setupFile->setSectionValue("Clamd", "Status2", "starting up ...");
@@ -447,27 +443,24 @@ void clamdManager::slot_clamdStartStopButtonClicked()
         m_setupFile->setSectionValue("Clamd", "Status", "shutting down ...");
         emit systemStatusChanged();
         m_ui.startStopClamdPushButton->setText(tr("  Stopping Clamd. Please wait!"));
-        QFile stopclamdFile(QDir::homePath() + "/.clamav-gui/stopclamd.sh");
-        if (stopclamdFile.exists() == true)
-            stopclamdFile.remove();
-        if (stopclamdFile.open(QIODevice::Text | QIODevice::ReadWrite))
-        {
-            QTextStream stream(&stopclamdFile);
-            if (m_setupFile->getSectionValue("Clamd","ClamonaccPid") != "n/a")
-            {
-                stream << "#!/bin/bash\n/bin/kill -9 " + m_setupFile->getSectionValue("Clamd","ClamdPid") + " && kill -9 " + m_setupFile->getSectionValue("Clamd","ClamonaccPid");
-            }
-            else {
-                stream << "#!/bin/bash\n/bin/kill -9 " + m_setupFile->getSectionValue("Clamd","ClamdPid");
-            }
-            stopclamdFile.close();
-            stopclamdFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                         QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-        }
-        parameters << QDir::homePath() + "/.clamav-gui/stopclamd.sh";
         if (m_sudoGUI == "")
             m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
-        startProcess(m_killProcess,m_sudoGUI, parameters);
+
+        QString clamdPid = m_setupFile->getSectionValue("Clamd","ClamdPid");
+        if (isValidPid(clamdPid)) {
+            if (isRunningInFlatpak())
+                QProcess::execute("flatpak-spawn", {"--host", "kill", "-TERM", clamdPid});
+            else
+                QProcess::execute(m_sudoGUI, {"kill", "-TERM", clamdPid});
+        }
+
+        QString clamonaccPid = m_setupFile->getSectionValue("Clamd","ClamonaccPid");
+        if (clamonaccPid != "n/a" && isValidPid(clamonaccPid)) {
+            if (isRunningInFlatpak())
+                QProcess::execute("flatpak-spawn", {"--host", "kill", "-TERM", clamonaccPid});
+            else
+                QProcess::execute(m_sudoGUI, {"kill", "-TERM", clamonaccPid});
+        }
     }
     m_ui.startStopClamdPushButton->setEnabled(false);
     m_ui.monitoringAddButton->setEnabled(false);
@@ -686,7 +679,7 @@ void clamdManager::slot_pidWatcherTriggered()
         m_setupFile->setSectionValue("Clamd", "ClamdPid", "n/a");
         m_setupFile->setSectionValue("Clamd", "ClamonaccPid", "n/a");
         if (m_dirsUnderMonitoring > 0)
-            m_setupFile->setSectionValue("Clamd", "Status2", "not Running");
+            m_setupFile->setSectionValue("Clamd", "Status2", "not running");
         m_setupFile->setSectionValue("Clamd", "Status", "not running");
 
         emit systemStatusChanged();
@@ -781,36 +774,45 @@ void clamdManager::slot_restartClamdButtonClicked()
     m_ui.monitoringAddButton->setEnabled(false);
     m_ui.monitoringDelButton->setEnabled(false);
     m_ui.startStopClamdPushButton->setText(tr("  Clamd restarting. Please wait!"));
-    m_ui.clamdIconLabel_2->setMovie(new QMovie(":/icons/icons/gifs/spinning_segments_small.gif"));
+    m_ui.clamdIconLabel_2->setMovie(new QMovie(":/icons/icons/gifs/spinning_segments_small.gif", QByteArray(), this));
     m_ui.clamdIconLabel_2->movie()->start();
 
     QStringList parameters;
 
-    QFile startclamdFile(QDir::homePath() + "/.clamav-gui/startclamd.sh");
-    startclamdFile.remove();
-    if (startclamdFile.open(QIODevice::Text | QIODevice::ReadWrite))
-    {
-        QTextStream stream(&startclamdFile);
-        if ((m_setupFile->getSectionValue("Clamd","ClamonaccPid") != "n/a") && (m_setupFile->getSectionValue("Clamd","ClamonaccPid") != ""))
-        {
-            stream << "#!/bin/bash\n"
-                   << "kill -9 " + m_setupFile->getSectionValue("Clamd","ClamdPid") + " && kill -9 " + m_setupFile->getSectionValue("Clamd","ClamonaccPid") + " && sleep 20 && " + m_clamdLocation + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath") +
-                          " && " + m_clamonaccLocation + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath") + " -l " + m_setupFile->getSectionValue("Clamd","ClamdLogFile")  + " " + clamonaccOptions;
-        }
-        else {
-            stream << "#!/bin/bash\n"
-                   << "kill -9 " + m_setupFile->getSectionValue("Clamd","ClamdPid") + " && sleep 20 && " + m_clamdLocation + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath");
-        }
-        startclamdFile.close();
-        startclamdFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                      QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-    }
-    parameters << QDir::homePath() + "/.clamav-gui/startclamd.sh";
-
     if (m_sudoGUI == "")
         m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
 
-    startProcess(m_startClamdProcess,m_sudoGUI, parameters);
+    QString clamdPid = m_setupFile->getSectionValue("Clamd","ClamdPid");
+    if (isValidPid(clamdPid)) {
+        if (isRunningInFlatpak())
+            QProcess::execute("flatpak-spawn", {"--host", "kill", "-TERM", clamdPid});
+        else
+            QProcess::execute(m_sudoGUI, {"kill", "-TERM", clamdPid});
+    }
+
+    QString clamonaccPid = m_setupFile->getSectionValue("Clamd","ClamonaccPid");
+    if ((clamonaccPid != "n/a") && (clamonaccPid != "") && isValidPid(clamonaccPid)) {
+        if (isRunningInFlatpak())
+            QProcess::execute("flatpak-spawn", {"--host", "kill", "-TERM", clamonaccPid});
+        else
+            QProcess::execute(m_sudoGUI, {"kill", "-TERM", clamonaccPid});
+    }
+
+    parameters.clear();
+    parameters << m_clamdLocation;
+    parameters << "-c" << m_setupFile->getSectionValue("Clamd","ClamdConfPath");
+    startProcess(m_startClamdProcess, m_sudoGUI, parameters);
+
+    if ((m_setupFile->getSectionValue("Clamd","ClamonaccPid") != "n/a") && (m_setupFile->getSectionValue("Clamd","ClamonaccPid") != ""))
+    {
+        QStringList accParams;
+        accParams << m_clamonaccLocation;
+        accParams << "-c" << m_setupFile->getSectionValue("Clamd","ClamdConfPath");
+        accParams << "-l" << m_setupFile->getSectionValue("Clamd","ClamdLogFile");
+        if (!clamonaccOptions.isEmpty())
+            accParams << clamonaccOptions.split(" ", Qt::SkipEmptyParts);
+        startProcess(m_restartClamonaccProcess, m_sudoGUI, accParams);
+    }
 
     m_setupFile->setSectionValue("Clamd", "Status", "starting up ...");
     if (m_dirsUnderMonitoring > 0)
@@ -837,42 +839,24 @@ void clamdManager::restartClamonacc()
 {
     QStringList parameters;
 
-    QFile restartclamdFile(QDir::homePath() + "/.clamav-gui/restartclamd.sh");
-    if (restartclamdFile.exists())
-        restartclamdFile.remove();
-
-    if (restartclamdFile.open(QIODevice::Text | QIODevice::ReadWrite))
-    {
-        QTextStream stream(&restartclamdFile);
-        if (m_clamonaccPid != "")
-        {
-            if (m_dirsUnderMonitoring > 0)
-            {
-                stream << "#!/bin/bash\n/bin/kill -9 " + m_setupFile->getSectionValue("Clamd","ClamonaccPid") + " && " + m_clamonaccLocation + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath") +
-                              " -l " + m_setupFile->getSectionValue("Clamd","ClamdLogFile");
-            }
-            else {
-                stream << "#!/bin/bash\n/bin/kill -9 " + m_setupFile->getSectionValue("Clamd","ClamonaccPid");
-            }
-        }
-        else {
-            if (m_dirsUnderMonitoring > 0)
-            {
-                stream << "#!/bin/bash\n" + m_clamonaccLocation + " -c " + m_setupFile->getSectionValue("Clamd","ClamdConfPath") + " -l " +
-                              m_setupFile->getSectionValue("Clamd","ClamdLogFile");
-            }
-        }
-        restartclamdFile.close();
-        restartclamdFile.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner | QFileDevice::ReadGroup |
-                                        QFileDevice::WriteGroup | QFileDevice::ExeGroup);
-    }
-
-    parameters << QDir::homePath() + "/.clamav-gui/restartclamd.sh";
-
     if (m_sudoGUI == "")
         m_sudoGUI = m_setupFile->getSectionValue("Settings", "SudoGUI");
 
-    startProcess(m_startClamdProcess,m_sudoGUI, parameters);
+    if (isValidPid(m_clamonaccPid)) {
+        if (isRunningInFlatpak())
+            QProcess::execute("flatpak-spawn", {"--host", "kill", "-TERM", m_clamonaccPid});
+        else
+            QProcess::execute(m_sudoGUI, {"kill", "-TERM", m_clamonaccPid});
+    }
+
+    if (m_dirsUnderMonitoring > 0)
+    {
+        parameters.clear();
+        parameters << m_clamonaccLocation;
+        parameters << "-c" << m_setupFile->getSectionValue("Clamd","ClamdConfPath");
+        parameters << "-l" << m_setupFile->getSectionValue("Clamd","ClamdLogFile");
+        startProcess(m_startClamdProcess, m_sudoGUI, parameters);
+    }
 
     m_setupFile->setSectionValue("Clamd", "Status", "shutting down ...");
 
@@ -1124,6 +1108,7 @@ void clamdManager::getClamdConfElements()
         QStringList values = element.split("|");
         values.size() > 0?keywordHelper = values.at(0):keywordHelper = "";
         values.size() > 1?label = values.at(1):label="";
+        label.replace(QString(QChar(0x2010)) + " ", "");
         values.size() > 2?optionValues = values.at(2):optionValues = "";
         QStringList splitter = keywordHelper.split(" ");
         splitter.size() > 0?keyword = splitter.at(0):keyword = "";

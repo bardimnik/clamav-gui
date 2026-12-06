@@ -35,7 +35,7 @@ public:
 private:
     Ui::setupTab m_ui;
     setupFileHandler        * m_setupFile; // clamd && freshclam
-    bool                      m_supressMessage;
+    bool                      m_suppressMessage;
     bool                      m_monochrome;
     QNetworkAccessManager   * manager;
     QNetworkAccessManager   * eicarManager;

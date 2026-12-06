@@ -75,6 +75,7 @@ private:
     bool                  m_startup;
     bool                  m_monochrome;
     int                   m_freshclamStartupCounter;
+    QString               m_oldLine;
     void setForm(bool);
     void setUpdaterInfo();
     void checkDaemonRunning();

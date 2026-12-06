@@ -10,7 +10,7 @@ firstRunWindow::firstRunWindow(QWidget *parent)
     , m_ui(new Ui::firstRunWindow)
 {
     m_ui->setupUi(this);
-    this->setWindowTitle("ClamAV-GUI Basic Settings");
+    this->setWindowTitle(tr("ClamAV-GUI Basic Settings"));
 
     m_processInit = true;
 
@@ -79,7 +79,7 @@ void firstRunWindow::slot_gsettingsProcessFinished(int rc, QProcess::ExitStatus)
     {
         if (output.indexOf("[]") != -1)
         {
-            if (isRunninginFlatPak())
+            if (isRunningInFlatpak())
                 gnomecommanderParams << "set"  << "org.gnome.gnome-commander.preferences.general" << "favorite-apps" << "[('scan with ClamAV-GUI', 'flatpak run --branch=master --arch=x86_64 --command=clamav-gui io.github.wusel1007.clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
             else
                 gnomecommanderParams << "set"  << "org.gnome.gnome-commander.preferences.general" << "favorite-apps" << "[('scan with ClamAV-GUI', '/usr/bin/clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
@@ -89,7 +89,7 @@ void firstRunWindow::slot_gsettingsProcessFinished(int rc, QProcess::ExitStatus)
         else {
             if (output.indexOf("clamav-gui") == -1)
             {
-                if (isRunninginAppImage())
+                if (isRunningInAppImage())
                     output = output.mid(0,output.length() - 2) + ", ('scan with ClamAV-GUI', 'flatpak run --branch=master --arch=x86_64 --command=clamav-gui io.github.wusel1007.clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
                 else
                     output = output.mid(0,output.length() - 2) + ", ('scan with ClamAV-GUI', '/usr/bin/clamav-gui --scan %F', '/usr/share/icons/hicolor/48x48/apps/clamav-gui.png', '', uint32 2, false, true, false)]";
@@ -105,7 +105,8 @@ void firstRunWindow::findTranslation()
     int index = -1;
     QString m_country = "";
     QString translation_path = QCoreApplication::applicationDirPath() + "/../share/clamav-gui/";
-    //QString translation_path = "/usr/share/clamav-gui/"; //for testing ...
+    if (!QDir(translation_path).exists())
+        translation_path = QCoreApplication::applicationDirPath() + "/";
     QDir directory(translation_path);
     QStringList m_filelist = directory.entryList(QDir::Files);
     foreach(QString m_file, m_filelist)
@@ -226,20 +227,20 @@ void firstRunWindow::slot_initProcessFinished()
             case 7:
                 if (rc != "")
                 {
-                    m_ui->applicationUserLabel->setText("Database Owner : " + elements.at(0));
+                    m_ui->applicationUserLabel->setText(tr("Database Owner : ") + elements.at(0));
                     m_ui->applicationUserStatusLabel->setPixmap(QPixmap(":/icons/icons/create.png"));
                     m_freshclamConf = new setupFileHandler(QDir::homePath()+ "/.clamav-gui/freshclam.conf");
                     m_freshclamConf->setSingleLineValue("DatabaseOwner",elements.at(0), "When started by root, drop privileges to a specified user. Default: vscan");
                     delete m_freshclamConf;
-                    m_setupFile->setSectionValue("RequiredApplications","User",m_ui->applicationUserLabel->text().replace("Database Owner : ",""));
+                    m_setupFile->setSectionValue("RequiredApplications","User",m_ui->applicationUserLabel->text().replace(tr("Database Owner : "),""));
                 }
                 break;
             case 8:
                 if (elements.count() > 0)
                 {
-                    m_ui->applicationGroupLabel->setText("Application Group : " + elements.at(0));
+                    m_ui->applicationGroupLabel->setText(tr("Application Group  : ") + elements.at(0));
                     m_ui->applicationGroupStatusLabel->setPixmap(QPixmap(":/icons/icons/create.png"));
-                    m_setupFile->setSectionValue("RequiredApplications","Group",m_ui->applicationGroupLabel->text().replace("Application Group : ",""));
+                    m_setupFile->setSectionValue("RequiredApplications","Group",m_ui->applicationGroupLabel->text().replace(tr("Application Group  : "),""));
                 }
                 break;
             case 9:
@@ -325,9 +326,7 @@ void firstRunWindow::createBaseDirStructure()
     dir.mkpath(QDir::homePath() + "/.clamav-gui/quarantine");
     dir.mkpath(QDir::homePath() + "/.clamav-gui/signatures");
     QFile::setPermissions(QDir::homePath() + "/.clamav-gui/signatures",
-                          QFileDevice::ReadOwner  | QFileDevice::ReadUser  | QFileDevice::ReadGroup  | QFileDevice::ReadOther  |
-                          QFileDevice::WriteOwner | QFileDevice::WriteUser | QFileDevice::WriteGroup | QFileDevice::WriteOther |
-                          QFileDevice::ExeOwner   | QFileDevice::ExeUser   | QFileDevice::ExeGroup   | QFileDevice::ExeOther);
+                          QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
     //_____________________________________________________________________________________________________________________________________
     // For UALinux
     // If the settings.ini in the home folder of the user is not present a predefined version is been copied into the folder.

@@ -3,7 +3,7 @@
 ****************************************************************************************/
 #include "clamav_gui.h"
 #include "ui_clamav_gui.h"
-#include "sharedvars.cpp"
+#include "sharedvars.h"
 
 enum baloonStatus {Information, Warning, Critical};
 
@@ -490,7 +490,7 @@ void clamav_gui::slot_scanProcessFinished(int exitCode, QProcess::ExitStatus sta
             }
             else {
                 monochrome == true ? m_color = "#404040;color:white" : m_color = "#ff0000;color:white";
-                m_scannerTab->setStatusBarMessage(tr("Scan-Process finished ...... an error occured!"), m_color);
+                m_scannerTab->setStatusBarMessage(tr("Scan-Process finished ...... an error occurred!"), m_color);
                 m_trayIcon->showMessage(tr("Scan-Status"), tr("Scan Process finished ..... an error occurred!"), QSystemTrayIcon::Warning, 5000);
             }
         }
