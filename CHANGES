@@ -1,3 +1,9 @@
+* Sun Dec 6 2026 - Version 1.5.1-rus.1
+- Fork synced with upstream ClamAV-GUI 1.5.1.
+- Russian localization regenerated with Qt Linguist (586 messages, 100% translated), Russian man page and language icon kept.
+- Security hardening preserved: no temporary shell scripts under ~/.clamav-gui (processes are started with argument lists), strict PID/profile-name validation, no world-writable log files.
+- Arch packaging (arch/PKGBUILD, arch/build-local.sh) updated to 1.5.1; CMake/CPack version bumped to 1.5.1.
+
 * Tue Nov 17 2026 – Version 1.5.1
 – Fixed an issue with determining the database directory in the first-run dialog box. Previously installed signatures were not detected correctly.
 

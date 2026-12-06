@@ -1,0 +1,40 @@
+# Maintainer: Jörg Macedo da Costa Zopes <wusel1007@gmail.com>
+# Package: clamav-gui — Graphical Interface for ClamAV Antivirus
+#
+# AUR build:  cd arch && makepkg -si
+# Local build: ./arch/build-local.sh
+
+pkgname=clamav-gui
+pkgver=1.5.1
+pkgrel=1
+_tag=v1.5.1-rus.1
+pkgdesc="Graphical Interface for ClamAV Antivirus (Russian fork)"
+arch=(x86_64 armv7h)
+url="https://github.com/bardimnik/clamav-gui"
+license=(GPL-3.0-or-later)
+
+depends=(
+    clamav
+    qt6-base
+)
+makedepends=(
+    cmake
+)
+source=("${pkgname}-${_tag}.tar.gz::https://github.com/bardimnik/clamav-gui/archive/refs/tags/${_tag}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -S "$srcdir/${pkgname}-${_tag}" \
+        -B "$srcdir/${pkgname}-${_tag}/build" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/ \
+        -DBUILD_TESTING=OFF
+
+    cmake --build "$srcdir/${pkgname}-${_tag}/build" -j"$(nproc)"
+}
+
+package() {
+    # makepkg sets DESTDIR automatically; use it for staged install
+    cmake --install "$srcdir/${pkgname}-${_tag}/build" \
+        --prefix "$DESTDIR"
+}
