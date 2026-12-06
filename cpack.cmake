@@ -21,6 +21,13 @@ set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
 set(CPACK_DEBIAN_PACKAGE_DEPENDS "clamav, clamav-daemon, clamav-freshclam")
 set(CPACK_DEBIAN_PACKAGE_DESCRIPTION "ClamAV GUI for Linux")
 
+# On a Debian/Ubuntu build host let CPack derive the runtime library
+# dependencies from the binary. A package built elsewhere (e.g. Arch) keeps
+# the explicit list above, because its library sonames do not match Debian.
+if(EXISTS "/etc/debian_version" AND EXISTS "/usr/bin/dpkg-shlibdeps")
+    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+endif()
+
 set(CPACK_RPM_COMPONENT_INSTALL ON)
 set(CPACK_RPM_PACKAGE_LICENSE "GPL-3.0-or-later")
 set(CPACK_RPM_PACKAGE_GROUP "Applications/Utilities")
